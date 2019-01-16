@@ -2362,7 +2362,23 @@ freeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  
   }]
 }
 ````
+<a id ="kaolaUnfreeze">解冻(考拉发起)</a>
 
+请求URI：
+
+请求参数
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+freeze_no | String |是|冻结单号
+handle_type | int | 是 | 处理类型，0正常售卖，1转次品
+
+````
+{
+  "freeze_no": "123456",
+  "handle_type":0
+}
+````
 ## 其他
 <a id ="SkuDeclarationCallback">报关报检单号回传接口(WMS服务商 -> 网易考拉)</a>
 
