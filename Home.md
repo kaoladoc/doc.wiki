@@ -2326,7 +2326,7 @@ reject_reason | String | 否 | 拒绝原因
 freeze_no | String |是|冻结单号
 reason | int | 是 | 冻结原因 冻结原因 0 QC布控拦截 1海关冻结 2商品待调查 3商品条码待重贴 4商品待测量 5库内丢失冻结 6待贴商品条码
 intercept_type | int | 是 | 拦截类型，已仓库已作业订单是否拦截 0不拦截，1拦截
-freeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 申请单明细
+freeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 冻结明细
 
 示例：
 
@@ -2361,6 +2361,11 @@ freeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  
  
   }]
 }
+
+响应参数：
+success_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 成功冻结明细
+fail_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 失败冻结明细
+
 ````
 <a id ="kaolaUnfreeze">解冻(考拉发起)</a>
 
