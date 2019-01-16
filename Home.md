@@ -2324,8 +2324,8 @@ reject_reason | String | 否 | 拒绝原因
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 freeze_no | String |是|冻结单号
-reason | int | 是 | 冻结原因
-intercept_type | int | 是 | 拦截类型
+reason | int | 是 | 冻结原因 0 qc布控拦截
+intercept_type | int | 是 | 拦截类型，已仓库已作业订单是否拦截 0不拦截，1拦截
 freeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 申请单明细
 
 示例：
@@ -2333,7 +2333,7 @@ freeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  
 ````
 {
   "freeze_no": "123456",
-  "reason": "冻结原因",
+  "reason": 0,
   "intercept_type":0,
   "freeze_detail": [{
     "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
