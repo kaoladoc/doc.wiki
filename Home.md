@@ -2324,15 +2324,17 @@ reject_reason | String | 否 | 拒绝原因
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 freeze_no | String |是|冻结单号
-freeze_reason | int | 否 | 冻结原因
+reason | int | 是 | 冻结原因
+intercept_type | int | 是 | 拦截类型
 freeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 申请单明细
 
 示例：
 
 ````
 {
-  "freeze_reason": "出库申请单的原因",
   "freeze_no": "123456",
+  "reason": "冻结原因",
+  "intercept_type":0,
   "freeze_detail": [{
     "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
     "good_count": 10,
