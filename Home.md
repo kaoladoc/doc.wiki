@@ -2324,7 +2324,7 @@ reject_reason | String | 否 | 拒绝原因
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 freeze_no | String |是|冻结单号
-reason | int | 是 | 冻结原因 0 qc布控拦截
+reason | int | 是 | 冻结原因 冻结原因 0 QC布控拦截 1海关冻结 2商品待调查 3商品条码待重贴 4商品待测量 5库内丢失冻结 6待贴商品条码
 intercept_type | int | 是 | 拦截类型，已仓库已作业订单是否拦截 0不拦截，1拦截
 freeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 申请单明细
 
@@ -2379,6 +2379,53 @@ handle_type | int | 是 | 处理类型，0正常售卖，1转次品
   "handle_type":0
 }
 ````
+<a id ="wmsFreeze">冻结(仓库发起)</a>
+
+请求URI：
+
+请求参数
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+freeze_no | String |是|冻结单号
+reason | int | 是 | 冻结原因 0 QC布控拦截 1海关冻结 2商品待调查 3商品条码待重贴 4商品待测量 5库内丢失冻结 6待贴商品条码
+freeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 申请单明细
+
+示例：
+
+````
+{
+  "freeze_no": "123456",
+  "reason": 0,
+  "intercept_type":0,
+  "freeze_detail": [{
+    "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+    "good_count": 10,
+    "bad_count": 10,
+    "primary_defective_count": 10,
+    "secondary_defective_count": 10,
+    "advent_count": 10,
+    "batch_detail": [{
+        "batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
+        "good_count": 10,
+        "bad_count": 10,
+        "primary_defective_count": 10,
+        "secondary_defective_count": 10,
+        "advent_count": 10
+      },
+      {
+        "batch_no": "4d45c03b678c12e2487fb8b20c673ba0",
+        "good_count": 10,
+        "bad_count": 10,
+        "primary_defective_count": 10,
+        "secondary_defective_count": 10,
+        "advent_count": 10
+      }]
+ 
+  }]
+}
+
+
 ## 其他
 <a id ="SkuDeclarationCallback">报关报检单号回传接口(WMS服务商 -> 网易考拉)</a>
 
