@@ -2361,12 +2361,16 @@ freeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  
  
   }]
 }
+````
 
 响应参数：
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
 success_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 成功冻结明细
 fail_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 失败冻结明细
 
-````
+
 <a id ="kaolaUnfreeze">解冻(考拉发起)</a>
 
 请求URI：
