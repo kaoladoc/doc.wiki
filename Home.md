@@ -61,6 +61,12 @@
 * 出库申请相关
     * <a href="#outboundApply">出库申请接口</a>
     * <a href="#outboundApplyResult">出库申请审核结果推送</a>
+* 冻结解冻相关
+    * <a href="#kaolaFreeze">冻结(考拉发起)</a>
+    * <a href="#wmsFreeze">冻结(仓库发起)</a>
+    * <a href="#kaolaUnfreeze">解冻(考拉发起)</a>
+    * <a href="#wmsUnfreeze">解冻(仓库发起)</a>
+
 * 其他
   * <a href="#SkuDeclarationCallback">报关报检单号回传接口</a>
   * <a href="#PackVideoCallback">打包视频回传接口</a>
@@ -2308,6 +2314,53 @@ reject_reason | String | 否 | 拒绝原因
   "reject_reason": "库存数据不一致"
 }
 ````
+## 冻结解冻相关
+<a id ="kaolaFreeze">冻结(考拉发起)</a>
+
+请求URI：
+
+请求参数
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+freeze_no | String |是|冻结单号
+freeze_reason | int | 否 | 冻结原因
+freeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 申请单明细
+
+示例：
+
+````
+{
+  "freeze_reason": "出库申请单的原因",
+  "freeze_no": "123456",
+  "freeze_detail": [{
+    "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+    "good_count": 10,
+    "bad_count": 10,
+    "primary_defective_count": 10,
+    "secondary_defective_count": 10,
+    "advent_count": 10,
+    "batch_detail": [{
+        "batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
+        "good_count": 10,
+        "bad_count": 10,
+        "primary_defective_count": 10,
+        "secondary_defective_count": 10,
+        "advent_count": 10
+      },
+      {
+        "batch_no": "4d45c03b678c12e2487fb8b20c673ba0",
+        "good_count": 10,
+        "bad_count": 10,
+        "primary_defective_count": 10,
+        "secondary_defective_count": 10,
+        "advent_count": 10
+      }]
+ 
+  }]
+}
+````
+
 ## 其他
 <a id ="SkuDeclarationCallback">报关报检单号回传接口(WMS服务商 -> 网易考拉)</a>
 
