@@ -2755,15 +2755,17 @@ advent_count|int|是|临期品数量
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 loading_no|String (不超过64个字符)|是|装载单号信息
-pallet_details|int|是|托盘详情
+pallet_details|List\<<a href="#PalletDetails" target="_self">PalletDetails</a>\>|是|托盘详情
 
 <a id ="PalletDetails">托盘详情(PalletDetails)</a>
 
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 pallet_no|String (不超过64个字符)|是|托盘单号信息
-carton_details|int|是|装箱详情
+carton_details|List\<<a href="#CartonDetails" target="_self">CartonDetails</a>\>|是|装箱详情
 
 <a id ="CartonDetails">托盘详情(CartonDetails)</a>
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
 carton_no|String (不超过64个字符)|是|托盘单号信息
-SkuDetail|int|是|装箱详情
+sku_details|List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>|是|sku详情
