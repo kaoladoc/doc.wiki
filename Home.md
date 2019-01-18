@@ -2676,6 +2676,8 @@ secondary\_defective\_count|int|是|出入库二级残次数量
 advent_count|int|是|出入库临期品数量
 batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|否|出入库批次明细（WMS服务商回调必填，网易推送数据非必填）
 trace_detail|List\<<a href="#TraceDetail" target="_self">TraceDetail</a>\>|否|出入库溯源明细(兼容老的溯源接口，后续废弃)
+loading_details|List\<<a href="#LoadingDetails" target="_self">LoadingDetails</a>\>|否|装载清单 三中心转仓出库必填
+
 
 ````json
 {
@@ -2747,3 +2749,21 @@ bad_count|int|是|次品数量
 primary\_defective\_count|int|是|一级残次数量
 secondary\_defective\_count|int|是|二级残次数量
 advent_count|int|是|临期品数量
+
+<a id ="LoadingDetails">装载清单(LoadingDetails)</a>
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+loading_no|String (不超过64个字符)|是|装载单号信息
+pallet_details|int|是|托盘详情
+
+<a id ="PalletDetails">托盘详情(PalletDetails)</a>
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+pallet_no|String (不超过64个字符)|是|托盘单号信息
+carton_details|int|是|装箱详情
+
+<a id ="CartonDetails">托盘详情(CartonDetails)</a>
+carton_no|String (不超过64个字符)|是|托盘单号信息
+SkuDetail|int|是|装箱详情
