@@ -2383,11 +2383,13 @@ fail_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 
 ------------- | ------------- | ------------- | -------------
 freeze_no | String |是|冻结单号
 handle_type | int | 是 | 处理类型，0正常售卖，1等级转换
+remark | String | 否 | 备注
 
 ````
 {
   "freeze_no": "123456",
-  "handle_type":0
+  "handle_type":0,
+  "remark":"已完成"
 }
 ````
 <a id ="wmsFreeze">冻结(仓库发起)</a>
@@ -2437,6 +2439,31 @@ freeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  
 }
 ````
 
+响应参数：
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+success_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 成功冻结明细
+fail_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 失败冻结明细
+
+
+<a id ="wmsUnfreeze">解冻(考拉发起)</a>
+
+请求URI：
+
+请求参数
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+freeze_no | String |是|冻结单号
+remark | String | 否 | 备注
+
+````
+{
+  "freeze_no": "123456",
+  "remark":"已完成"
+}
+````
 
 ## 其他
 <a id ="SkuDeclarationCallback">报关报检单号回传接口(WMS服务商 -> 网易考拉)</a>
