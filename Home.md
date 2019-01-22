@@ -2437,9 +2437,9 @@ freeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  
 }
 
 
+
 ## 其他
 <a id ="SkuDeclarationCallback">报关报检单号回传接口(WMS服务商 -> 网易考拉)</a>
-
 
 请求URI：/wms/skudeclaration/callback
 
