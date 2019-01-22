@@ -2435,7 +2435,7 @@ freeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  
  
   }]
 }
-
+````
 
 
 ## 其他
