@@ -2739,7 +2739,7 @@ bad_count|int|是|次品数量
 primary\_defective\_count|int|是|一级残次数量
 secondary\_defective\_count|int|是|二级残次数量
 advent_count|int|是|临期品数量
-sort|int|是|顺序（申报相关）
+sort|int|否|顺序（申报相关）
 
 <a id ="TraceDetail">商品溯源库存模型(TraceDetail)</a>
 
