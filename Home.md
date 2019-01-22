@@ -2382,7 +2382,7 @@ fail_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 freeze_no | String |是|冻结单号
-handle_type | int | 是 | 处理类型，0正常售卖，1转次品
+handle_type | int | 是 | 处理类型，0正常售卖，1等级转换
 
 ````
 {
