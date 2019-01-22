@@ -2447,7 +2447,7 @@ success_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是 
 fail_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 失败冻结明细
 
 
-<a id ="wmsUnfreeze">解冻(考拉发起)</a>
+<a id ="wmsUnfreeze">解冻(仓库发起)</a>
 
 请求URI：
 
