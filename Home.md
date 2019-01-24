@@ -2328,7 +2328,7 @@ reject_reason | String | 否 | 拒绝原因
 ------------- | ------------- | ------------- | -------------
 freeze_no | String |是|冻结单号
 reason | int | 是 | 冻结原因 冻结原因 0 QC布控拦截 1海关冻结 2商品待调查 3商品条码待重贴 4商品待测量 5库内丢失冻结 6待贴商品条码
-intercept_type | int | 是 | 拦截类型，已仓库已作业订单是否拦截 0不拦截，1拦截
+handle_type | int | 是 | 处理方式类型， 1拦截（已仓库已作业订单是否拦截）
 freeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 冻结明细
 
 示例：
