@@ -2372,7 +2372,7 @@ freeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  
 ------------- | ------------- | ------------- | -------------
 success_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 成功冻结明细
 
-<a id ="kaolaUnfreeze">解冻(考拉发起)</a>
+<a id ="kaolaUnfreeze">冻结处理(考拉发起)</a>
 
 请求URI：
 
@@ -2393,7 +2393,7 @@ remark | String | 否 | 备注
 ````
 <a id ="wmsFreeze">冻结(仓库发起)</a>
 
-请求URI：/wms/freeze
+请求URI：/wms/freeze/apply
 
 请求参数
 
@@ -2445,9 +2445,9 @@ freeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  
 success_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 成功冻结明细
 
 
-<a id ="wmsUnfreeze">解冻(仓库发起)</a>
+<a id ="wmsUnfreeze">冻结处理(仓库发起)</a>
 
-请求URI：/wms/unfreeze
+请求URI：/wms/freeze/handle
 
 请求参数
 
