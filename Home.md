@@ -2393,7 +2393,7 @@ remark | String | 否 | 备注
 ````
 <a id ="wmsFreeze">冻结(仓库发起)</a>
 
-请求URI：
+请求URI：/wms/freeze
 
 请求参数
 
@@ -2447,7 +2447,7 @@ success_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是 
 
 <a id ="wmsUnfreeze">解冻(仓库发起)</a>
 
-请求URI：
+请求URI：/wms/unfreeze
 
 请求参数
 
