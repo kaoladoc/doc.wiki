@@ -41,6 +41,7 @@
 * 库存相关
   * <a href="#InventoryQuery">库存查询接口</a>
   * <a href="#InventoryAdjustment">库存调整接口</a>
+  * <a href="#QueryPurchase">查询采购单入库时间接口</a>
   * <SPAN style="TEXT-DECORATION: line-through">批次库存查询接口(废弃)</SPAN>
   * <SPAN style="TEXT-DECORATION: line-through">批次库存同步接口(废弃)</SPAN>
 * 商品资料相关
