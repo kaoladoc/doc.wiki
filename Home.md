@@ -2330,6 +2330,8 @@ freeze_no | String |是|冻结单号
 reason | int | 是 | 冻结原因 冻结原因 0 QC布控拦截 1海关冻结 2商品待调查 3商品条码待重贴 4商品待测量 5库内丢失冻结 6待贴商品条码
 handle_type | int | 是 | 处理方式类型， 1拦截（已仓库已作业订单是否拦截）
 freeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 冻结明细
+unfreeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 解冻明细（只用于先解冻后冻结场景）
+
 
 示例：
 
@@ -2339,6 +2341,31 @@ freeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  
   "reason": 0,
   "intercept_type":0,
   "freeze_detail": [{
+    "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+    "good_count": 10,
+    "bad_count": 10,
+    "primary_defective_count": 10,
+    "secondary_defective_count": 10,
+    "advent_count": 10,
+    "batch_detail": [{
+        "batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
+        "good_count": 10,
+        "bad_count": 10,
+        "primary_defective_count": 10,
+        "secondary_defective_count": 10,
+        "advent_count": 10
+      },
+      {
+        "batch_no": "4d45c03b678c12e2487fb8b20c673ba0",
+        "good_count": 10,
+        "bad_count": 10,
+        "primary_defective_count": 10,
+        "secondary_defective_count": 10,
+        "advent_count": 10
+      }]
+ 
+  }],
+"unfreeze_detail": [{
     "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
     "good_count": 10,
     "bad_count": 10,
