@@ -1439,6 +1439,20 @@ inventory|List\<<a href="#InventoryAdjustmentInfo">InventoryAdjustmentInfo</a>\>
 }
 ````
 
+<a id="QueryPurchase">查询采购单入库时间接口</a>
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+purchase_id| Long |是|采购单id
+
+响应参数：
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+stock_in_time|Long|是|入库时间
+
+
+
 <a id ="InventoryAdjustmentInfo">库存调整对象模型(InventoryAdjustmentInfo)</a>
 
 名称  | 类型 | 必填 | 描述
