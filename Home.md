@@ -3,89 +3,77 @@
 ### 目录
 
 * 通用参数定义
-  * <a href="#CommonRequestParam">通用请求参数</a>
-  * <a href="#CommonResponseParam">通用响应参数</a>
+	* <a href="#CommonRequestParam">通用请求参数</a>
+	* <a href="#CommonResponseParam">通用响应参数</a>
 * 批次相关
-  * <a href="#BatchInterpretation">批次相关概念</a>
-  * <a href="#BatchAttributeDefinition">批次属性定义</a> 
-  * <a href="#SkuBatchAttribute">商品批次属性对象模型</a>
-  * <a href="#BatchNoApply">批次号申请接口</a>
-  * <a href="#BatchAttributeQuery">批次属性查询接口</a>
+	* <a href="#BatchInterpretation">批次相关概念</a>
+	* <a href="#BatchAttributeDefinition">批次属性定义</a> 
+	* <a href="#SkuBatchAttribute">商品批次属性对象模型</a>
+	* <a href="#BatchNoApply">批次号申请接口</a>
+	* <a href="#BatchAttributeQuery">批次属性查询接口</a>
 * 入库单场景
-  * <a href="#InboundPush">入库单推送接口</a>
-  * <a href="#InboundCancel">入库单取消接口</a>
-  * <a href="#InboundCallback">入库单回调接口</a>
-  * <a href="#InboundConfirm">入库单确认入库接口</a>
+	* <a href="#InboundPush">入库单推送接口</a>
+	* <a href="#InboundCancel">入库单取消接口</a>
+	* <a href="#InboundCallback">入库单回调接口</a>
+	* <a href="#InboundConfirm">入库单确认入库接口</a>
 * 出库单场景
-  * <a href="#OutboundPush">出库单推送接口</a>
-  * <a href="#OutboundCancel">出库单取消接口</a>
-  * <a href="#OutboundCallback">出库单回调接口</a>
-  * <a href="#OutboundConfirm">出库单确认入库接口</a>
+	* <a href="#OutboundPush">出库单推送接口</a>
+	* <a href="#OutboundCancel">出库单取消接口</a>
+	* <a href="#OutboundCallback">出库单回调接口</a>
+	* <a href="#OutboundConfirm">出库单确认入库接口</a>
 * 盘点单场景
-  * <a href="#CheckCallback">盘点单回调接口</a>
+	* <a href="#CheckCallback">盘点单回调接口</a>
 * 理货报告场景
-  * <a href="#TallyStatusCallback">理货报告状态回传接口</a>
-  * <a href="#TallyDetailCallback">理货报告详情回传接口</a>
-  * <a href="#TallyResultPush">理货报告审核状态结果推送接口</a>
+	* <a href="#TallyStatusCallback">理货报告状态回传接口</a>
+	* <a href="#TallyDetailCallback">理货报告详情回传接口</a>
+	* <a href="#TallyResultPush">理货报告审核状态结果推送接口</a>
 * 质检报告场景
-  * <a href="#QualityReportPush">质检报告推送接口</a>
+	* <a href="#QualityReportPush">质检报告推送接口</a>
 * 用户订单出库场景
-  * <a href="#UserOrderPush">用户订单推送接口</a>
-  * <a href="#UserOrderCancel">用户订单取消接口</a>
-  * <a href="#UserOrderModify">用户订单修改接口</a>
-  * <a href="#UserOrderCallback">用户订单出库回调接口</a>
+	* <a href="#UserOrderPush">用户订单推送接口</a>
+	* <a href="#UserOrderCancel">用户订单取消接口</a>
+	* <a href="#UserOrderModify">用户订单修改接口</a>
+	* <a href="#UserOrderCallback">用户订单出库回调接口</a>
+	* <a href='#queryOrderPushInfo'>用户订单信息查询接口</a>
 * 用户订单退货入库场景
-  * <a href="#ReturnOrderPush">用户订单退货入库推送接口</a>
-  * <a href="#ReturnOrderCallback">用户退货订单入库回调接口</a>
-  * <a href="#ReturnOrderFailCallback">用户退货订单入库失败回调接口</a>
+	* <a href="#ReturnOrderPush">用户订单退货入库推送接口</a>
+	* <a href="#ReturnOrderCallback">用户退货订单入库回调接口</a>
+	* <a href="#ReturnOrderFailCallback">用户退货订单入库失败回调接口</a>
 * 库存相关
-  * <a href="#InventoryQuery">库存查询接口</a>
-  * <a href="#InventoryAdjustment">库存调整接口</a>
-  * <a href="#QueryPurchase">查询采购单入库时间接口</a>
-  * <SPAN style="TEXT-DECORATION: line-through">批次库存查询接口(废弃)</SPAN>
-  * <SPAN style="TEXT-DECORATION: line-through">批次库存同步接口(废弃)</SPAN>
+	* <a href="#InventoryQuery">库存查询接口</a>
+	* <a href="#InventoryAdjustment">库存调整接口</a>
+	* <SPAN style="TEXT-DECORATION: line-through">批次库存查询接口(废弃)</SPAN>
+	* <SPAN style="TEXT-DECORATION: line-through">批次库存同步接口(废弃)</SPAN>
 * 商品资料相关
-  * <a href="#GoodsInfoPush">商品资料推送接口</a>
-  * <a href="#GoodsInfoQuery">商品资料查询接口</a>
-  * <a href="#GoodsPacSpecificationPush">商品箱规推送接口</a>
-  * <a href="#GoodsInfoUpload">商品资料上传接口</a>
-  * <a href="#GoodsParseValidPeriod">商品效期解读接口</a>
-  * <a href="#PacSpecAdjustNotify">仓库箱规重测通知接口</a>
-  * <a href="#PacSpecPush">仓库箱规数据下发接口</a>
-  * <a href="#PacSpecUpload">仓库箱规数据回传接口</a>
-  * <SPAN style="TEXT-DECORATION: line-through">商品类目结构查询接口(废弃)</SPAN>
+	* <a href="#GoodsInfoPush">商品资料推送接口</a>
+	* <a href="#GoodsInfoQuery">商品资料查询接口</a>
+	* <a href="#GoodsPacSpecificationPush">商品箱规推送接口</a>
+	* <a href="#GoodsInfoUpload">商品资料上传接口</a>
+	* <a href="#GoodsParseValidPeriod">商品效期解读接口</a>
+	* <SPAN style="TEXT-DECORATION: line-through">商品类目结构查询接口(废弃)</SPAN>
 * 快速理货相关
     * <a href="#ReceiptGoodsOrderCallback">收货报告回调接口</a>
-  * <a href="#ReceiptGoodsOrderAuditStatePush">收货报告审核结果推送</a>
-  * <a href="#ReceiptGoodsOrderAbnormalTaskPush">异常任务处理意见推送</a>
-  * <a href="#ReceiptGoodsOrderAbnormalTaskCallback">异常任务处理结果回调</a>
-* 出库申请相关
-    * <a href="#outboundApply">出库申请接口</a>
-    * <a href="#outboundApplyResult">出库申请审核结果推送</a>
-* 冻结解冻相关
-    * <a href="#kaolaFreeze">冻结(考拉发起)</a>
-    * <a href="#wmsFreeze">冻结(仓库发起)</a>
-    * <a href="#kaolaUnfreeze">解冻(考拉发起)</a>
-    * <a href="#wmsUnfreeze">解冻(仓库发起)</a>
-
+	* <a href="#ReceiptGoodsOrderAuditStatePush">收货报告审核结果推送</a>
+	* <a href="#ReceiptGoodsOrderAbnormalTaskPush">异常任务处理意见推送</a>
+	* <a href="#ReceiptGoodsOrderAbnormalTaskCallback">异常任务处理结果回调</a>
 * 其他
-  * <a href="#SkuDeclarationCallback">报关报检单号回传接口</a>
-  * <a href="#PackVideoCallback">打包视频回传接口</a>
-  * <a href="#DeclarationCallback">清关完成回调接口</a>
-  * <a href="#storageCapacityCallback">库容信息回调接口</a>
-  * <a href="#StorageAcsCallback">仓库回传运单和笼车关系给分拨中心接口</a>
-  * <a href="#PushAcs">运单批次信息推送接口</a>
-  * <a href="#countryms">原产国编码与原产国名对应关系</a>
-  * 物流轨迹查询接口
-  * 供应商全量库存同步接口
-  * 地推考拉小店订单回调接口
-  * <SPAN style="TEXT-DECORATION: line-through">SKU效期回传接口(废弃)</SPAN>
-  * <SPAN style="TEXT-DECORATION: line-through">效期信息查询接口(废弃)</SPAN>
+	* <a href="#SkuDeclarationCallback">报关报检单号回传接口</a>
+	* <a href="#PackVideoCallback">打包视频回传接口</a>
+	* <a href="#DeclarationCallback">清关完成回调接口</a>
+	* <a href="#storageCapacityCallback">库容信息回调接口</a>
+	* <a href="#StorageAcsCallback">仓库回传运单和笼车关系给分拨中心接口</a>
+	* <a href="#PushAcs">运单批次信息推送接口</a>
+	* 物流轨迹查询接口
+	* 供应商全量库存同步接口
+	* 地推考拉小店订单回调接口
+	* <SPAN style="TEXT-DECORATION: line-through">SKU效期回传接口(废弃)</SPAN>
+	* <SPAN style="TEXT-DECORATION: line-through">效期信息查询接口(废弃)</SPAN>
 
 
 ##通用参数定义
 
-<a id="CommonRequestParam">通用请求参数</a>
+<span id="CommonRequestParam"></span>
+###通用请求参数
 
 注：以下通用请求参数均放在http请求的head参数中，业务参数序列化成Json对象放在POST请求的Body中。
 
@@ -100,9 +88,9 @@ merchantid|int|是|商户号(测试环境523代表自营，线上543代表自营
 sign | String（不超过2000个字符） | 是 | rsa加密，对body部分做加密,utf-8,sign做了16进制转换
 
 
-<a id="CommonResponseParam">通用响应参数</a>
 
-
+<span id="CommonResponseParam"></span>
+###通用响应参数
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 success|boolean|是|是否调用成功
@@ -114,22 +102,23 @@ error_msg| String |否|错误描述
 成功响应：
 ````json
 {
-  "success": true
+	"success": true
 }
 ````
 
 失败响应：
 ````json
 {
-  "success":false,
-  "error_code":1000,
-  "error_msg":"签名错误"
+	"success":false,
+	"error_code":1000,
+	"error_msg":"签名错误"
 }
 ````
 
 ## 批次相关
 
-<a id="BatchInterpretation">批次相关概念</a>
+<span id="BatchInterpretation"></span>
+### 批次相关概念
 
 批次属性：既维护商品批次库存粒度的属性，一个Sku不同批次属性的库存需要单独管理。网易考拉目前最多从5个批次属性角度维护商品的批次库存（详情见<a href="#BatchAttributeDefinition">批次属性定义</a>,后续可能会增加批次属性），其中采购单号（purchase_id）为必填项，其他4个未选填项。每个商品批次库存的最粗粒度只包含采购单号，最细粒度包含表格中的所有维度。一个商品需要哪些批次属性的管理被定义在商品信息中，通过商品资料的推送/查询接口与WMS同步。
 
@@ -137,8 +126,8 @@ error_msg| String |否|错误描述
 
 批次号的生成规则：网易考拉通过对批次属性Key和批次属性值排序之后进行hash算法生成的字符串。网易考拉保证一个Sku相同批次属性的库存具有相同的批次号。一个Sku不同的批次批次号是唯一的，不同的Sku批次号可能相同(hash冲突)。
 
-<a id="BatchAttributeDefinition">批次属性定义</a>
-
+<span id="BatchAttributeDefinition"></span>
+### 批次属性定义
 批次属性 | 批次属性Key | 批次属性值类型 |必填|描述
 ------------- | ------------- | ------------- | ------------- | -------------
 采购单号|purchase_id|String|是|入库类型是采购单入库的入库单号。调拨入库时的会在商品明细里面带上溯源信息标识原仓的采购入库单号，转入仓需要维护。
@@ -147,8 +136,8 @@ error_msg| String |否|错误描述
 生产批次|production_batch|String（不超过64个字符）|否|由生产厂家提供
 原产国代码|origin_country|String（不超过5个字符）|否|国别地区报关代码表 3位数字代码
 
-<a id="SkuBatchAttribute">商品批次属性对象模型(SkuBatchAttribute)</a>
-
+<span id="SkuBatchAttribute"></span>
+### 商品批次属性对象模型(SkuBatchAttribute)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)|是|SkuId
@@ -157,9 +146,10 @@ purchase_id|String|是|采购入库单号 采购单号为批次属性唯一必�
 production_date|String（不超过10个字符）|否|格式：yyyy-MM-dd 
 expiration_date|String（不超过10个字符）|否|格式：yyyy-MM-dd
 production_batch|String（不超过64个字符）|否|由生产厂家提供
-origin_country|String（不超过2个字符）|否|二位国家字母代码
+origin_country|String（不超过3个字符）|否|三位国家字母代码
 
-<a id="BatchNoApply">批次号申请接口（WMS服务商 -> 网易考拉）</a>
+<span id="BatchNoApply"></span>
+### 批次号申请接口（WMS服务商 -> 网易考拉）
 
 请求URI：/wms/batch/apply
 
@@ -173,15 +163,15 @@ sku_details|List\<<a href="#SkuBatchAttribute">SkuBatchAttribute</a>\>|是|需�
 
 ````json
 {
-  "sku_details":[
-    {
-      "sku_id":"34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
-      "purchase_id":"1234",
-      "production_date":"2018-05-28",
-      "expiration_date":"2018-09-28",
-      "production_batch":"NO-123678"
-    }
-  ]
+	"sku_details":[
+		{
+			"sku_id":"34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+			"purchase_id":"1234",
+			"production_date":"2018-05-28",
+			"expiration_date":"2018-09-28",
+			"production_batch":"NO-123678"
+		}
+	]
 }
 ````
 
@@ -195,19 +185,20 @@ sku_details|List\<<a href="#SkuBatchAttribute">SkuBatchAttribute</a>\>|是|已�
 
 ````json
 {
-  "success": true,
-  "sku_details": [{
-    "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
-    "batch_no": "sdkhcskncdksnkjsnvll",
-    "purchase_id": "1234",
-    "production_date": "2018-05-28",
-    "expiration_date": "2018-09-28",
-    "production_batch": "NO-123678"
-  }]
+	"success": true,
+	"sku_details": [{
+		"sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+		"batch_no": "sdkhcskncdksnkjsnvll",
+		"purchase_id": "1234",
+		"production_date": "2018-05-28",
+		"expiration_date": "2018-09-28",
+		"production_batch": "NO-123678"
+	}]
 }
 ````
 
-<a id="BatchAttributeQuery">批次属性批量查询接口（WMS服务商 -> 网易考拉）</a>
+<span id="BatchAttributeQuery"></span>
+### 批次属性批量查询接口（WMS服务商 -> 网易考拉）
 
 请求URI：/wms/batch/query
 
@@ -221,12 +212,12 @@ sku_details|List\<<a href="#SkuBatchAttribute">SkuBatchAttribute</a>\>|是|需�
 
 ````json
 {
-  "sku_details":[
-    {
-      "sku_id":"34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
-      "batch_no":"sdkhcskncdksnkjsnvll"
-    }
-  ]
+	"sku_details":[
+		{
+			"sku_id":"34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+			"batch_no":"sdkhcskncdksnkjsnvll"
+		}
+	]
 }
 
 ````
@@ -241,22 +232,22 @@ sku_details|List\<<a href="#SkuBatchAttribute">SkuBatchAttribute</a>\>|是|Sku�
 
 ````json
 {
-  "success": true,
-  "sku_details": [{
-    "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
-    "batch_no": "sdkhcskncdksnkjsnvll",
-    "purchase_id": "1234",
-    "production_date": "2018-05-28",
-    "expiration_date": "2018-09-28",
-    "production_batch": "NO-123678"
-  }]
+	"success": true,
+	"sku_details": [{
+		"sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+		"batch_no": "sdkhcskncdksnkjsnvll",
+		"purchase_id": "1234",
+		"production_date": "2018-05-28",
+		"expiration_date": "2018-09-28",
+		"production_batch": "NO-123678"
+	}]
 }
 ````
 
 ##入库单场景
 
-<a id="InboundPush">入库单推送 (网易考拉 -> WMS服务商)</a>
-
+<span id="InboundPush"></span>
+###入库单推送 (网易考拉 -> WMS服务商)
 
 请求URI：由WMS服务商定义
 
@@ -279,59 +270,59 @@ remark|String (不超过200个字符)|否|备注
 
 ````json
 {
-  "inbound_no": "676899",
-  "inbound_type": 0,
-  "contract_no": "1232323",
-  "transport_order_id": "1232323",
-  "expect_arrival_time": "2018-09-10 10:23:56",
-  "remark": "备注",
-  "sku_details": [{
-    "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
-    "good_count": 10,
-    "bad_count": 10,
-    "primary_defective_count": 10,
-    "secondary_defective_count": 10,
-    "advent_count": 10,
-    "batch_detail": [{
-        "batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
-        "good_count": 10,
-        "bad_count": 10,
-        "primary_defective_count": 10,
-        "secondary_defective_count": 10,
-        "advent_count": 10
-      },
-      {
-        "batch_no": "4d45c03b678c12e2487fb8b20c673ba0",
-        "good_count": 10,
-        "bad_count": 10,
-        "primary_defective_count": 10,
-        "secondary_defective_count": 10,
-        "advent_count": 10
-      }
-    ],
-    "trace_detail": [{
-        "inbound_no": "714721",
-        "good_count": 10,
-        "bad_count": 10,
-        "primary_defective_count": 10,
-        "secondary_defective_count": 10,
-        "advent_count": 10
-      },
-      {
-        "inbound_no": "359102",
-        "good_count": 10,
-        "bad_count": 10,
-        "primary_defective_count": 10,
-        "secondary_defective_count": 10,
-        "advent_count": 10
-      }
-    ]
-  }]
+	"inbound_no": "676899",
+	"inbound_type": 0,
+	"contract_no": "1232323",
+	"transport_order_id": "1232323",
+	"expect_arrival_time": "2018-09-10 10:23:56",
+	"remark": "备注",
+	"sku_details": [{
+		"sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+		"good_count": 10,
+		"bad_count": 10,
+		"primary_defective_count": 10,
+		"secondary_defective_count": 10,
+		"advent_count": 10,
+		"batch_detail": [{
+				"batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
+				"good_count": 10,
+				"bad_count": 10,
+				"primary_defective_count": 10,
+				"secondary_defective_count": 10,
+				"advent_count": 10
+			},
+			{
+				"batch_no": "4d45c03b678c12e2487fb8b20c673ba0",
+				"good_count": 10,
+				"bad_count": 10,
+				"primary_defective_count": 10,
+				"secondary_defective_count": 10,
+				"advent_count": 10
+			}
+		],
+		"trace_detail": [{
+				"inbound_no": "714721",
+				"good_count": 10,
+				"bad_count": 10,
+				"primary_defective_count": 10,
+				"secondary_defective_count": 10,
+				"advent_count": 10
+			},
+			{
+				"inbound_no": "359102",
+				"good_count": 10,
+				"bad_count": 10,
+				"primary_defective_count": 10,
+				"secondary_defective_count": 10,
+				"advent_count": 10
+			}
+		]
+	}]
 }
 ````
 
-<a id="InboundCancel">入库单取消 (网易考拉 -> WMS服务商)</a>
-
+<span id="InboundCancel"></span>
+###入库单取消 (网易考拉 -> WMS服务商)
 
 请求URI：由WMS服务商定义
 
@@ -346,13 +337,13 @@ inbound_type|int|是|入库单类型 0:采购入库 1:调拨入库 2:普通入�
 
 ````json
 {
-  "inbound_no":"",
-  "inbound_type":0
+	"inbound_no":"",
+	"inbound_type":0
 }
 ````
 
-<a id="InboundCallback">入库单回调 (WMS服务商 -> 网易考拉)</a>
-
+<span id="InboundCallback"></span>
+###入库单回调 (WMS服务商 -> 网易考拉)
 
 请求URI：/wms/inbound/callback
 
@@ -372,66 +363,66 @@ sku\_volume\_infos|List\<<a href="#SkuVolumeInfo" target="_self">SkuVolumeInfo</
 
 ````json
 {
-  "inbound_no": "674555",
-  "inbound_type": 0,
-  "remark": "",
-  "arrival_begin_time": "2018-05-28 12:23:56",
-  "arrival_end_time": "2018-09-12 12:23:56",
-  "sku_details": [{
-    "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
-    "good_count": 10,
-    "bad_count": 10,
-    "primary_defective_count": 10,
-    "secondary_defective_count": 10,
-    "advent_count": 10,
-    "batch_detail": [{
-        "batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
-        "good_count": 10,
-        "bad_count": 10,
-        "primary_defective_count": 10,
-        "secondary_defective_count": 10,
-        "advent_count": 10
-      },
-      {
-        "batch_no": "4d45c03b678c12e2487fb8b20c673ba0",
-        "good_count": 10,
-        "bad_count": 10,
-        "primary_defective_count": 10,
-        "secondary_defective_count": 10,
-        "advent_count": 10
-      }
-    ],
-    "trace_detail": [{
-        "inbound_no": "714721",
-        "good_count": 10,
-        "bad_count": 10,
-        "primary_defective_count": 10,
-        "secondary_defective_count": 10,
-        "advent_count": 10
-      },
-      {
-        "inbound_no": "359102",
-        "good_count": 10,
-        "bad_count": 10,
-        "primary_defective_count": 10,
-        "secondary_defective_count": 10,
-        "advent_count": 10
-      }
-    ]
-  }],
-  "sku_volume_infos": [{
-    "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
-    "weight": 8,
-    "depth": 9,
-    "width": 10,
-    "height": 12,
-    "capacity_type": "S"
-  }]
+	"inbound_no": "674555",
+	"inbound_type": 0,
+	"remark": "",
+	"arrival_begin_time": "2018-05-28 12:23:56",
+	"arrival_end_time": "2018-09-12 12:23:56",
+	"sku_details": [{
+		"sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+		"good_count": 10,
+		"bad_count": 10,
+		"primary_defective_count": 10,
+		"secondary_defective_count": 10,
+		"advent_count": 10,
+		"batch_detail": [{
+				"batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
+				"good_count": 10,
+				"bad_count": 10,
+				"primary_defective_count": 10,
+				"secondary_defective_count": 10,
+				"advent_count": 10
+			},
+			{
+				"batch_no": "4d45c03b678c12e2487fb8b20c673ba0",
+				"good_count": 10,
+				"bad_count": 10,
+				"primary_defective_count": 10,
+				"secondary_defective_count": 10,
+				"advent_count": 10
+			}
+		],
+		"trace_detail": [{
+				"inbound_no": "714721",
+				"good_count": 10,
+				"bad_count": 10,
+				"primary_defective_count": 10,
+				"secondary_defective_count": 10,
+				"advent_count": 10
+			},
+			{
+				"inbound_no": "359102",
+				"good_count": 10,
+				"bad_count": 10,
+				"primary_defective_count": 10,
+				"secondary_defective_count": 10,
+				"advent_count": 10
+			}
+		]
+	}],
+	"sku_volume_infos": [{
+		"sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+		"weight": 8,
+		"depth": 9,
+		"width": 10,
+		"height": 12,
+		"capacity_type": "S"
+	}]
 }
 ````
 
-<a id="SkuVolumeInfo">商品体积数据模型(SkuVolumeInfo)</a>
-
+<span id="SkuVolumeInfo"></span>
+### 商品体积数据模型(SkuVolumeInfo)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)|是|仓库SkuId
@@ -441,8 +432,8 @@ width|int|是|商品宽度 单位:毫米
 height|int|是|商品高度 单位:毫米
 capacity_type|String (不超过1个字符)|否|POP必填 体积类型:(S \| M \| L)
 
-<a id="InboundConfirm">入库单确认入库 (网易考拉 -> WMS服务商)</a>
-
+<span id="InboundConfirm"></span>
+###入库单确认入库 (网易考拉 -> WMS服务商)
 
 请求URI：由WMS服务商定义
 
@@ -457,14 +448,14 @@ inbound_type|int|是|入库单类型 0:采购入库 1:调拨入库 2:普通入�
 
 ````json
 {
-  "inbound_no": "",
-  "inbound_type": 0
+	"inbound_no": "",
+	"inbound_type": 0
 }
 ````
 
 ##出库单场景
-<a id="OutboundPush">出库单推送</a>
-
+<span id="OutboundPush"></span>
+###出库单推送
 
 请求URI：由WMS服务商定义
 
@@ -473,7 +464,7 @@ inbound_type|int|是|入库单类型 0:采购入库 1:调拨入库 2:普通入�
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 outbound_no|String (不超过100个字符)|是|出库单号
-outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出库 5:退货供应商 6:POP提货 7:次品报废，12:三中心转仓
+outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出库 5:退货供应商 6:POP提货
 is_dispatched|ini|条件必填|分销出库时必填,是否配送 0:不配送 1:配送
 contacts|String|否|出库联系人
 phone| String |否|出库联系人电话
@@ -482,72 +473,70 @@ inbound_no |String (不超过100个字符)|否|转出仓的采购入库单号（
 total\_advice\_count|int|否|总出库单数（TC场景）
 advice_id|String|否|转运建议ID（TC场景）
 remark|String (不超过200个字符)|否|备注
-in_storage_id|long|否|转入仓仓库id,转仓单必填
-in_storage_name|String (不超过512个字符)|否|转入仓仓库名称,转仓单必填
 sku_details|List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>|是|SKU出入库明细
 
 示例：
 
 ````json
 {
-  "outbound_no": "ZC273686",
-  "outbound_type": 3,
-  "is_dispatched": 0,
-  "contacts": "赵XX",
-  "phone": "13988888888",
-  "address": "浙江省杭州市滨江区网商路599号",
-  "inbound_no": "674555",
-  "total_advice_count": 100,
-  "advice_id": "123232",
-  "remark": "备注",
-  "sku_details": [{
-    "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
-    "good_count": 10,
-    "bad_count": 10,
-    "primary_defective_count": 10,
-    "secondary_defective_count": 10,
-    "advent_count": 10,
-    "batch_detail": [{
-        "batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
-        "good_count": 10,
-        "bad_count": 10,
-        "primary_defective_count": 10,
-        "secondary_defective_count": 10,
-        "advent_count": 10
-      },
-      {
-        "batch_no": "4d45c03b678c12e2487fb8b20c673ba0",
-        "good_count": 10,
-        "bad_count": 10,
-        "primary_defective_count": 10,
-        "secondary_defective_count": 10,
-        "advent_count": 10
-      }
-    ],
-    "trace_detail": [{
-        "inbound_no": "714721",
-        "good_count": 10,
-        "bad_count": 10,
-        "primary_defective_count": 10,
-        "secondary_defective_count": 10,
-        "advent_count": 10
-      },
-      {
-        "inbound_no": "359102",
-        "good_count": 10,
-        "bad_count": 10,
-        "primary_defective_count": 10,
-        "secondary_defective_count": 10,
-        "advent_count": 10
-      }
-    ]
-  }]
+	"outbound_no": "ZC273686",
+	"outbound_type": 3,
+	"is_dispatched": 0,
+	"contacts": "赵XX",
+	"phone": "13988888888",
+	"address": "浙江省杭州市滨江区网商路599号",
+	"inbound_no": "674555",
+	"total_advice_count": 100,
+	"advice_id": "123232",
+	"remark": "备注",
+	"sku_details": [{
+		"sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+		"good_count": 10,
+		"bad_count": 10,
+		"primary_defective_count": 10,
+		"secondary_defective_count": 10,
+		"advent_count": 10,
+		"batch_detail": [{
+				"batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
+				"good_count": 10,
+				"bad_count": 10,
+				"primary_defective_count": 10,
+				"secondary_defective_count": 10,
+				"advent_count": 10
+			},
+			{
+				"batch_no": "4d45c03b678c12e2487fb8b20c673ba0",
+				"good_count": 10,
+				"bad_count": 10,
+				"primary_defective_count": 10,
+				"secondary_defective_count": 10,
+				"advent_count": 10
+			}
+		],
+		"trace_detail": [{
+				"inbound_no": "714721",
+				"good_count": 10,
+				"bad_count": 10,
+				"primary_defective_count": 10,
+				"secondary_defective_count": 10,
+				"advent_count": 10
+			},
+			{
+				"inbound_no": "359102",
+				"good_count": 10,
+				"bad_count": 10,
+				"primary_defective_count": 10,
+				"secondary_defective_count": 10,
+				"advent_count": 10
+			}
+		]
+	}]
 }
 ````
 
 
-<a id="OutboundCancel">出库单取消 (网易考拉 -> WMS服务商)</a>
-
+<span id="OutboundCancel"></span>
+###出库单取消 (网易考拉 -> WMS服务商)
 
 请求URI：由WMS服务商定义
 
@@ -562,14 +551,14 @@ outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出�
 
 ````json
 {
-  "outbound_no": "ZC273686",
-  "outbound_type": 3
+	"outbound_no": "ZC273686",
+	"outbound_type": 3
 }
 
 ````
 
-<a id="OutboundCallback">出库单回调 (WMS服务商 -> 网易考拉)</a>
-
+<span id="OutboundCallback"></span>
+###出库单回调 (WMS服务商 -> 网易考拉)
 
 请求URI：/wms/outbound/callback
 
@@ -579,59 +568,57 @@ outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出�
 ------------- | ------------- | ------------- | -------------
 outbound_no|String (不超过100个字符)|是|出库单号
 outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出库 5:退货供应商 6:POP提货
-outbound_status|int|是|10打托完成 20部分发运 30 已发运
-operate_time|long|否|操作时间
 remark|String (不超过200个字符)|否|备注
 sku_details|List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>|是|SKU出库明细
 
 ````json
 {
-  "outbound_no": "ZC273686",
-  "outbound_type": 3,
-  "remark": "备注",
-  "sku_details": [{
-    "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
-    "good_count": 10,
-    "bad_count": 10,
-    "primary_defective_count": 10,
-    "secondary_defective_count": 10,
-    "advent_count": 10,
-    "batch_detail": [{
-      "batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
-      "good_count": 10,
-      "bad_count": 10,
-      "primary_defective_count": 10,
-      "secondary_defective_count": 10,
-      "advent_count": 10
-    }, {
-      "batch_no": "4d45c03b678c12e2487fb8b20c673ba0",
-      "good_count": 10,
-      "bad_count": 10,
-      "primary_defective_count": 10,
-      "secondary_defective_count": 10,
-      "advent_count": 10
-    }],
-    "trace_detail": [{
-      "inbound_no": "714721",
-      "good_count": 10,
-      "bad_count": 10,
-      "primary_defective_count": 10,
-      "secondary_defective_count": 10,
-      "advent_count": 10
-    }, {
-      "inbound_no": "359102",
-      "good_count": 10,
-      "bad_count": 10,
-      "primary_defective_count": 10,
-      "secondary_defective_count": 10,
-      "advent_count": 10
-    }]
-  }]
+	"outbound_no": "ZC273686",
+	"outbound_type": 3,
+	"remark": "备注",
+	"sku_details": [{
+		"sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+		"good_count": 10,
+		"bad_count": 10,
+		"primary_defective_count": 10,
+		"secondary_defective_count": 10,
+		"advent_count": 10,
+		"batch_detail": [{
+			"batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
+			"good_count": 10,
+			"bad_count": 10,
+			"primary_defective_count": 10,
+			"secondary_defective_count": 10,
+			"advent_count": 10
+		}, {
+			"batch_no": "4d45c03b678c12e2487fb8b20c673ba0",
+			"good_count": 10,
+			"bad_count": 10,
+			"primary_defective_count": 10,
+			"secondary_defective_count": 10,
+			"advent_count": 10
+		}],
+		"trace_detail": [{
+			"inbound_no": "714721",
+			"good_count": 10,
+			"bad_count": 10,
+			"primary_defective_count": 10,
+			"secondary_defective_count": 10,
+			"advent_count": 10
+		}, {
+			"inbound_no": "359102",
+			"good_count": 10,
+			"bad_count": 10,
+			"primary_defective_count": 10,
+			"secondary_defective_count": 10,
+			"advent_count": 10
+		}]
+	}]
 }
 ````
 
-<a id="OutboundConfirm">出库单确认入库 (网易考拉 -> WMS服务商)</a>
-
+<span id="OutboundConfirm"></span>
+###出库单确认入库 (网易考拉 -> WMS服务商)
 
 请求URI：由WMS服务商定义
 
@@ -646,16 +633,16 @@ outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出�
 
 ````json
 {
-  "outbound_no": "ZC273686",
-  "outbound_type": 3
+	"outbound_no": "ZC273686",
+	"outbound_type": 3
 }
 
 ````
 
 ##盘点单场景
 
-<a id="CheckCallback">盘点单回调 (WMS服务商 -> 网易考拉)</a> 
-
+<span id="CheckCallback"></span> 
+###盘点单回调 (WMS服务商 -> 网易考拉)
 
 请求URI：/wms/check/callback
 
@@ -672,54 +659,54 @@ sku_details|List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>|是|SKU出
 
 ````json
 {
-  "check_no": "stockloss20180923",
-  "check_type": 1,
-  "remark": "盘亏备注",
-  "sku_details": [{
-    "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
-    "good_count": 10,
-    "bad_count": 10,
-    "primary_defective_count": 10,
-    "secondary_defective_count": 10,
-    "advent_count": 10,
-    "batch_detail": [{
-      "batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
-      "good_count": 10,
-      "bad_count": 10,
-      "primary_defective_count": 10,
-      "secondary_defective_count": 10,
-      "advent_count": 10
-    }, {
-      "batch_no": "4d45c03b678c12e2487fb8b20c673ba0",
-      "good_count": 10,
-      "bad_count": 10,
-      "primary_defective_count": 10,
-      "secondary_defective_count": 10,
-      "advent_count": 10
-    }],
-    "trace_detail": [{
-      "inbound_no": "714721",
-      "good_count": 10,
-      "bad_count": 10,
-      "primary_defective_count": 10,
-      "secondary_defective_count": 10,
-      "advent_count": 10
-    }, {
-      "inbound_no": "359102",
-      "good_count": 10,
-      "bad_count": 10,
-      "primary_defective_count": 10,
-      "secondary_defective_count": 10,
-      "advent_count": 10
-    }]
-  }]
+	"check_no": "stockloss20180923",
+	"check_type": 1,
+	"remark": "盘亏备注",
+	"sku_details": [{
+		"sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+		"good_count": 10,
+		"bad_count": 10,
+		"primary_defective_count": 10,
+		"secondary_defective_count": 10,
+		"advent_count": 10,
+		"batch_detail": [{
+			"batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
+			"good_count": 10,
+			"bad_count": 10,
+			"primary_defective_count": 10,
+			"secondary_defective_count": 10,
+			"advent_count": 10
+		}, {
+			"batch_no": "4d45c03b678c12e2487fb8b20c673ba0",
+			"good_count": 10,
+			"bad_count": 10,
+			"primary_defective_count": 10,
+			"secondary_defective_count": 10,
+			"advent_count": 10
+		}],
+		"trace_detail": [{
+			"inbound_no": "714721",
+			"good_count": 10,
+			"bad_count": 10,
+			"primary_defective_count": 10,
+			"secondary_defective_count": 10,
+			"advent_count": 10
+		}, {
+			"inbound_no": "359102",
+			"good_count": 10,
+			"bad_count": 10,
+			"primary_defective_count": 10,
+			"secondary_defective_count": 10,
+			"advent_count": 10
+		}]
+	}]
 }
 ````
 
 ## 理货报告场景
 
-<a id ="TallyStatusCallback">理货报告状态回传接口(WMS服务商 -> 网易考拉)</a>
- 
+<span id ="TallyStatusCallback"></span>
+### 理货报告状态回传接口(WMS服务商 -> 网易考拉)
 
 请求URI：/wms/tally/statusCallback
 
@@ -749,25 +736,26 @@ tally_type|int|否|理货类型 0:采购单理货 1:转仓理货 2:TC理货 采�
 
 ````json
 {
-  "storage_tally_num": "SOT161020003",
-  "purchase_ids": [123434, 434353],
-  "bill_no": "CS333333YD",
-  "arrival_time": "2018-02-13 10:45:34",
-  "unload_time": "2018-02-13 10:45:34",
-  "tally_start_time": "2018-02-13 10:45:34",
-  "tally_end_time": "2018-02-13 10:45:34",
-  "tally_company": "网易",
-  "declare_company": "网易",
-  "declare_start_time": "2018-02-13 10:45:34",
-  "declare_end_time": "2018-02-13 10:45:34",
-  "stock_start_time": "2018-02-13 10:45:34",
-  "stock_end_time": "2018-02-13 10:45:34",
-  "status": 200,
-  "tally_type": 1
+	"storage_tally_num": "SOT161020003",
+	"purchase_ids": [123434, 434353],
+	"bill_no": "CS333333YD",
+	"arrival_time": "2018-02-13 10:45:34",
+	"unload_time": "2018-02-13 10:45:34",
+	"tally_start_time": "2018-02-13 10:45:34",
+	"tally_end_time": "2018-02-13 10:45:34",
+	"tally_company": "网易",
+	"declare_company": "网易",
+	"declare_start_time": "2018-02-13 10:45:34",
+	"declare_end_time": "2018-02-13 10:45:34",
+	"stock_start_time": "2018-02-13 10:45:34",
+	"stock_end_time": "2018-02-13 10:45:34",
+	"status": 200,
+	"tally_type": 1
 }
 ````
 
-<a id ="TallyDetailCallback">理货报告详情回传接口(WMS服务商 -> 网易考拉)</a>
+<span id ="TallyDetailCallback"></span>
+### 理货报告详情回传接口(WMS服务商 -> 网易考拉)
 
 请求URI：/wms/tally/detailCallback
 
@@ -783,44 +771,44 @@ purchase\_tally\_infos|List\<<a href="#TallInfo">TallInfo</a>\>|是|理货详情
 
 ````json
 {
-  "storage_tally_num": "SOT161020003",
-  "tally_type": 1,
-  "purchase_tally_infos": [{
-    "purchase_order_id": 123434,
-    "product_cn_name": "商品中文名称",
-    "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
-    "actual_material_num": "23244343",
-    "purchase_material_num": "23244343",
-    "actual_bar_code": "23244343",
-    "sku_bar_code": "23244343",
-    "unit": "个",
-    "good_count": 10,
-    "bad_count": 2,
-    "total_count": 21,
-    "reject_count": 0,
-    "diff_types": [100, 101, 102],
-    "packing_list_pn": "csdcsdcdscd",
-    "weight": 3.7,
-    "length": 2.4,
-    "width": 8.9,
-    "height": 7.8,
-    "desc_pic_url": ["http://www.163.com", "http://www.126.com"],
-    "pic_problem_desc": "描述",
-    "goods_transfer_no": "ZC1223224",
-    "expiry_infos": [{
-      "batch_no": "2324243",
-      "production_date": "2018-09-18",
-      "expiry_date": "2018-09-18",
-      "good_count": 10,
-      "bad_count": 2,
-      "remark": "备注"
-    }]
-  }]
+	"storage_tally_num": "SOT161020003",
+	"tally_type": 1,
+	"purchase_tally_infos": [{
+		"purchase_order_id": 123434,
+		"product_cn_name": "商品中文名称",
+		"sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+		"actual_material_num": "23244343",
+		"purchase_material_num": "23244343",
+		"actual_bar_code": "23244343",
+		"sku_bar_code": "23244343",
+		"unit": "个",
+		"good_count": 10,
+		"bad_count": 2,
+		"total_count": 21,
+		"reject_count": 0,
+		"diff_types": [100, 101, 102],
+		"packing_list_pn": "csdcsdcdscd",
+		"weight": 3.7,
+		"length": 2.4,
+		"width": 8.9,
+		"height": 7.8,
+		"desc_pic_url": ["http://www.163.com", "http://www.126.com"],
+		"pic_problem_desc": "描述",
+		"goods_transfer_no": "ZC1223224",
+		"expiry_infos": [{
+			"batch_no": "2324243",
+			"production_date": "2018-09-18",
+			"expiry_date": "2018-09-18",
+			"good_count": 10,
+			"bad_count": 2,
+			"remark": "备注"
+		}]
+	}]
 }
 ````
 
-<a id ="TallyResultPush">理货报告审核状态结果推送接口(网易考拉 -> WMS服务商)</a>
-
+<span id ="TallyResultPush"></span>
+### 理货报告审核状态结果推送接口(网易考拉 -> WMS服务商)
 
 请求URI：由WMS服务商定义
 
@@ -835,14 +823,14 @@ data|String|否|扩展信息
 
 ````json
 {
-  "storage_tally_num": "SOT161020003",
-  "status": 1,
-  "data": "审核通过"
+	"storage_tally_num": "SOT161020003",
+	"status": 1,
+	"data": "审核通过"
 }
 ````
 
-<a id="TallInfo">理货报告详情模型(TallInfo)</a>
-
+<span id="TallInfo"></span>
+### 理货报告详情模型(TallInfo)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 purchase\_order\_id|Long|否|采购单id，转仓理货不填该字段，转仓理货填下面的goods\_transfer\_no,新到货商品没有采购单Id的可以使用之前已存在的某个采购单Id
@@ -868,8 +856,8 @@ pic\_problem\_desc|String|否|图片问题描述
 goods\_transfer\_no|String|否|转仓单号
 expiry_infos|List\<<a href="#TallExpiryInfo">TallExpiryInfo</a>\>|废弃|理货效期明细
 
-<a id="TallExpiryInfo">理货报告效期详情模型(TallExpiryInfo)</a>
- 
+<span id="TallExpiryInfo"></span>
+### 理货报告效期详情模型(TallExpiryInfo)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 batch_no|String|是|批次号
@@ -882,8 +870,8 @@ remark| String |否|备注
 
 ## 质检报告场景
 
-<a id ="QualityReportPush">质检报告推送接口(网易考拉 -> WMS服务商)</a>
-
+<span id ="QualityReportPush"></span>
+### 质检报告推送接口(网易考拉 -> WMS服务商)
 
 请求URI：由WMS服务商定义
 
@@ -900,21 +888,21 @@ inventory|List\<<a href="#QualityReportDetail">QualityReportDetail</a>\>|是|质
 
 ````json
 {
-  "purchase_id": 232342,
-  "qc_id": 232342,
-  "remark": "备注",
-  "inventory": [{
-    "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
-    "from_qty_grade": "A",
-    "to_qty_grade": "B",
-    "count": 10
-  }]
+	"purchase_id": 232342,
+	"qc_id": 232342,
+	"remark": "备注",
+	"inventory": [{
+		"sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+		"from_qty_grade": "A",
+		"to_qty_grade": "B",
+		"count": 10
+	}]
 }
 ````
 
 
-<a id ="QualityReportDetail">质检报告详情模型(QualityReportDetail)</a>
-
+<span id ="QualityReportDetail"></span>
+### 质检报告详情模型(QualityReportDetail)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String|是|采购单号
@@ -926,7 +914,9 @@ count|int|是|数量
 ## 用户订单出库场景
 
 
-<a id="UserOrderPush">用户订单推送接口(网易考拉 -> WMS服务商)</a>
+<span id="UserOrderPush"></span>
+#### 用户订单推送接口(网易考拉 -> WMS服务商)
+##### 用户订单信息对象模型(StorageOrder)
 
 
 请求URI：由WMS服务商定义
@@ -966,7 +956,7 @@ owner\_type|int||渠道信息
 channel\_id| String ||渠道Id
 channel\_name| String ||渠道名称
 main\_goods\_name| String ||主商品名称
-neutral\_package|int||包装类型 0：海淘 1代表中性包装 2拼团包装 3考拉工厂店包装 4礼盒包装 5美学包装 6考拉之星包装
+neutral\_package|int||包装类型 0：海淘 1代表中性包装 2拼团包装 3考拉工厂店包装 4礼盒包装 5美学包装 6考拉之星包装 60线下店 61企业购
 remark| String ||订单备注 目前为预留字段
 goods\_delcare\_id| String ||个人物品申报单预录入号码
 customs\_release\_method| String ||杭州或郑州海关放行方式
@@ -993,10 +983,17 @@ last\_out\_time|String|否|应发货时间
 order\_collect\_time|String|否|应揽收时间
 shunt|String|否|订单分流信息
 aging\_product\_name|String|否|时效产品名称
-warehouse\_production\_priority|int|否|仓库生产优先级
+produce\_seq|String|否|仓库生产优先级（A-Z,A级最高，逐级递减，Z级最低）
+ebp\_code|String|否|电商平台编码
+ebp\_name|String|否|电商平台名字
+ebc\_code|String|否|电商企业编码
+ebc\_name|String|否|电商企业名字
+assure\_code|String|否|担保企业代码
+ebp\_ciq\_code|String|否|电商平台国检编码
+ebp\_ciq\_name|String|否|电商平台国检名称
 
-<a id="UserOrderCancel">用户订单取消接口(网易考拉 -> WMS服务商)</a>
-
+<span id="UserOrderCancel"></span>
+###用户订单取消接口(网易考拉 -> WMS服务商)
 
 请求URI：由WMS服务商定义
 
@@ -1008,35 +1005,35 @@ order\_id| String |是|订单号
 
 <font color="red">关于订单取消的说明（重要）：</font>
 
-  网易调用WMS接口示例：
-  {
-    "order_id":"test_order_id",    // 订单号
-  }
-  WMS同步返回是否取消：
-  {
-    "success":true/false,
-    "error_code":wms返回的错误码,0(默认值):接口正常;10:业务异常-已打包不能取消;11:业务异常-已出库不能取消;20:系统异常-wms系统内部异常，取消失败 //int 类型
-    "error_msg":"失败原因"
-  }
-  此处的『失败原因』请第三方WMS结合自身系统及仓库实操提供网易一份列表
-  常见的原因如：订单已打包；不存在的订单号
-  特别说明①
-  如果网易发起取消订单请求，WMS系统应首先检查此订单是否已经被取消了，若已经取消，直接返回true即可：
-  {
-    "success":true,
-    "error_msg":"重复取消订单"
-  }
-  特别说明②
-  一旦订单取消，WMS系统应立即释放锁定库存，并停止对此订单的后续操作
-  特别说明③
-  如果仓库系统不存在的订单，接收到了取消请求，也需要返回成功
-  {
-    "success":true,
-    "error_msg":"订单不存在"
-  }
+	网易调用WMS接口示例：
+	{
+		"order_id":"test_order_id",    // 订单号
+	}
+	WMS同步返回是否取消：
+	{
+		"success":true/false,
+		"error_code":wms返回的错误码,0(默认值):接口正常;10:业务异常-已打包不能取消;11:业务异常-已出库不能取消;20:系统异常-wms系统内部异常，取消失败 //int 类型
+		"error_msg":"失败原因"
+	}
+	此处的『失败原因』请第三方WMS结合自身系统及仓库实操提供网易一份列表
+	常见的原因如：订单已打包；不存在的订单号
+	特别说明①
+	如果网易发起取消订单请求，WMS系统应首先检查此订单是否已经被取消了，若已经取消，直接返回true即可：
+	{
+		"success":true,
+		"error_msg":"重复取消订单"
+	}
+	特别说明②
+	一旦订单取消，WMS系统应立即释放锁定库存，并停止对此订单的后续操作
+	特别说明③
+	如果仓库系统不存在的订单，接收到了取消请求，也需要返回成功
+	{
+		"success":true,
+		"error_msg":"订单不存在"
+	}
 
-<a id="UserOrderModify">用户订单修改接口(网易考拉 -> WMS服务商)</a>
-
+<span id="UserOrderModify"></span>
+###用户订单修改接口(网易考拉 -> WMS服务商)
 
 请求URI：由WMS服务商定义
 
@@ -1055,8 +1052,8 @@ receiver_name| String |是|收件人姓名
 receiver_mobile| String |是|收件人手机
 receiver_phone| String |是|收件人固定电话
 
-<a id="UserOrderCallback">用户订单出库回调接口(WMS服务商 -> 网易考拉)</a>
-
+<span id="UserOrderCallback"></span>
+###用户订单出库回调接口(WMS服务商 -> 网易考拉)
 
 请求URI：/wms/userorder/callback
 
@@ -1087,8 +1084,8 @@ surcharge_list|List\<<a href="#Surcharge">Surcharge</a>\>|否|订单额外附加
 order_items|List\<<a href="#UserOrderSkuDetail">UserOrderSkuDetail</a>\>|否|物品清单，发货（300）时需要填写物品列表，其他子状态不需要
 lack_items|List\<<a href="#OrderLackDetail">OrderLackDetail</a>\>|否|缺货详细清单，分拣缺货（400）时需要填写物品列表，其他子状态不需要
 
-<a id ="OrderPayInfo"> 订单推送支付信息模型(OrderPayInfo)</a>
-
+<span id ="OrderPayInfo"></span>
+### 订单推送支付信息模型(OrderPayInfo)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 payment_id|String||支付交易号 支付公司提供
@@ -1100,8 +1097,8 @@ pay_amount|BigDecimal||支付金额 单位：元 币种：通常为人民币
 pay\_currency\_code|String||支付币制代码
 pay\_rmb\_amount| BigDecimal ||人民币金额 单位：元
 
-<a id ="OrderItem">订单推送商品对象模型(OrderItem)</a>
- 
+<span id ="OrderItem"></span>
+### 订单推送商品对象模型(OrderItem)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)|是|SkuId
@@ -1135,23 +1132,23 @@ order\_detail\_tax|BigDecimal|否|订单明细税额 上海保税仓使用
 
 
 
-<a id ="OrderPackMatsDetail">订单推送包材推荐对象模型(OrderPackMatsDetail)</a>
-
+<span id ="OrderPackMatsDetail"></span>
+### 订单推送包材推荐对象模型(OrderPackMatsDetail)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 box_pn|String||纸箱型号
 box_name|String||纸箱名称
 pack\_goods\_infos|List\<<a href="#OrderPackGoodsInfo">OrderPackGoodsInfo</a>\>||包材对应的商品详情
 
-<a id ="OrderPackGoodsInfo">订单推送包材中的商品对象模型(OrderPackGoodsInfo)</a>
-
+<span id ="OrderPackGoodsInfo"></span>
+### 订单推送包材中的商品对象模型(OrderPackGoodsInfo)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)|是|SkuId
 qty|int|是|商品数量
 
-<a id ="OrderFeeInfo">订单推送费用对象模型(OrderFeeInfo)</a>
-
+<span id ="OrderFeeInfo"></span>
+### 订单推送费用对象模型(OrderFeeInfo)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 tax| String ||订单对应产生的税费 币种: 人民币 单位:元
@@ -1160,36 +1157,36 @@ insurance| String ||保费 币种: 人民币 单位:元
 deduction_amount| String ||购抵扣金额 币种: 人民币 单位:元
 deduction_note|String||抵扣金额说明抵扣金额为0时填”无”，String类型
 
-<a id ="OrderInvoiceFlag">订单推送发票对象模型(OrderInvoiceFlag)</a>
-
+<span id ="OrderInvoiceFlag"></span>
+### 订单推送发票对象模型(OrderInvoiceFlag)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sellerTaxName|String|是|销方税号名称(注意这里是驼峰的)
 num|int|是|发票数量
 
-<a id ="OrderPackageMaterial">订单出库运单包材对象模型(OrderPackageMaterial)</a>
-
+<span id ="OrderPackageMaterial"></span>
+### 订单出库运单包材对象模型(OrderPackageMaterial)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 billno|String|是|运单号
 order\_package\_material\_list|List\<<a href="#PackageMateria">PackageMateria</a>\>|是|
 
-<a id ="PackageMateria">订单出库包材对象模型(PackageMateria)</a>
-
+<span id ="PackageMateria"></span>
+### 订单出库包材对象模型(PackageMateria)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 package\_material\_code|String|是|包材编码
 package\_material\_num|int|是|包材使用的数量
 
-<a id ="Surcharge">订单出库额外附加费模型(Surcharge)</a>
-
+<span id ="Surcharge"></span>
+### 订单出库额外附加费模型(Surcharge)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 surcharge_code|String|是|额外费用编码
 surcharge_num|int|是|额外费用数量
 
-<a id ="OrderLackDetail">订单出库缺货对象模型(OrderLackDetail)</a>
-
+<span id ="OrderLackDetail"></span>
+### 订单出库缺货对象模型(OrderLackDetail)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)|是|SkuId
@@ -1198,8 +1195,8 @@ reason|int|是|缺货原因 1：实物缺货 2：商品质量问题 3：效期�
 responsibility|int|是|责任方 1：仓库 2：非仓库
 remark|String|否| 其他原因 reason = 5 时必填
 
-<a id ="UserOrderSkuOriginDetail">订单出库商品溯源模型(UserOrderSkuOriginDetail)</a>
-
+<span id ="UserOrderSkuOriginDetail"></span>
+### 订单出库商品溯源模型(UserOrderSkuOriginDetail)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 purchase_id|String (不超过64个字符)|是|入库单号 订单出库溯源场景下既采购单号
@@ -1207,8 +1204,8 @@ batch_id|String|是|批次id 仓库定义的批次号
 expire_date|String|是|失效日期 格式：yyyy-MM-dd
 count|int|是|当前采购单下，批次下商品的数量
 
-<a id ="UserOrderSkuDetail">订单出库商品模型(UserOrderSkuDetail)</a>
-
+<span id ="UserOrderSkuDetail"></span>
+### 订单出库商品模型(UserOrderSkuDetail)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)|是|SkuId
@@ -1223,8 +1220,8 @@ batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|是|�
 
 ## 用户订单退货入库场景
 
-<a id ="ReturnOrderPush">用户退货订单推送接口(ReturnOrderPush)</a>
-
+<span id ="ReturnOrderPush"></span>
+### 用户退货订单推送接口(ReturnOrderPush)
 
 请求URI：由WMS服务商定义
 
@@ -1253,8 +1250,8 @@ invt_no|String||申请退货的原始清单编号
 pre_no|String||预录入编号
 inventory|List\<<a href="#ReturnOrderSkuDetail">ReturnOrderSkuDetail</a>\>||售后服务单明细
 
-<a id ="ReturnOrderCallback">用户退货订单入库回调接口(ReturnOrderCallback)</a>
-
+<span id ="ReturnOrderCallback"></span>
+### 用户退货订单入库回调接口(ReturnOrderCallback)
 
 请求URI：/wms/returnorder/callback
 
@@ -1268,8 +1265,8 @@ remark|String|否|备注
 inventory|List\<<a href= "#ReturnOrderCallbackSkuDetail">ReturnOrderCallbackSkuDetail</a>\>|是|退货明细
 
 
-<a id ="ReturnOrderFailCallback">用户退货订单入库失败回调接口(ReturnOrderFailCallback)</a>
-
+<span id ="ReturnOrderFailCallback"></span>
+### 用户退货订单入库失败回调接口(ReturnOrderFailCallback)
 
 请求URI：/wms/returnorder/failcallback
 
@@ -1282,8 +1279,8 @@ order_id| String |是|订单号
 remark| String |是|备注
 
 
-<a id ="ReturnOrderSkuDetail">退货单商品模型(ReturnOrderSkuDetail)</a>
-
+<span id ="ReturnOrderSkuDetail"></span>
+### 退货单商品模型(ReturnOrderSkuDetail)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)|是|SkuId
@@ -1305,8 +1302,8 @@ unit|String|否|计量单位 退货入保税区必填
 note|String|否|备注 退货入保税区必填
 batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|是|出入库批次明细
 
-<a id ="ReturnOrderCallbackSkuDetail">退货单入库回调商品模型(ReturnOrderCallbackSkuDetail)</a>
-
+<span id ="ReturnOrderCallbackSkuDetail"></span>
+### 退货单入库回调商品模型(ReturnOrderCallbackSkuDetail)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String|是|商品skuId
@@ -1323,8 +1320,8 @@ batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|是|�
 
 ## 库存相关
 
-<a id ="InventoryQuery">库存查询接口(网易考拉->WMS服务商)</a>
-
+<span id ="InventoryQuery"></span>
+### 库存查询接口(网易考拉->WMS服务商)
 
 请求URI：由WMS服务商定义
 
@@ -1338,11 +1335,11 @@ sku_ids|List\<String\>|是|需要查询库存的SKUID列表
 
 ````json
 {
-  "sku_ids": [
-    "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
-    "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
-    "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c"
-  ]
+	"sku_ids": [
+		"34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+		"34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+		"34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c"
+	]
 }
 ````
 
@@ -1355,37 +1352,37 @@ inventory|List\<<a href="#SkuInventory">SkuInventory</a>\>|是|商品库存模�
 
 ````json
 {
-  "success": true,
-  "error_msg": "",
-  "error_code": null,
-  "inventory": [{
-    "sku_id": "N81-c6ecc19ffa5e42c1a12213b62ecf7486",
-    "good_count": 10,
-    "bad_count": 10,
-    "primary_defective_count": 10,
-    "secondary_defective_count": 10,
-    "advent_count": 10,
-    "batch_detail": [{
-      "batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
-      "good_count": 5,
-      "bad_count": 5,
-      "primary_defective_count": 5,
-      "secondary_defective_count": 5,
-      "advent_count": 5
-    }, {
-      "batch_no": "4d45c03b678c12e2487fb8b20c673ba0",
-      "good_count": 5,
-      "bad_count": 5,
-      "primary_defective_count": 5,
-      "secondary_defective_count": 5,
-      "advent_count": 5
-    }]
-  }]
+	"success": true,
+	"error_msg": "",
+	"error_code": null,
+	"inventory": [{
+		"sku_id": "N81-c6ecc19ffa5e42c1a12213b62ecf7486",
+		"good_count": 10,
+		"bad_count": 10,
+		"primary_defective_count": 10,
+		"secondary_defective_count": 10,
+		"advent_count": 10,
+		"batch_detail": [{
+			"batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
+			"good_count": 5,
+			"bad_count": 5,
+			"primary_defective_count": 5,
+			"secondary_defective_count": 5,
+			"advent_count": 5
+		}, {
+			"batch_no": "4d45c03b678c12e2487fb8b20c673ba0",
+			"good_count": 5,
+			"bad_count": 5,
+			"primary_defective_count": 5,
+			"secondary_defective_count": 5,
+			"advent_count": 5
+		}]
+	}]
 }
 ````
 
-<a id ="SkuInventory">商品库存模型(SkuInventory)</a>
-
+<span id ="SkuInventory"></span>
+### 商品库存模型(SkuInventory)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)||SkuId
@@ -1396,7 +1393,8 @@ secondary\_defective\_count|int|是|二级残次数量
 advent_count|int|是|出入库临期品数量
 batch_detail|List\<<a href="#BatchDetail">BatchDetail</a>\>|是|批次明细
 
-<a id ="InventoryAdjustment">库存调整接口(WMS服务商 -> 网易考拉)</a>
+<span id ="InventoryAdjustment"></span>
+### 库存调整接口(WMS服务商 -> 网易考拉)
 
 请求URI：/wms/inventory/adjustment
 
@@ -1408,53 +1406,40 @@ check_no|String|是|仓库库存调整单号
 type|int|是|库存调整单类型 0:普通库存调整单 1:质检报告库存调整单(仅支持次品转到一级残次，二次残次和临期三个质量等级)
 relate_id|String|否|相关单号 当type=1时，该值回传<a href="#QualityReportPush">质检报告推送</a>时的qc_id，其他情况下该值为空
 remark|String|否|备注
-adjust_reason|int|否|调整原因(库内单据审批流线上化的仓库必须传此字段): 1仓库致残 2仓库效期维护错误 3商品品质异常（非仓库原因） 4临期品转残 5QC/国检抽检致残 6QC效期解读错误 7维修后转良 8放宽标准转良
+adjust_reason|Integer|否|调整原因(库内单据审批流线上化的仓库必须传此字段): 1仓库致残 2仓库效期维护错误 3商品品质异常（非仓库原因） 4临期品转残 5QC/国检抽检致残 6QC效期解读错误 7维修后转良 8放宽标准转良
 inventory|List\<<a href="#InventoryAdjustmentInfo">InventoryAdjustmentInfo</a>\>|是|库存调整明细
 
 示例：
 
 ````json
 {
-  "check_no": "sdcsdcsd",
-  "type": 1,
-  "relate_id": "121213",
-  "remark": "备注",
-  "inventory": [{
-      "sku_id": "N81-c6ecc19ffa5e42c1a12213b62ecf7486",
-      "from_batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
-      "to_batch_no": "7eta9db085fb0045f9224cbdf7de9f1a",
-      "from_qty_grade": "A",
-      "to_qty_grade": "B",
-      "count": 10
-    },
-    {
-      "sku_id": "N81-7efgcc19ffa5e42c1a12213b62ecf7486",
-      "from_batch_no": "90119db085fb0045f9224cbdf7de9f1a",
-      "to_batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
-      "from_qty_grade": "A",
-      "to_qty_grade": "B",
-      "count": 10
-    }
-  ]
+	"check_no": "sdcsdcsd",
+	"type": 1,
+	"relate_id": "121213",
+	"remark": "备注",
+	"adjust_reason": "1",
+	"inventory": [{
+			"sku_id": "N81-c6ecc19ffa5e42c1a12213b62ecf7486",
+			"from_batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
+			"to_batch_no": "7eta9db085fb0045f9224cbdf7de9f1a",
+			"from_qty_grade": "A",
+			"to_qty_grade": "B",
+			"count": 10
+		},
+		{
+			"sku_id": "N81-7efgcc19ffa5e42c1a12213b62ecf7486",
+			"from_batch_no": "90119db085fb0045f9224cbdf7de9f1a",
+			"to_batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
+			"from_qty_grade": "A",
+			"to_qty_grade": "B",
+			"count": 10
+		}
+	]
 }
 ````
 
-<a id="QueryPurchase">查询采购单入库时间接口</a>
-
-名称  | 类型 | 必填 | 描述
-------------- | ------------- | ------------- | -------------
-purchase_id| Long |是|采购单id
-
-响应参数：
-
-名称  | 类型 | 必填 | 描述
-------------- | ------------- | ------------- | -------------
-stock_in_time|Long|是|入库时间
-
-
-
-<a id ="InventoryAdjustmentInfo">库存调整对象模型(InventoryAdjustmentInfo)</a>
-
+<span id ="InventoryAdjustmentInfo"></span>
+### 库存调整对象模型(InventoryAdjustmentInfo)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id| String |是|SkuId
@@ -1466,8 +1451,8 @@ count|int|是|调整的数量
 
 ## 商品资料相关
 
-<a id ="GoodsInfoPush">商品资料推送接口(网易考拉 -> WMS服务商)</a>
-
+<span id ="GoodsInfoPush"></span>
+### 商品资料推送接口(网易考拉 -> WMS服务商)
 
 请求URI：由WMS服务商定义
 
@@ -1481,69 +1466,52 @@ sku\_base\_infos|List\<<a href="#SkuBaseInfo">SkuBaseInfo</a>\>|是|商品基础
 
 ````json
 {
-  "sku_base_infos": [{
-    "advent_prd_sold_days": 120,
-    "brand_name": "AMERICAN ENGLISH",
-    "code_ts": "09029900",
-    "composite_tax_rate": "0.11900",
-    "consumption_tax": "0001",
-    "customs_alias": "",
-    "expiration_days": 1095,
-    "first_unit_count": 0.120000,
-    "goods_declare_count": 0.000000,
-    "goods_id": 1989228,
-    "goods_name": "AE 纯植物专业沙龙丰盈养发精华素 120毫升",
-    "goods_no": "",
-    "hscode10_des": "",
-    "is_bill": 0,
-    "kaola_factory_shop": false,
-    "last_category_name": "护发素",
-    "mat_des": "气泡膜包裹整体+胶带固定接口",
-    "mat_name_list": ["气泡膜/珍珠棉"],
-    "need_advent_manage": 0,
-    "need_exp_manage": 1,
-    "origin_country": "美国",
-    "picture_url_list": ["http://haitao.nos.netease.com/84ed76c280cb4a6cb9e5dafe00ede3161527062743780jhitqa4u12099.jpg", "http://haitao.nos.netease.com/1c426aece55b454e8152ba10d6d7bf9f1527062744218jhitqagz12100.jpg", "http://haitao.nos.netease.com/51c382b4c9674465a80e628f722467781527062744466jhitqanu12101.jpg", "http://haitao.nos.netease.com/a91a0f987f8a478e950eaaf2339c073f1527062744584jhitqar212102.jpg", "http://haitao.nos.netease.com/0c80f177ccb14e838bbf3b9d147b33ed1526555714634jhafuvxx13128.jpg"],
-    "product_sku_code": "7000000441517",
-    "second_unit_count": 1.000000,
-    "shelf_limit_days": 30,
-    "sku_barcode": "602000054436",
-    "sku_desc": "默认",
-    "sku_id": "N9001-1805b9ce1b0742659b399e71f43ecd0b",
-    "sku_type": 0,
-    "storage_id": 9001,
-    "storage_limits_days": 365,
-    "storage_name": "广州南沙保税仓",
-    "suggest_price": 198,
-    "update_time": 1527820954684,
-    "value_added_tax": "001",
-    "value_added_tax_rate": "0.17",
-    "warehouse_limit_days": 548,
-    "weight": "0.120000",
-    "expire_risk_days": 123,
-    "goods_form": 0,
-    "outer_pack_material": 1,
-    "inner_pack_material": 0,
-    "press_mouth": 1,
-    "folded": 1,
-    "personal_sensitive": 1,
-    "light_luxury": 1,
-    "large_piece": 0,
-    "serial_num_control": 0,
-    "smelled": 0,
-    "gift_product": 0,
-    "easy_break": 0,
-    "high_value": 0,
-    "dangerous": 0,
-    "thermostatic": 1,
-    "hang_security_tag": 1,
-    "twice_sale": 1,
-  }]
+	"sku_base_infos": [{
+		"advent_prd_sold_days": 120,
+		"brand_name": "AMERICAN ENGLISH",
+		"code_ts": "09029900",
+		"composite_tax_rate": "0.11900",
+		"consumption_tax": "0001",
+		"customs_alias": "",
+		"expiration_days": 1095,
+		"first_unit_count": 0.120000,
+		"goods_declare_count": 0.000000,
+		"goods_id": 1989228,
+		"goods_name": "AE 纯植物专业沙龙丰盈养发精华素 120毫升",
+		"goods_no": "",
+		"hscode10_des": "",
+		"is_bill": 0,
+		"kaola_factory_shop": false,
+		"last_category_name": "护发素",
+		"mat_des": "气泡膜包裹整体+胶带固定接口",
+		"mat_name_list": ["气泡膜/珍珠棉"],
+		"need_advent_manage": 0,
+		"need_exp_manage": 1,
+		"origin_country": "美国",
+		"picture_url_list": ["http://haitao.nos.netease.com/84ed76c280cb4a6cb9e5dafe00ede3161527062743780jhitqa4u12099.jpg", "http://haitao.nos.netease.com/1c426aece55b454e8152ba10d6d7bf9f1527062744218jhitqagz12100.jpg", "http://haitao.nos.netease.com/51c382b4c9674465a80e628f722467781527062744466jhitqanu12101.jpg", "http://haitao.nos.netease.com/a91a0f987f8a478e950eaaf2339c073f1527062744584jhitqar212102.jpg", "http://haitao.nos.netease.com/0c80f177ccb14e838bbf3b9d147b33ed1526555714634jhafuvxx13128.jpg"],
+		"product_sku_code": "7000000441517",
+		"second_unit_count": 1.000000,
+		"shelf_limit_days": 30,
+		"sku_barcode": "602000054436",
+		"sku_desc": "默认",
+		"sku_id": "N9001-1805b9ce1b0742659b399e71f43ecd0b",
+		"sku_type": 0,
+		"storage_id": 9001,
+		"storage_limits_days": 365,
+		"storage_name": "广州南沙保税仓",
+		"suggest_price": 198,
+		"update_time": 1527820954684,
+		"value_added_tax": "001",
+		"value_added_tax_rate": "0.17",
+		"warehouse_limit_days": 548,
+		"weight": "0.120000",
+		"multi_record_list":[{"ciq_record_no":"2016040623TAXHSCODE00005941","cus_record_no":"","origin_country":"142","product_sku_code":"7000000075762"},{"ciq_record_no":"","cus_record_no":"K47000018000007033","origin_country":"143","product_sku_code":"7000000075763"}]
+	}]
 }
 ````
 
-<a id ="GoodsInfoQuery">商品资料查询接口(WMS服务商 -> 网易考拉)</a>
-
+<span id ="GoodsInfoQuery"></span>
+### 商品资料查询接口(WMS服务商 -> 网易考拉)
 
 请求URI：/wms/skuinfo/query
 
@@ -1557,9 +1525,9 @@ sku_ids|List\<String\>|是|需要查询商品基础信息的SkuId列表
 
 ````json
 {
-  "sku_ids": [
-    "N9001-1805b9ce1b0742659b399e71f43ecd0b"
-  ]
+	"sku_ids": [
+		"N9001-1805b9ce1b0742659b399e71f43ecd0b"
+	]
 }
 ````
 
@@ -1573,52 +1541,53 @@ sku\_base\_infos|List\<<a href="#SkuBaseInfo">SkuBaseInfo</a>\>|是|商品基础
 
 ````json
 {
-  "success": true,
-  "sku_base_infos": [{
-    "advent_prd_sold_days": 120,
-    "brand_name": "AMERICAN ENGLISH",
-    "code_ts": "09029900",
-    "composite_tax_rate": "0.11900",
-    "consumption_tax": "0001",
-    "customs_alias": "",
-    "expiration_days": 1095,
-    "first_unit_count": 0.120000,
-    "goods_declare_count": 0.000000,
-    "goods_id": 1989228,
-    "goods_name": "AE 纯植物专业沙龙丰盈养发精华素 120毫升",
-    "goods_no": "",
-    "hscode10_des": "",
-    "is_bill": 0,
-    "kaola_factory_shop": false,
-    "last_category_name": "护发素",
-    "mat_des": "气泡膜包裹整体+胶带固定接口",
-    "mat_name_list": ["气泡膜/珍珠棉"],
-    "need_advent_manage": 0,
-    "need_exp_manage": 1,
-    "origin_country": "美国",
-    "picture_url_list": ["http://haitao.nos.netease.com/84ed76c280cb4a6cb9e5dafe00ede3161527062743780jhitqa4u12099.jpg", "http://haitao.nos.netease.com/1c426aece55b454e8152ba10d6d7bf9f1527062744218jhitqagz12100.jpg", "http://haitao.nos.netease.com/51c382b4c9674465a80e628f722467781527062744466jhitqanu12101.jpg", "http://haitao.nos.netease.com/a91a0f987f8a478e950eaaf2339c073f1527062744584jhitqar212102.jpg", "http://haitao.nos.netease.com/0c80f177ccb14e838bbf3b9d147b33ed1526555714634jhafuvxx13128.jpg"],
-    "product_sku_code": "7000000441517",
-    "second_unit_count": 1.000000,
-    "shelf_limit_days": 30,
-    "sku_barcode": "602000054436",
-    "sku_desc": "默认",
-    "sku_id": "N9001-1805b9ce1b0742659b399e71f43ecd0b",
-    "sku_type": 0,
-    "storage_id": 9001,
-    "storage_limits_days": 365,
-    "storage_name": "广州南沙保税仓",
-    "suggest_price": 198,
-    "update_time": 1527820954684,
-    "value_added_tax": "001",
-    "value_added_tax_rate": "0.17",
-    "warehouse_limit_days": 548,
-    "weight": "0.120000"
-  }]
+	"success": true,
+	"sku_base_infos": [{
+		"advent_prd_sold_days": 120,
+		"brand_name": "AMERICAN ENGLISH",
+		"code_ts": "09029900",
+		"composite_tax_rate": "0.11900",
+		"consumption_tax": "0001",
+		"customs_alias": "",
+		"expiration_days": 1095,
+		"first_unit_count": 0.120000,
+		"goods_declare_count": 0.000000,
+		"goods_id": 1989228,
+		"goods_name": "AE 纯植物专业沙龙丰盈养发精华素 120毫升",
+		"goods_no": "",
+		"hscode10_des": "",
+		"is_bill": 0,
+		"kaola_factory_shop": false,
+		"last_category_name": "护发素",
+		"mat_des": "气泡膜包裹整体+胶带固定接口",
+		"mat_name_list": ["气泡膜/珍珠棉"],
+		"need_advent_manage": 0,
+		"need_exp_manage": 1,
+		"origin_country": "美国",
+		"picture_url_list": ["http://haitao.nos.netease.com/84ed76c280cb4a6cb9e5dafe00ede3161527062743780jhitqa4u12099.jpg", "http://haitao.nos.netease.com/1c426aece55b454e8152ba10d6d7bf9f1527062744218jhitqagz12100.jpg", "http://haitao.nos.netease.com/51c382b4c9674465a80e628f722467781527062744466jhitqanu12101.jpg", "http://haitao.nos.netease.com/a91a0f987f8a478e950eaaf2339c073f1527062744584jhitqar212102.jpg", "http://haitao.nos.netease.com/0c80f177ccb14e838bbf3b9d147b33ed1526555714634jhafuvxx13128.jpg"],
+		"product_sku_code": "7000000441517",
+		"second_unit_count": 1.000000,
+		"shelf_limit_days": 30,
+		"sku_barcode": "602000054436",
+		"sku_desc": "默认",
+		"sku_id": "N9001-1805b9ce1b0742659b399e71f43ecd0b",
+		"sku_type": 0,
+		"storage_id": 9001,
+		"storage_limits_days": 365,
+		"storage_name": "广州南沙保税仓",
+		"suggest_price": 198,
+		"update_time": 1527820954684,
+		"value_added_tax": "001",
+		"value_added_tax_rate": "0.17",
+		"warehouse_limit_days": 548,
+		"weight": "0.120000",
+		"multi_record_list":[{"ciq_record_no":"2016040623TAXHSCODE00005941","cus_record_no":"","origin_country":"142","product_sku_code":"7000000075762"},{"ciq_record_no":"","cus_record_no":"K47000018000007033","origin_country":"143","product_sku_code":"7000000075763"}]
+	}]
 }
 ````
 
-<a id="SkuBaseInfo">商品基础信息模型(SkuBaseInfo)</a>
-
+<span id="SkuBaseInfo"></span>
+### 商品基础信息模型(SkuBaseInfo)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)|是|仓库SkuId
@@ -1672,27 +1641,9 @@ ciq\_record\_no|String (不超过128个字符)|否|商品国检备案号
 item\_no|String (不超过20个字符)|否|项号
 item\_no\_name|String (不超过20个字符)|否|项号名称
 batch_attribute |List\<String\>|是|批次属性列表以半角逗号分隔 purchase\_id:采购单号 production\_date:生产日期 expiration\_date: 失效日期 production\_batch: 生产批次 origin\_country:原产国
-expire_risk_days|int|否|临期高风险天数
-goods_form|int|否|商品形态; 1.固体、2.液体、3.粉末
-outer_pack_material|int|否|商品外包装材料; 1.塑料、2.纸质、3.玻璃、0.其他
-inner_pack_material|int|否|商品内包装材料; 1.塑料、2.纸质、3.玻璃、0.其他
-press_mouth|int|否|是否压嘴类; 0.否、1.是
-folded|int|否|是否可折叠; 0.否、1.是
-personal_sensitive|int|否|是否个性敏感; 0.否、1.是
-light_luxury|int|否|是否轻奢; 0.否、1.是
-large_piece|int|否|是否大件; 0.否、1.是
-serial_num_control|int|否|是否序列号管控（3C产品）; 0.否、1.是
-smelled|int|否|是否气味商品; 0.否、1.是
-gift_product|int|否|是否赠品; 0.否、1.是
-easy_break|int|否|是否易破损; 0.否、1.是
-high_value|int|否|是否高值品; 0.否、1.是
-dangerous|int|否|是否危险品; 0.否、1.是
-thermostatic|int|否|是否恒温品; 0.否、1.是
-hang_security_tag|int|否|是否挂防伪标; 0.否、1.是
-twice_sale|int|否|是否可二次售卖; 0.否、1.是
-
-<a id ="GoodsPacSpecificationPush">商品箱规推送接口(网易考拉 -> WMS服务商)</a>
-
+multi\_record\_list|List\<JSONObject\>|否|多原产国信息列表,list内容为料号，原产国，国检备案号，海关备案号的json对象
+<span id ="GoodsPacSpecificationPush"></span>
+### 商品箱规推送接口(网易考拉 -> WMS服务商)
 
 请求URI：由WMS服务商提供
 
@@ -1718,24 +1669,24 @@ is_default| int |是|是否默认箱柜0 否,1 是
 
 ````json
 {
-  "id": 123,
-  "sku_id": "N9001-1805b9ce1b0742659b399e71f43ecd0b",
-  "unit_per_pac": 1,
-  "package_length": 2,
-  "package_width": 3,
-  "package_height": 4,
-  "package_volume": 5,
-  "weight_per_pac": 6,
-  "layer_per_salver": 7,
-  "pac_per_layer": 8,
-  "pac_per_salver": 9,
-  "is_two_salver": 0,
-  "is_default": 1
+	"id": 123,
+	"sku_id": "N9001-1805b9ce1b0742659b399e71f43ecd0b",
+	"unit_per_pac": 1,
+	"package_length": 2,
+	"package_width": 3,
+	"package_height": 4,
+	"package_volume": 5,
+	"weight_per_pac": 6,
+	"layer_per_salver": 7,
+	"pac_per_layer": 8,
+	"pac_per_salver": 9,
+	"is_two_salver": 0,
+	"is_default": 1
 }
 ````
 
-<a id ="GoodsInfoUpload">商品资料上传接口(WMS服务商 -> 网易考拉)</a>
-
+<span id ="GoodsInfoUpload"></span>
+### 商品资料上传接口(WMS服务商 -> 网易考拉)
 
 请求URI：/wms/skuinfo/upload
 
@@ -1749,29 +1700,29 @@ goods\_info\_list|List\<<a href="#StorageSkuBaseInfo">StorageSkuBaseInfo</a>\>|�
 
 ````json
 {
-  "goods_info_list": [{
-    "sku_id": "N21226-fd8501da8e48410092eaba32a6c1543c",
-    "sku_desc": "",
-    "product_sku_code": "7000000814364",
-    "goods_name": "考拉工厂店冷感两用枕垫",
-    "sku_barcode": "SSM1803455501",
-    "need_exp_manage": 0,
-    "expiration_days": 1080,
-    "sale_unit": "件",
-    "storage_limits_days": 0,
-    "shelf_limit_days": 0,
-    "storage_id": 21226,
-    "min_package_length": "280.0",
-    "min_package_width": "150.0",
-    "min_package_height": "20.0",
-    "min_package_size": "840000.000",
-    "actual_weight": "171.000"
-  }]
+	"goods_info_list": [{
+		"sku_id": "N21226-fd8501da8e48410092eaba32a6c1543c",
+		"sku_desc": "",
+		"product_sku_code": "7000000814364",
+		"goods_name": "考拉工厂店冷感两用枕垫",
+		"sku_barcode": "SSM1803455501",
+		"need_exp_manage": 0,
+		"expiration_days": 1080,
+		"sale_unit": "件",
+		"storage_limits_days": 0,
+		"shelf_limit_days": 0,
+		"storage_id": 21226,
+		"min_package_length": "280.0",
+		"min_package_width": "150.0",
+		"min_package_height": "20.0",
+		"min_package_size": "840000.000",
+		"actual_weight": "171.000"
+	}]
 }
 ````
 
-<a id ="StorageSkuBaseInfo">仓库商品资料模型(StorageSkuBaseInfo)</a>
-
+<span id ="StorageSkuBaseInfo"></span>
+### 仓库商品资料模型(StorageSkuBaseInfo)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String|是|SkuId
@@ -1798,7 +1749,8 @@ is_thermostat|Integer|是|是否需要恒温
 is\_disable\_aero|Integer|是|是否航空禁运
 is_dangerous|Integer|是|是否是危险品
 
-<a id ="GoodsParseValidPeriod">商品效期解读接口(WMS服务商 -> 网易考拉)</a>
+<span id ="GoodsParseValidPeriod"></span>
+### 商品效期解读接口(WMS服务商 -> 网易考拉)
 
 请求URI： /wms/skuinfo/parseValidPeriod
 
@@ -1828,165 +1780,29 @@ valid_period_result|<a href="#ValidPeriodResponseDTOModel">ValidPeriodResponseDT
 
 ````json
 {
-  "success": true,
-  "error_code": null,
-  "error_msg": "",
-  "valid_period_result": {
-    "date_type": 1,
-    "date": 1543562767746,
-    "format_date": "2018-11-20"
-  }
+	"success": true,
+	"error_code": null,
+	"error_msg": "",
+	"valid_period_result": {
+		"date_type": 1,
+		"date": 1543562767746,
+		"format_date": "2018-11-20"
+	}
 }
 ````
 
-<a id ="ValidPeriodResponseDTOModel">效期解读请求响应模型(ValidPeriodResponseDTO)</a> 
-
+<span id ="ValidPeriodResponseDTOModel"></span>
+### 效期解读请求响应模型(ValidPeriodResponseDTO)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 date_type|Integer|是|效期类型 1.生产日期,2.失效日期
 date|Long|是| 效期明文, timestamp
 format_date|String|是|效期明文格式化结果, yyyy-MM-dd
 
-  
-<a id ="PacSpecAdjustNotify">仓库箱规重测通知接口(网易考拉->WMS服务商)</a>
-
-请求URI： 由WMS服务商提供
-
-请求参数
-
-名称  | 类型 | 必填 | 描述
-------------- | ------------- | ------------- | -------------
-adjust_pac_skuids|List\<<a href="#PacSpecAdjustNotifyDto">PacSpecAdjustNotifyDto</a>\>|是|需要重测校准的箱规数据集
-
-
-<a id ="pacSpecAdjustNotifyDto">箱规重测校准通知模型(PacSpecAdjustNotifyDto)</a> 
-
-名称  | 类型 | 必填 | 描述
-------------- | ------------- | ------------- | -------------
-sku_id|String|是|仓库SkuId
-pac_specification|Integer|是|箱规
-
-示例：
-
-````json
-{
-"adjust_pac_skuids": [
-  { "sku_id": "N9001-1805b9ce1b0742659b399e71f43ecd0b", "pac_specification":1},
-  { "sku_id": "N9001-1805b9ce1b0742659b399e71f43ecd0b", "pac_specification":2}
-   ]
-}
-````
-<a id ="PacSpecPush">仓库箱规数据下发接口(网易考拉->WMS服务商)</a>
-
-请求URI： 由WMS服务商提供
-
-请求参数
-
-名称  | 类型 | 必填 | 描述
-------------- | ------------- | ------------- | -------------
-pac_specifications|List\<<a href="#pacSpecificationsDTO">PacSpecificationsDTO</a>\>|是|箱规资料下发
-
-示例：
-
-````json
- {
-  "pac_specifications": [
-    {
-      "sku_id": "N9001-1805b9ce1b0742659b399e71f43ecd0b",
-      "package_barcode": "XXXXX",
-      "pac_specification": 1,
-      "package_length": 2.9,
-      "package_width":  2.0,
-      "package_height": 1.8,
-      "weight_per_pac": 1,
-      "is_original_package":0,
-      "original_package_sent":1,
-      "layer_per_salver":3,
-      "pac_per_layer":4
-    },
-                {
-      "sku_id": "N9001-1805b9ce1b0742659b399e71f43ecd0b",
-      "package_barcode": "YYYYYY",
-      "pac_specification": 2,
-      "package_length": 3.91,
-      "package_width":  3.01,
-      "package_height": 2.8,
-      "weight_per_pac": 2,
-      "is_original_package":0,
-      "original_package_sent":1,
-      "layer_per_salver":3,
-      "pac_per_layer":5
-    }
-  ]
-}
-````
-<a id ="PacSpecUpload">仓库箱规数据上传接口(WMS服务商->网易考拉)</a>
-
-请求url: /wms/pacspec/upload
-
-请求参数
-
-名称  | 类型 | 必填 | 描述
-------------- | ------------- | ------------- | -------------
-pac_specifications|List\<<a href="#pacSpecificationsDTO">PacSpecificationsDTO</a>\>|是|箱规资料回传
-
-<a id ="pacSpecificationsDTO">箱规资料仓库回传(进销存下发)模型(PacSpecificationsDTO)</a> 
-
-
-名称  | 类型 | 必填 | 描述
-------------- | ------------- | ------------- | -------------
-package_barcode|String|否|外箱条码
-sku_id|String|是|仓库SKU_ID
-pac_specification|int|是|箱规（个）-  整数
-package_length|BigDecimal|是|箱长（cm) - 两位小数
-package_width|BigDecimal|是|箱宽（cm) - 两位小数
-package_height|BigDecimal|是|箱高（cm）-  两位小数
-weight_per_pac|BigDecimal|否|整箱重量（kg) - 3位小数
-is_original_package|int|否|是否原箱（Y/N) 0: 否 1: 是
-original_package_sent|int|否|是否可以原箱发货（Y/N) 0: 否 1: 是
-layer_per_salver|int|否|每托层数（层/托）- 整数
-pac_per_layer|int|否|每层箱数（箱/层）-  整数
-
-
-示例：
-
-````json
- {
-  "pac_specifications": [
-    {
-      "sku_id": "N9001-1805b9ce1b0742659b399e71f43ecd0b",
-      "package_barcode": "XXXXX",
-      "pac_specification": 1,
-      "package_length": 2.9,
-      "package_width":  2.0,
-      "package_height": 1.8,
-      "weight_per_pac": 1,
-      "is_original_package":0,
-      "original_package_sent":1,
-      "layer_per_salver":3,
-      "pac_per_layer":4
-    },
-                {
-      "sku_id": "N9001-1805b9ce1b0742659b399e71f43ecd0b",
-      "package_barcode": "YYYYYY",
-      "pac_specification": 2,
-      "package_length": 3.91,
-      "package_width":  3.01,
-      "package_height": 2.8,
-      "weight_per_pac": 2,
-      "is_original_package":0,
-      "original_package_sent":1,
-      "layer_per_salver":3,
-      "pac_per_layer":5
-    }
-  ]
-}
-````
-
 
 ## 快速理货相关
-<a id="ReceiptGoodsOrderCallback">收货报告回调接口 (WMS服务商 -> 网易考拉)</a>
-
+<span id="ReceiptGoodsOrderCallback"></span>
+###收货报告回调接口 (WMS服务商 -> 网易考拉)
 
 请求URI：/wms/receiptgoodsorder/callback
 
@@ -2013,57 +1829,57 @@ inbound_orders|List\<<a href="#ReceiptGoodsInboundDTO">ReceiptGoodsInboundDTO</a
 
 ````json
 {
-  "storage_receipt_num": "674555",
-  "bill_no": "674555",
-  "arrival_time": "2018-02-13 10:45:34",
-  "unload_time": "2018-02-13 10:45:34",
-  "tally_start_time": "2018-02-13 10:45:34",
-  "tally_end_time": "2018-02-13 10:45:34",
-  "tally_company": "公司1",
-  "declare_company": "公司2",
-  "declare_start_time": "2018-02-13 10:45:34",
-  "declare_end_time": "2018-02-13 10:45:34",
-  "stock_start_time": "2018-02-13 10:45:34",
-  "stock_end_time": "2018-02-13 10:45:34",
-  "tally_type": 0,
-  "inbound_orders": [{
-    "inbound_no": "123",
-    "inbound_type": 0,
-    "remark": "备注",
-    "arrival_begin_time": "2018-02-13 10:45:34",
-    "arrival_end_time": "2018-02-13 10:45:34",
-    "sku_volume_infos": [{
-            "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
-            "weight": 8,
-            "depth": 9,
-            "width": 10,
-            "height": 12,
-            "capacity_type": "S"
+	"storage_receipt_num": "674555",
+	"bill_no": "674555",
+	"arrival_time": "2018-02-13 10:45:34",
+	"unload_time": "2018-02-13 10:45:34",
+	"tally_start_time": "2018-02-13 10:45:34",
+	"tally_end_time": "2018-02-13 10:45:34",
+	"tally_company": "公司1",
+	"declare_company": "公司2",
+	"declare_start_time": "2018-02-13 10:45:34",
+	"declare_end_time": "2018-02-13 10:45:34",
+	"stock_start_time": "2018-02-13 10:45:34",
+	"stock_end_time": "2018-02-13 10:45:34",
+	"tally_type": 0,
+	"inbound_orders": [{
+		"inbound_no": "123",
+		"inbound_type": 0,
+		"remark": "备注",
+		"arrival_begin_time": "2018-02-13 10:45:34",
+		"arrival_end_time": "2018-02-13 10:45:34",
+		"sku_volume_infos": [{
+        		"sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+        		"weight": 8,
+        		"depth": 9,
+        		"width": 10,
+        		"height": 12,
+        		"capacity_type": "S"
         }],
-    "inbound_details": [{
-            "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
-            "product_cn_name": "品名",
-            "actual_material_num": "123A",
-            "purchase_material_num": "123B",
-            "actual_bar_code": "123C",
-            "sku_bar_code": "123D",
-            "unit": "件",
-            "diff_types": [100,101],
-            "packing_list_pn": "233",
-            "weight": 8,
-            "length": 9,
-            "width": 10,
-            "height": 12,
-            "desc_pic_url": ["http://123.com"],
-              "good_count": 8,          
-              "bad_count": 8,         
-              "primary_defective_count": 8,         
-              "secondary_defective_count": 8,         
-              "advent_count": 8,          
-              "total_count": 8,         
-              "diff_count": 8,          
-              "reject_count": 8,          
-              "batch_details": [{
+		"inbound_details": [{
+        		"sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+        		"product_cn_name": "品名",
+        		"actual_material_num": "123A",
+        		"purchase_material_num": "123B",
+        		"actual_bar_code": "123C",
+        		"sku_bar_code": "123D",
+        		"unit": "件",
+        		"diff_types": [100,101],
+        		"packing_list_pn": "233",
+        		"weight": 8,
+        		"length": 9,
+        		"width": 10,
+        		"height": 12,
+        		"desc_pic_url": ["http://123.com"],
+        	    "good_count": 8,	        
+        	    "bad_count": 8,	        
+        	    "primary_defective_count": 8,	        
+        	    "secondary_defective_count": 8,	        
+        	    "advent_count": 8,	        
+        	    "total_count": 8,	        
+        	    "diff_count": 8,	        
+        	    "reject_count": 8,	        
+        	    "batch_details": [{
                       "batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
                       "good_count": 10,
                       "bad_count": 10,
@@ -2089,23 +1905,23 @@ inbound_orders|List\<<a href="#ReceiptGoodsInboundDTO">ReceiptGoodsInboundDTO</a
                             "advent_count":10
                         }
                  ]
-    }],
-    "abnormal_details": [{
-            "storage_abnormal_detail_id":"123",
-            "img_url":"http://123",
-            "goods_name":"商品名称",
-            "sku_barcode":"123QAQ",
-            "sku_id":"34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
-            "abnormal_type":4546,
-            "abnormal_count":10,
-            "remark":"仓库备注",
-            "batch_due_date":"2018-11-19"
-    }]
-  }]
+		}],
+		"abnormal_details": [{
+		        "storage_abnormal_detail_id":"123",
+		        "img_url":"http://123",
+		        "goods_name":"商品名称",
+		        "sku_barcode":"123QAQ",
+		        "sku_id":"34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+		        "abnormal_type":4546,
+		        "abnormal_count":10,
+		        "remark":"仓库备注",
+		        "batch_due_date":"2018-11-19"
+		}]
+	}]
 }
 ````
-<a id="ReceiptGoodsInboundDTO">收货报告采购单实体(ReceiptGoodsInboundDTO)</a>
-
+<span id="ReceiptGoodsInboundDTO"></span>
+### 收货报告采购单实体(ReceiptGoodsInboundDTO)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 inbound_no|String (不超过100个字符)|是|入库单号
@@ -2117,8 +1933,8 @@ sku\_volume\_infos|List\<<a href="#SkuVolumeInfo">SkuVolumeInfo</a>\>|否|sku体
 inbound_details|List\<<a href="#ReceiptGoodsInboundDetailDTO">ReceiptGoodsInboundDetailDTO</a>\>|是|收货明细
 abnormal_details|List\<<a href="#ReceiptGoodsAbnormalDetailDTO">ReceiptGoodsAbnormalDetailDTO</a>\>|否|异常数据行
 
-<a id="ReceiptGoodsInboundDetailDTO">理货单入库明细(ReceiptGoodsInboundDetailDTO)</a>
-
+<span id="ReceiptGoodsInboundDetailDTO"></span>
+### 理货单入库明细(ReceiptGoodsInboundDetailDTO)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)|是|SkuId
@@ -2147,8 +1963,8 @@ reject_count| Integer |是|拒收数量
 batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|是|入库批次明细
 trace_detail|List\<<a href="#TraceDetail" target="_self">TraceDetail</a>\>|否|出入库溯源明细(兼容老的溯源接口，后续废弃)
 
-<a id="ReceiptGoodsAbnormalDetailDTO">理货异常数据行(ReceiptGoodsAbnormalDetailDTO)</a>
-
+<span id="ReceiptGoodsAbnormalDetailDTO"></span>
+### 理货异常数据行(ReceiptGoodsAbnormalDetailDTO)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 storage\_abnormal\_detail\_id|String (不超过255个字符)|是|仓库的异常数据id
@@ -2161,8 +1977,8 @@ abnormal_count|Integer|是|异常数量
 remark|String|否|仓库备注
 batch\_due\_date|String|否|批次到期日 yyyy-MM-dd 异常类型为高临期和低临期时必填
 
-<a id="ReceiptGoodsOrderAuditStatePush">收货报告审核结果推送 (网易考拉 -> WMS服务商)</a>
-
+<span id="ReceiptGoodsOrderAuditStatePush"></span>
+###收货报告审核结果推送 (网易考拉 -> WMS服务商)
 
 请求URI：由wms服务商提供
 
@@ -2176,12 +1992,12 @@ storage\_receipt\_num|String（不超过255个字符）|是|仓库收货单号
 
 ````json
 {
-  "storage_receipt_num": "674555"
+	"storage_receipt_num": "674555"
 }
 ````
 
-<a id="ReceiptGoodsOrderAbnormalTaskPush">异常任务处理意见推送 (网易考拉 -> WMS服务商)</a>
-
+<span id="ReceiptGoodsOrderAbnormalTaskPush"></span>
+###异常任务处理意见推送 (网易考拉 -> WMS服务商)
 
 请求URI：由wms服务商提供
 
@@ -2199,16 +2015,16 @@ related\_order\_type|Integer|否|异常关联单据类型 1采购单 2属性调�
 
 ````json
 {
-  "storage_abnormal_detail_id": "674555",
-  "handling_suggestion": 4,
-  "remark": "新建采购单",
-  "related_no": "674555",
-  "related_order_type":1
+	"storage_abnormal_detail_id": "674555",
+	"handling_suggestion": 4,
+	"remark": "新建采购单",
+	"related_no": "674555",
+	"related_order_type":1
 }
 ````
 
-<a id="ReceiptGoodsOrderAbnormalTaskCallback">异常任务处理结果回调 (WMS服务商 -> 网易考拉)</a>
-
+<span id="ReceiptGoodsOrderAbnormalTaskCallback"></span>
+###异常任务处理结果回调 (WMS服务商 -> 网易考拉)
 
 请求URI：/wms/abnormaldetail/callback
 
@@ -2225,11 +2041,11 @@ abnormal_detail|<a href="#ReceiptGoodsAbnormalDetailDTO" target="_self">ReceiptG
 
 ````json
 {
-  "storage_abnormal_detail_id": "674555",
-  "related_no": "674555",
-  "related_order_type": 3,
-  "abnormal_detail": {
-      "storage_abnormal_detail_id":"123",
+	"storage_abnormal_detail_id": "674555",
+	"related_no": "674555",
+	"related_order_type": 3,
+	"abnormal_detail": {
+	    "storage_abnormal_detail_id":"123",
         "img_url":"http://123",
         "goods_name":"商品名称",
         "sku_barcode":"123QAQ",
@@ -2238,275 +2054,14 @@ abnormal_detail|<a href="#ReceiptGoodsAbnormalDetailDTO" target="_self">ReceiptG
         "abnormal_count":10,
         "remark":"仓库备注",
         "batch_due_date":"2018-11-19"
-  }
+	}
 }
 ````
 
-## 出库申请相关
-<a id="outboundApply">出库申请接口（WMS服务商 -> 网易考拉）</a>
-
-请求URI:/wms/outbound/apply
-
-请求参数：
-
-名称  | 类型 | 必填 | 描述
-------------- | ------------- | ------------- | -------------
-apply_no  | String  | 是 | 申请单号
-type  | int | 是 | 申请类型（100：次品报废）
-reason  | int | 是 | 申请原因（100：次品出库）
-remark  | String  | 否 | 备注
-apply_items | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 申请单明细
-
-示例：
-
-````
-{
-  "reason": "出库申请单的原因",
-  "apply_no": "apply123456",
-  "type":100,
-  "apply_items": [{
-    "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
-    "good_count": 10,
-    "bad_count": 10,
-    "primary_defective_count": 10,
-    "secondary_defective_count": 10,
-    "advent_count": 10,
-    "batch_detail": [{
-        "batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
-        "good_count": 10,
-        "bad_count": 10,
-        "primary_defective_count": 10,
-        "secondary_defective_count": 10,
-        "advent_count": 10
-      },
-      {
-        "batch_no": "4d45c03b678c12e2487fb8b20c673ba0",
-        "good_count": 10,
-        "bad_count": 10,
-        "primary_defective_count": 10,
-        "secondary_defective_count": 10,
-        "advent_count": 10
-      }
-    ],
-    "trace_detail": [{
-        "inbound_no": "714721",
-        "good_count": 10,
-        "bad_count": 10,
-        "primary_defective_count": 10,
-        "secondary_defective_count": 10,
-        "advent_count": 10
-      },
-      {
-        "inbound_no": "359102",
-        "good_count": 10,
-        "bad_count": 10,
-        "primary_defective_count": 10,
-        "secondary_defective_count": 10,
-        "advent_count": 10
-      }
-    ]
-  }]
-}
-````
-
-<a id="outboundApplyResult">出库申请审核结果推送（网易考拉 -> WMS服务商）</a>
-
-请求URI：
-
-请求参数
-
-名称  | 类型 | 必填 | 描述
-------------- | ------------- | ------------- | -------------
-result | int |是|审核结果: 1:拒绝；0：通过
-apply_no | String |是|出库申请单号
-related_no | String | 否 |关联出库单号（result为0时必填）
-reject_reason | String | 否 | 拒绝原因
-
-````
-示例：
-
-{
-  "result": 0,
-  "apply_no": "OUT-APPLY-20181527128560151",
-  "related_no": "20181527128560151",
-  "reject_reason": "库存数据不一致"
-}
-````
-## 冻结解冻相关
-<a id ="kaolaFreeze">冻结(考拉发起)</a>
-
-请求URI：
-
-请求参数
-
-名称  | 类型 | 必填 | 描述
-------------- | ------------- | ------------- | -------------
-freeze_no | String |是|冻结单号
-reason | int | 是 | 冻结原因 冻结原因 0 QC布控拦截 1海关冻结 2商品待调查 3商品条码待重贴 4商品待测量 5库内丢失冻结 6待贴商品条码
-handle_type | int | 是 | 处理方式类型， 1拦截（已仓库已作业订单是否拦截）
-freeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 冻结明细
-unfreeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 解冻明细（只用于先解冻后冻结场景）
-
-
-示例：
-
-````
-{
-  "freeze_no": "123456",
-  "reason": 0,
-  "intercept_type":0,
-  "freeze_detail": [{
-    "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
-    "good_count": 10,
-    "bad_count": 10,
-    "primary_defective_count": 10,
-    "secondary_defective_count": 10,
-    "advent_count": 10,
-    "batch_detail": [{
-        "batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
-        "good_count": 10,
-        "bad_count": 10,
-        "primary_defective_count": 10,
-        "secondary_defective_count": 10,
-        "advent_count": 10
-      },
-      {
-        "batch_no": "4d45c03b678c12e2487fb8b20c673ba0",
-        "good_count": 10,
-        "bad_count": 10,
-        "primary_defective_count": 10,
-        "secondary_defective_count": 10,
-        "advent_count": 10
-      }]
- 
-  }],
-"unfreeze_detail": [{
-    "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
-    "good_count": 10,
-    "bad_count": 10,
-    "primary_defective_count": 10,
-    "secondary_defective_count": 10,
-    "advent_count": 10,
-    "batch_detail": [{
-        "batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
-        "good_count": 10,
-        "bad_count": 10,
-        "primary_defective_count": 10,
-        "secondary_defective_count": 10,
-        "advent_count": 10
-      },
-      {
-        "batch_no": "4d45c03b678c12e2487fb8b20c673ba0",
-        "good_count": 10,
-        "bad_count": 10,
-        "primary_defective_count": 10,
-        "secondary_defective_count": 10,
-        "advent_count": 10
-      }]
- 
-  }]
-}
-````
-
-响应参数：
-
-名称  | 类型 | 必填 | 描述
-------------- | ------------- | ------------- | -------------
-success_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 成功冻结明细
-
-<a id ="kaolaUnfreeze">冻结处理(考拉发起)</a>
-
-请求URI：
-
-请求参数
-
-名称  | 类型 | 必填 | 描述
-------------- | ------------- | ------------- | -------------
-freeze_no | String |是|冻结单号
-handle_type | int | 是 | 处理类型，0正常售卖，1等级转换
-remark | String | 否 | 备注
-
-````
-{
-  "freeze_no": "123456",
-  "handle_type":0,
-  "remark":"已完成"
-}
-````
-<a id ="wmsFreeze">冻结(仓库发起)</a>
-
-请求URI：/wms/freeze/apply
-
-请求参数
-
-名称  | 类型 | 必填 | 描述
-------------- | ------------- | ------------- | -------------
-freeze_no | String |是|冻结单号
-reason | int | 是 | 冻结原因 0 QC布控拦截 1海关冻结 2商品待调查 3商品条码待重贴 4商品待测量 5库内丢失冻结 6待贴商品条码
-freeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 申请单明细
-
-示例：
-
-````
-{
-  "freeze_no": "123456",
-  "reason": 0,
-  "intercept_type":0,
-  "freeze_detail": [{
-    "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
-    "good_count": 10,
-    "bad_count": 10,
-    "primary_defective_count": 10,
-    "secondary_defective_count": 10,
-    "advent_count": 10,
-    "batch_detail": [{
-        "batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
-        "good_count": 10,
-        "bad_count": 10,
-        "primary_defective_count": 10,
-        "secondary_defective_count": 10,
-        "advent_count": 10
-      },
-      {
-        "batch_no": "4d45c03b678c12e2487fb8b20c673ba0",
-        "good_count": 10,
-        "bad_count": 10,
-        "primary_defective_count": 10,
-        "secondary_defective_count": 10,
-        "advent_count": 10
-      }]
- 
-  }]
-}
-````
-
-响应参数：
-
-名称  | 类型 | 必填 | 描述
-------------- | ------------- | ------------- | -------------
-success_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 成功冻结明细
-
-
-<a id ="wmsUnfreeze">冻结处理(仓库发起)</a>
-
-请求URI：/wms/freeze/handle
-
-请求参数
-
-名称  | 类型 | 必填 | 描述
-------------- | ------------- | ------------- | -------------
-freeze_no | String |是|冻结单号
-remark | String | 否 | 备注
-
-````
-{
-  "freeze_no": "123456",
-  "remark":"已完成"
-}
-````
 
 ## 其他
-<a id ="SkuDeclarationCallback">报关报检单号回传接口(WMS服务商 -> 网易考拉)</a>
+<span id ="SkuDeclarationCallback"></span>
+### 报关报检单号回传接口(WMS服务商 -> 网易考拉)
 
 请求URI：/wms/skudeclaration/callback
 
@@ -2522,26 +2077,26 @@ sku_items|List\<<a href="#SkuDeclaration">SkuDeclaration</a>\>|是|商品报关�
 
 ````json
 {
-  "inbound_no": "676899",
-  "inbound_type": 0,
-  "sku_items": [{
-    "sku_id": "N81-c6ecc19ffa5e42c1a12213b62ecf7486",
-    "declare_no": "NO-243434",
-    "declare_time": "2017-11-21 00:00:00",
-    "inspect_no": "NO-243434",
-    "inspect_time": "2017-11-2100:00:00"
-  }, {
-    "sku_id": "N81-V6ecc19ffa5e42c1a12213b62ecf7486",
-    "declare_no": "NO-243434",
-    "declare_time": "2017-11-21 00:00:00",
-    "inspect_no": "NO-243434",
-    "inspect_time": "2017-11-2100:00:00"
-  }]
+	"inbound_no": "676899",
+	"inbound_type": 0,
+	"sku_items": [{
+		"sku_id": "N81-c6ecc19ffa5e42c1a12213b62ecf7486",
+		"declare_no": "NO-243434",
+		"declare_time": "2017-11-21 00:00:00",
+		"inspect_no": "NO-243434",
+		"inspect_time": "2017-11-2100:00:00"
+	}, {
+		"sku_id": "N81-V6ecc19ffa5e42c1a12213b62ecf7486",
+		"declare_no": "NO-243434",
+		"declare_time": "2017-11-21 00:00:00",
+		"inspect_no": "NO-243434",
+		"inspect_time": "2017-11-2100:00:00"
+	}]
 }
 ````
 
-<a id ="SkuDeclaration">商品报关报检单号模型(SkuDeclaration)</a>
-
+<span id ="SkuDeclaration"></span>
+### 商品报关报检单号模型(SkuDeclaration)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)|是|SkuId
@@ -2550,8 +2105,8 @@ declare_time|String|是|报关时间 格式：yyyy-MM-dd HH:mm:ss
 inspect_no|String|是|报检单号（保税仓采购入库时必填）
 inspect_time|String|是|报检时间 格式：yyyy-MM-dd HH:mm:ss
 
-<a id ="PackVideoCallback">打包视频回传接口(WMS服务商 -> 网易考拉)</a>
-
+<span id ="PackVideoCallback"></span>
+### 打包视频回传接口(WMS服务商 -> 网易考拉)
 
 请求URI：/wms/packvideo/callback
 
@@ -2566,13 +2121,13 @@ urls|List\<String\>|是|打包视频链接
 
 ````json
 {
-  "order_ids": ["2018052019070950110940618"],
-  "urls": ["http://1.192.90.130:8080/D:/shipin/2018-05-21/F_20180521_120440219688_1_18.avi"]
+	"order_ids": ["2018052019070950110940618"],
+	"urls": ["http://1.192.90.130:8080/D:/shipin/2018-05-21/F_20180521_120440219688_1_18.avi"]
 }
 ````
 
-<a id ="DeclarationCallback">清关完成回调接口(WMS服务商 -> 网易考拉)</a>
-
+<span id ="DeclarationCallback"></span>
+### 清关完成回调接口(WMS服务商 -> 网易考拉)
 
 请求URI：/wms/declaration/callback
 
@@ -2586,18 +2141,18 @@ out_orders|List\<<a href="#GoodsPassOrder">GoodsPassOrder</a>\>|是|清关订单
 
 ````json
 {
-  "out_orders": [{
-    "order_id": "2018051219300000209259934",
-    "transport_order_id": "120417707245",
-    "transport_service_code": "ZTO-GZ",
-    "out_time": "2018-05-2115:58:09",
-    "out_city": "广州"
-  }]
+	"out_orders": [{
+		"order_id": "2018051219300000209259934",
+		"transport_order_id": "120417707245",
+		"transport_service_code": "ZTO-GZ",
+		"out_time": "2018-05-2115:58:09",
+		"out_city": "广州"
+	}]
 }
 ````
 
-<a id ="GoodsPassOrder">订单清关信息模型(GoodsPassOrder)</a>
-
+<span id ="GoodsPassOrder"></span>
+### 订单清关信息模型(GoodsPassOrder)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 order_id|String|是|订单号
@@ -2606,8 +2161,8 @@ transport\_service\_code|String|是|物流商代码
 out_time|String|是|出关时间 格式: yyyy-MM-dd HH:mm:ss
 out_city|String|是|出关城市
 
-<a id ="storageCapacityCallback">库容信息回传接口</a>
-
+<span id ="storageCapacityCallback"></span>
+### 库容信息回传接口
 请求URI：/wms/storageCapacity/callback
 
 请求参数:
@@ -2616,8 +2171,8 @@ out_city|String|是|出关城市
 ------------- | ------------- | ------------- | -------------
 locator\_info\_list|List\<<a href="#Locator">Locator</a>\>|是|仓库库容信息列表，一次最多回传100个
 
-<a id ="Locator">商品库位信息模型(Locator)</a>
-
+<span id ="Locator"></span>
+### 商品库位信息模型(Locator)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 locator_id|String|是|库位编码
@@ -2628,16 +2183,16 @@ locator_width|long|是|库位体积:宽mm
 locator_height|long|是|库位体积:高mm
 locator_items|List\<<a href="#LocatorItems">LocatorItems</a>\>|是|库位商品信息
 
-<a id ="LocatorItems">商品库位信息模型(LocatorItems)</a>
-
+<span id ="LocatorItems"></span>
+### 商品库位信息模型(LocatorItems)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String|是|skuid
 sku_capacity|long|是|商品体积mm
 batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|是|出入库批次明细
 
-<a id ="StorageAcsCallback">仓库回传运单和笼车关系给分拨中心接口</a>
-
+<span id ="StorageAcsCallback"></span>
+### 仓库回传运单和笼车关系给分拨中心接口
 请求URI：/wms/acs/cageBilloNoMapCallback
 
 限制条件：必须一次性将当前笼车所有运单完整回调
@@ -2655,16 +2210,16 @@ order_billnos|List\<<a href="#OrderBillNo">OrderBillNo</a>\>|是|订单运单编
 
 ````json
 {
-  "order_billnos": [{
-    "order_id": "2018051219300000209259934",
-    "billno": "120417707245"
+	"order_billnos": [{
+		"order_id": "2018051219300000209259934",
+		"billno": "120417707245"
  
-  },{
-    "order_id": "2018051219300000209259933",
-    "billno": "120417707246"
+	},{
+		"order_id": "2018051219300000209259933",
+		"billno": "120417707246"
  
-  }],
-  "casecar_no": "F02561454"
+	}],
+	"casecar_no": "F02561454"
 }
 ````
 
@@ -2679,14 +2234,14 @@ allocate\_batch\_no|String|是|批次号
 
 ````json
 {
-  "success":true,
-  "error_code":200,
-  "error_msg":"",
-  "allocate_batch_no":"20180928140300123"
+	"success":true,
+	"error_code":200,
+	"error_msg":"",
+	"allocate_batch_no":"20180928140300123"
 }
 ````
-<a id ="PushAcs">运单批次信息推送接口</a>
-
+<span id ="PushAcs"></span>
+### 运单批次信息推送接口
 
 接口描述：因为一辆快递车绑定运单号过多，为防止出现报文过大引起超时情况，采用分片推送，考拉保证所有分片信息中不出现重复运单号
 
@@ -2705,8 +2260,8 @@ total_shared|Integer|是|总分片数,若总分片数是5，则当前分片数�
 total_count|Integer|是|交接批次运单总数量
 order_billnos|List\<<a href="#OrderBillNo">OrderBillNo</a>\>|是|订单运单编号列表，一次性最多推送1000运单订单号
 
-<a id ="OrderBillNo">订单运单信息模型(OrderBillNo)</a>
-
+<span id ="OrderBillNo"></span>
+### 订单运单信息模型(OrderBillNo)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 order_id|String|是|订单号
@@ -2732,8 +2287,8 @@ billno|String|是|运单号
 
 ##通用数据模型定义
 
-<a id ="SkuDetail">商品出入库详情模型(SkuDetail)</a>
-
+<span id ="SkuDetail"></span>
+### 商品出入库详情模型(SkuDetail)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)||SkuId
@@ -2745,57 +2300,55 @@ secondary\_defective\_count|int|是|出入库二级残次数量
 advent_count|int|是|出入库临期品数量
 batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|否|出入库批次明细（WMS服务商回调必填，网易推送数据非必填）
 trace_detail|List\<<a href="#TraceDetail" target="_self">TraceDetail</a>\>|否|出入库溯源明细(兼容老的溯源接口，后续废弃)
-loading_details|List\<<a href="#LoadingDetails" target="_self">LoadingDetails</a>\>|否|装载清单 三中心转仓出库必填
-
 
 ````json
 {
-  "sku_id":"34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
-  "good_count":10,
-  "bad_count":10,
-  "primary_defective_count":10,
-  "secondary_defective_count":10,
-  "advent_count":10,
-  "batch_detail":[
-    {
-      "batch_no":"6e119db085fb0045f9224cbdf7de9f1a",
-      "good_count":10,
-      "bad_count":10,
-      "primary_defective_count":10,
-      "secondary_defective_count":10,
-      "advent_count":10
-    },
-    {
-      "batch_no":"4d45c03b678c12e2487fb8b20c673ba0",
-      "good_count":10,
-      "bad_count":10,
-      "primary_defective_count":10,
-      "secondary_defective_count":10,
-      "advent_count":10
-    }
-  ],
-  "trace_detail":[
-    {
-      "inbound_no":"714721",
-      "good_count":10,
-      "bad_count":10,
-      "primary_defective_count":10,
-      "secondary_defective_count":10,
-      "advent_count":10
-    },
-    {
-      "inbound_no":"359102",
-      "good_count":10,
-      "bad_count":10,
-      "primary_defective_count":10,
-      "secondary_defective_count":10,
-      "advent_count":10
-    }
-  ]
+	"sku_id":"34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+	"good_count":10,
+	"bad_count":10,
+	"primary_defective_count":10,
+	"secondary_defective_count":10,
+	"advent_count":10,
+	"batch_detail":[
+		{
+			"batch_no":"6e119db085fb0045f9224cbdf7de9f1a",
+			"good_count":10,
+			"bad_count":10,
+			"primary_defective_count":10,
+			"secondary_defective_count":10,
+			"advent_count":10
+		},
+		{
+			"batch_no":"4d45c03b678c12e2487fb8b20c673ba0",
+			"good_count":10,
+			"bad_count":10,
+			"primary_defective_count":10,
+			"secondary_defective_count":10,
+			"advent_count":10
+		}
+	],
+	"trace_detail":[
+		{
+			"inbound_no":"714721",
+			"good_count":10,
+			"bad_count":10,
+			"primary_defective_count":10,
+			"secondary_defective_count":10,
+			"advent_count":10
+		},
+		{
+			"inbound_no":"359102",
+			"good_count":10,
+			"bad_count":10,
+			"primary_defective_count":10,
+			"secondary_defective_count":10,
+			"advent_count":10
+		}
+	]
 }
 ````
-<a id ="BatchDetail">商品批次库存模型(BatchDetail)</a>
-
+<span id ="BatchDetail"></span>
+### 商品批次库存模型(BatchDetail)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 batch_no|String (不超过64个字符)|否|批次号 详情见<a href="#BatchInterpretation">批次相关概念（回传必传）</a>
@@ -2808,8 +2361,8 @@ secondary\_defective\_count|int|是|二级残次数量
 advent_count|int|是|临期品数量
 sort|int|否|顺序（申报相关）
 
-<a id ="TraceDetail">商品溯源库存模型(TraceDetail)</a>
-
+<span id ="TraceDetail"></span>
+### 商品溯源库存模型(TraceDetail)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 inbound_no|String (不超过64个字符)|是|入库单号（溯源场景就是采购单号）
@@ -2818,30 +2371,8 @@ bad_count|int|是|次品数量
 primary\_defective\_count|int|是|一级残次数量
 secondary\_defective\_count|int|是|二级残次数量
 advent_count|int|是|临期品数量
-
-<a id ="LoadingDetails">装载清单(LoadingDetails)</a>
-
-名称  | 类型 | 必填 | 描述
-------------- | ------------- | ------------- | -------------
-loading_no|String (不超过64个字符)|是|装载单号信息
-pallet_details|List\<<a href="#PalletDetails" target="_self">PalletDetails</a>\>|是|托盘详情
-
-<a id ="PalletDetails">托盘详情(PalletDetails)</a>
-
-名称  | 类型 | 必填 | 描述
-------------- | ------------- | ------------- | -------------
-pallet_no|String (不超过64个字符)|是|托盘单号信息
-carton_details|List\<<a href="#CartonDetails" target="_self">CartonDetails</a>\>|是|装箱详情
-
-<a id ="CartonDetails">托盘详情(CartonDetails)</a>
-
-名称  | 类型 | 必填 | 描述
-------------- | ------------- | ------------- | -------------
-carton_no|String (不超过64个字符)|是|托盘单号信息
-sku_details|List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>|是|sku详情
-
-
-<a id ="countryms">原产国编码与原产国名对应关系</a>
+###原产国编码与原产国名对应关系
+维护地址：https://trade-kl.netease.com/countryms/page.do
 
 code | 原产国 |
 --- | ---|
@@ -3076,3 +2607,35 @@ code | 原产国 |
 622|帕劳共和国
 623|法属波利尼西亚
 625|瓦利斯和浮图纳
+
+
+<span id ="queryOrderPushInfo"></span>
+### 用户订单信息查询接口
+请求URI：/wms/orderInfo/query
+
+请求参数:
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+order_id|String|是|订单号
+响应参数：
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+order\_info|<a href="#UserOrderPush">StorageOrder</a>|是|订单信息
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
