@@ -1633,6 +1633,7 @@ sku\_base\_infos|List\<<a href="#SkuBaseInfo">SkuBaseInfo</a>\>|是|商品基础
     "thermostatic": 1,
     "hang_security_tag": 1,
     "twice_sale": 1
+  }]
 }
 ````
 
