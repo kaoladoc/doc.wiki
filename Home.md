@@ -1520,6 +1520,7 @@ sku\_base\_infos|List\<<a href="#SkuBaseInfo">SkuBaseInfo</a>\>|是|商品基础
     "value_added_tax_rate": "0.17",
     "warehouse_limit_days": 548,
     "weight": "0.120000",
+    "multi_record_list":[{"ciq_record_no":"2016040623TAXHSCODE00005941","cus_record_no":"","origin_country":"142","product_sku_code":"7000000075762"},{"ciq_record_no":"","cus_record_no":"K47000018000007033","origin_country":"143","product_sku_code":"7000000075763"}],
     "expire_risk_days": 123,
     "goods_form": 0,
     "outer_pack_material": 1,
@@ -1612,7 +1613,8 @@ sku\_base\_infos|List\<<a href="#SkuBaseInfo">SkuBaseInfo</a>\>|是|商品基础
     "value_added_tax": "001",
     "value_added_tax_rate": "0.17",
     "warehouse_limit_days": 548,
-    "weight": "0.120000"
+    "weight": "0.120000",
+    "multi_record_list":[{"ciq_record_no":"2016040623TAXHSCODE00005941","cus_record_no":"","origin_country":"142","product_sku_code":"7000000075762"},{"ciq_record_no":"","cus_record_no":"K47000018000007033","origin_country":"143","product_sku_code":"7000000075763"}]
   }]
 }
 ````
@@ -1672,6 +1674,7 @@ ciq\_record\_no|String (不超过128个字符)|否|商品国检备案号
 item\_no|String (不超过20个字符)|否|项号
 item\_no\_name|String (不超过20个字符)|否|项号名称
 batch_attribute |List\<String\>|是|批次属性列表以半角逗号分隔 purchase\_id:采购单号 production\_date:生产日期 expiration\_date: 失效日期 production\_batch: 生产批次 origin\_country:原产国
+multi_record_list|List<JSONObject>|否|多原产国信息列表,list内容为料号，原产国，国检备案号，海关备案号的json对象
 expire_risk_days|int|否|临期高风险天数
 goods_form|int|否|商品形态; 1.固体、2.液体、3.粉末
 outer_pack_material|int|否|商品外包装材料; 1.塑料、2.纸质、3.玻璃、0.其他
