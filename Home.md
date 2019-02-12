@@ -1614,8 +1614,7 @@ sku\_base\_infos|List\<<a href="#SkuBaseInfo">SkuBaseInfo</a>\>|是|商品基础
     "value_added_tax_rate": "0.17",
     "warehouse_limit_days": 548,
     "weight": "0.120000",
-    "multi_record_list":[{"ciq_record_no":"2016040623TAXHSCODE00005941","cus_record_no":"","origin_country":"142","product_sku_code":"7000000075762"},{"ciq_record_no":"","cus_record_no":"K47000018000007033","origin_country":"143","product_sku_code":"7000000075763"}]
-  }],
+    "multi_record_list":[{"ciq_record_no":"2016040623TAXHSCODE00005941","cus_record_no":"","origin_country":"142","product_sku_code":"7000000075762"},{"ciq_record_no":"","cus_record_no":"K47000018000007033","origin_country":"143","product_sku_code":"7000000075763"}],
     "expire_risk_days": 123,
     "goods_form": 0,
     "outer_pack_material": 1,
