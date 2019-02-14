@@ -1441,6 +1441,10 @@ inventory|List\<<a href="#InventoryAdjustmentInfo">InventoryAdjustmentInfo</a>\>
 
 <a id="QueryPurchase">查询采购单入库时间接口</a>
 
+请求URI：/wms/inbound/time/query
+
+请求参数
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 purchase_id| Long |是|采购单id
