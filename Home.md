@@ -53,6 +53,7 @@
   * <a href="#PacSpecAdjustNotify">仓库箱规重测通知接口</a>
   * <a href="#PacSpecPush">仓库箱规数据下发接口</a>
   * <a href="#PacSpecUpload">仓库箱规数据回传接口</a>
+  * <a href="#SkuDifferenceAdjustNotify">商品长宽高重量差异重测通知接口</a>
   * <SPAN style="TEXT-DECORATION: line-through">商品类目结构查询接口(废弃)</SPAN>
 * 快速理货相关
     * <a href="#ReceiptGoodsOrderCallback">收货报告回调接口</a>
@@ -2007,7 +2008,61 @@ pac_per_layer|int|否|每层箱数（箱/层）-  整数
   ]
 }
 ````
+<a id ="SkuDifferenceAdjustNotify">商品长宽高重量差异重测通知接口(网易考拉->WMS服务商)</a>
 
+请求URI： 由WMS服务商提供
+
+请求参数
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+adjust_sku_info|List\<<a href="#skuInfoAdjustNotifyDto">SkuInfoAdjustNotifyDto</a>\>|是|需要重测校准的长宽高重量数据集
+
+
+<a id ="skuInfoAdjustNotifyDto">商品长宽高重量差异校准通知模型(SkuInfoAdjustNotifyDto)</a> 
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+sku_id|String|是|仓库SkuId
+length|BigDecimal|否|商品长, 保留两位小数; 单位: mm  
+width|BigDecimal|否|商品宽, 保留两位小数; 单位: mm
+height|BigDecimal|否|商品高, 保留两位小数; 单位: mm
+weight|BigDecimal|否|商品毛重，保留三位小数; 单位: kg
+operate_type|Integer|是| 操作类型 1. 测量长宽高 2. 测量毛重 3. 测量长宽高及毛重
+
+
+示例：
+
+````json
+{
+	"adjust_sku_info": [
+		{
+			"sku_id": "N24578-0f48cc6c07e24a648f3bb2684de5a047",
+			"length": 130.00,
+			"width": 79.00,
+			"height": 79.00,
+			"weight": 0.22,
+			"operate_type": 3
+		},
+		{
+			"sku_id": "N24578-1805b9ce1b0742659b399e71f43ecd0b",
+			"length": 208.00,
+			"width": 96.00,
+			"height": 54.00,
+			"weight": 0.61,
+			"operate_type": 2
+		},
+		{
+			"sku_id": "N24578-f52fe9be855648c6990f283ed7db9d15",
+			"length": 130.00,
+			"width": 90.00,
+			"height": 10.00,
+			"weight": 0.02,
+			"operate_type": 1
+		}
+	]
+}
+````
 
 ## 快速理货相关
 <a id="ReceiptGoodsOrderCallback">收货报告回调接口 (WMS服务商 -> 网易考拉)</a>
