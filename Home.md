@@ -2024,10 +2024,10 @@ adjust_sku_info|List\<<a href="#skuInfoAdjustNotifyDto">SkuInfoAdjustNotifyDto</
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String|是|仓库SkuId
-length|BigDecimal|否|商品长, 保留两位小数; 单位: mm  
-width|BigDecimal|否|商品宽, 保留两位小数; 单位: mm
-height|BigDecimal|否|商品高, 保留两位小数; 单位: mm
-weight|BigDecimal|否|商品毛重，保留三位小数; 单位: kg
+length|BigDecimal|否|商品长(mm), 保留两位小数; 单位: 毫米
+width|BigDecimal|否|商品宽(mm), 保留两位小数; 单位: 毫米
+height|BigDecimal|否|商品高(mm), 保留两位小数; 单位: 毫米
+weight|BigDecimal|否|商品毛重(kg)，保留三位小数; 单位: 千克
 operate_type|Integer|是| 操作类型 1. 测量长宽高 2. 测量毛重 3. 测量长宽高及毛重
 
 
