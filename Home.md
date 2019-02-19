@@ -1464,7 +1464,7 @@ stock_in_time|Long|是|入库时间
   "error_msg": "",
   "error_code": null,
   "purchase_order": [{
-    "purchase_id": "N81-c6ecc19ffa5e42c1a12213b62ecf7486",
+    "purchase_id": 165829,
     "stock_in_time": 1550539470000
   }]
 }
