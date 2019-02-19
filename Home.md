@@ -1235,7 +1235,7 @@ batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|是|�
 ------------- | ------------- | ------------- | -------------
 return\_order\_no|String||售后服务单号
 order_id|String||订单号
-transport\_order\_id|String||运单号
+transport\_order\_id|String||提单号
 logistics_company|String||物流公司
 type|int||退货单类型
 container_no|String||包裹容器号
