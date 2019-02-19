@@ -1448,13 +1448,27 @@ inventory|List\<<a href="#InventoryAdjustmentInfo">InventoryAdjustmentInfo</a>\>
 
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
-purchase_id| Long |是|采购单id
+purchase_id| List<Long> |是|采购单id(不超过100)
 
 响应参数：
 
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
+purchase_id|Long|是|采购单id
 stock_in_time|Long|是|入库时间
+示例：
+
+````json
+{
+  "success": true,
+  "error_msg": "",
+  "error_code": null,
+  "purchase_order": [{
+    "purchase_id": "N81-c6ecc19ffa5e42c1a12213b62ecf7486",
+    "stock_in_time": 1550539470000
+  }]
+}
+````
 
 
 
