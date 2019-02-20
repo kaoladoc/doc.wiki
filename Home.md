@@ -1457,8 +1457,8 @@ purchase_id| List<Long> |是|采购单id(不超过100)
 
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
-purchase_id|Long|是|采购单id
-stock_in_time|Long|是|入库时间
+purchase_stock_in|List\<<a href="#PurchaseStockIn">PurchaseStockIn</a>\>|是|采购单入库详情
+
 示例：
 
 ````json
