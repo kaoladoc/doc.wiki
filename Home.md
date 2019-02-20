@@ -2937,6 +2937,13 @@ carton_details|List\<<a href="#CartonDetails" target="_self">CartonDetails</a>\>
 carton_no|String (不超过64个字符)|是|托盘单号信息
 sku_details|List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>|是|sku详情
 
+<a id ="PurchaseStockIn">采购入库(PurchaseStockIn)</a>
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+purchase_id|Long|是|采购单id
+stock_in_time|Long|是|入库时间
+
 
 <a id ="countryms">原产国编码与原产国名对应关系</a>
 
