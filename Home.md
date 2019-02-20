@@ -453,13 +453,16 @@ capacity_type|String (不超过1个字符)|否|POP必填 体积类型:(S \| M \|
 ------------- | ------------- | ------------- | -------------
 inbound_no|String (不超过100个字符)|是|入库单号
 inbound_type|int|是|入库单类型 0:采购入库 1:调拨入库 2:普通入库单
+stock_in_time|long|是|采购入库入库时间
 
 示例：
 
 ````json
 {
   "inbound_no": "",
-  "inbound_type": 0
+  "inbound_type": 0,
+  "stock_in_time": 1550640913000
+
 }
 ````
 
