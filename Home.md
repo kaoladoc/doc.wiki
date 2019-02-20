@@ -2843,6 +2843,7 @@ advent_count|int|是|出入库临期品数量
 batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|否|出入库批次明细（WMS服务商回调必填，网易推送数据非必填）
 trace_detail|List\<<a href="#TraceDetail" target="_self">TraceDetail</a>\>|否|出入库溯源明细(兼容老的溯源接口，后续废弃)
 loading_details|List\<<a href="#LoadingDetails" target="_self">LoadingDetails</a>\>|否|装载清单 三中心转仓出库必填
+purchase_stock|List\<<a href="#PurchaseStockIn" target="_self">PurchaseStockIn</a>\>|否|转仓入库，推送原始采购单考拉入库时间
 
 
 ````json
