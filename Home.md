@@ -859,6 +859,9 @@ sku\_bar\_code|String|是|sku条码
 unit|String|是|最小售卖单位
 good_count| Integer |是|良品数量
 bad_count| Integer |是|次品数量
+primary_defective_count| Integer |是|一级残次数量
+secondary_defective_count| Integer |是|二级残次数量
+advent_count| Integer |是|临期品数量
 total_count| Integer |是|合计数量
 reject_count| Integer |是|拒收数量
 diff_types|List\<Integer\>|否|差异或到货问题描述类型：100：质量问题，101：效期问题，102：到货异常，103：数据不符，104：箱单不符，105：包装问题
