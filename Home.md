@@ -2934,7 +2934,7 @@ pallet_details|List\<<a href="#PalletDetails" target="_self">PalletDetails</a>\>
 pallet_no|String (不超过64个字符)|是|托盘单号信息
 carton_details|List\<<a href="#CartonDetails" target="_self">CartonDetails</a>\>|是|装箱详情
 
-<a id ="CartonDetails">托盘详情(CartonDetails)</a>
+<a id ="CartonDetails">装箱详情(CartonDetails)</a>
 
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
