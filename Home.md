@@ -2908,7 +2908,7 @@ secondary\_defective\_count|int|是|二级残次数量
 advent_count|int|是|临期品数量
 sort|int|否|顺序（申报相关）
 production_date|String|否|生产日期 格式：yyyy-MM-dd (目前退货推送服务商用)
-expiration_date|String|否|失效日期 (目前退货推送服务商用)
+expiration_date|String|否|失效日期 格式：yyyy-MM-dd (目前退货推送服务商用)
 production_batch|String|否|由生产厂家提供 (目前退货推送服务商用)
 
 
