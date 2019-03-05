@@ -1312,6 +1312,7 @@ code_ts|String|否|行邮税号 退货入保税区必填
 unit|String|否|计量单位 退货入保税区必填
 note|String|否|备注 退货入保税区必填
 batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|是|出入库批次明细
+return_batch_detail|List\<<a href="#ReturnBatchDetail" target="_self">ReturnBatchDetail</a>\>|是|退货推送服务商明细
 
 <a id ="ReturnOrderCallbackSkuDetail">退货单入库回调商品模型(ReturnOrderCallbackSkuDetail)</a>
 
@@ -2911,6 +2912,24 @@ sort|int|否|顺序（申报相关）
 production_date|String|否|生产日期 格式：yyyy-MM-dd (目前退货推送服务商用)
 expiration_date|String|否|失效日期 格式：yyyy-MM-dd (目前退货推送服务商用)
 production_batch|String|否|由生产厂家提供 (目前退货推送服务商用)
+
+
+<a id ="ReturnBatchDetail">退货批次库存模型(ReturnBatchDetail)</a>
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+batch_no|String (不超过64个字符)|否|批次号 详情见<a href="#BatchInterpretation">批次相关概念</a>
+origin_country|String|否|原产国代码 
+purchase_id|long|是|采购单号 
+good_count|int|是|良品数量
+bad_count|int|是|次品数量
+primary\_defective\_count|int|是|一级残次数量
+secondary\_defective\_count|int|是|二级残次数量
+advent_count|int|是|临期品数量
+production_date|String|否|生产日期
+expiration_date|String|否|失效日期
+production_batch|String|否|由生产厂家提供 
+serial_number|String|否|序列号管理的商品填写
 
 
 <a id ="TraceDetail">商品溯源库存模型(TraceDetail)</a>
