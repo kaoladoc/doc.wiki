@@ -1229,7 +1229,7 @@ order_origins|List\<<a href="#UserOrderSkuOriginDetail">UserOrderSkuOriginDetail
 batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|是|出入库批次明细
 
 <span id ="queryOrderPushInfo"></span>
-### 用户订单信息查询接口
+## 用户订单信息查询接口
 请求URI：/wms/orderInfo/query
 
 请求参数:
