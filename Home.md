@@ -34,7 +34,7 @@
   * <a href="#UserOrderCancel">用户订单取消接口</a>
   * <a href="#UserOrderModify">用户订单修改接口</a>
   * <a href="#UserOrderCallback">用户订单出库回调接口</a>
-  * <a href="#queryOrderPushInfo">用户订单信息查询接口</a>
+  * <a href="#QueryOrderPushInfo">用户订单信息查询接口</a>
 * 用户订单退货入库场景
   * <a href="#ReturnOrderPush">用户订单退货入库推送接口</a>
   * <a href="#ReturnOrderCallback">用户退货订单入库回调接口</a>
@@ -1228,7 +1228,7 @@ anti\_fake\_code\_list|List\<String\>|否|防伪码列表 数量要和qty一致
 order_origins|List\<<a href="#UserOrderSkuOriginDetail">UserOrderSkuOriginDetail</a>\>|是|订单溯源信息
 batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|是|出入库批次明细
 
-<span id ="queryOrderPushInfo"></span>
+<a id ="QueryOrderPushInfo"></a>
 ## 用户订单信息查询接口
 请求URI：/wms/orderInfo/query
 
