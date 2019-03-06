@@ -2901,14 +2901,17 @@ purchase_stock|List\<<a href="#PurchaseStockIn" target="_self">PurchaseStockIn</
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 batch_no|String (不超过64个字符)|否|批次号 详情见<a href="#BatchInterpretation">批次相关概念（回传必传）</a>
-origin_country|String|否|原产国代码 指定原产国发货
-purchase_id|long|否|采购单号 指定采购单发货
+origin_country|String|否|原产国代码 指定原产国发货或者退货推送服务商
+purchase_id|long|否|采购单号 指定采购单发货或者退货推送服务商
 good_count|int|是|良品数量
 bad_count|int|是|次品数量
 primary\_defective\_count|int|是|一级残次数量
 secondary\_defective\_count|int|是|二级残次数量
 advent_count|int|是|临期品数量
 sort|int|否|顺序（申报相关）
+production_date|String|否|生产日期 格式：yyyy-MM-dd (目前退货推送服务商用)
+expiration_date|String|否|失效日期 格式：yyyy-MM-dd (目前退货推送服务商用)
+production_batch|String|否|由生产厂家提供 (目前退货推送服务商用)
 
 
 <a id ="ReturnBatchDetail">退货批次库存模型(ReturnBatchDetail)</a>
