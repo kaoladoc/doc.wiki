@@ -974,7 +974,7 @@ owner\_type|int||渠道信息
 channel\_id| String ||渠道Id
 channel\_name| String ||渠道名称
 main\_goods\_name| String ||主商品名称
-neutral\_package|int||包装类型 0：海淘 1代表中性包装 2拼团包装 3考拉工厂店包装 4礼盒包装 5美学包装 6考拉之星包装
+neutral\_package|int||包装类型 0：海淘 1代表中性包装 2拼团包装 3考拉工厂店包装 4礼盒包装 5美学包装 6考拉之星包装 60线下店 61企业购
 remark| String ||订单备注 目前为预留字段
 goods\_delcare\_id| String ||个人物品申报单预录入号码
 customs\_release\_method| String ||杭州或郑州海关放行方式
@@ -1002,6 +1002,13 @@ order\_collect\_time|String|否|应揽收时间
 shunt|String|否|订单分流信息
 aging\_product\_name|String|否|时效产品名称
 warehouse\_production\_priority|int|否|仓库生产优先级
+ebp\_code|String|否|电商平台编码
+ebp\_name|String|否|电商平台名字
+ebc\_code|String|否|电商企业编码
+ebc\_name|String|否|电商企业名字
+assure\_code|String|否|担保企业代码
+ebp\_ciq\_code|String|否|电商平台国检编码
+ebp\_ciq\_name|String|否|电商平台国检名称
 
 <a id="UserOrderCancel">用户订单取消接口(网易考拉 -> WMS服务商)</a>
 
@@ -2917,7 +2924,7 @@ purchase_stock|List\<<a href="#PurchaseStockIn" target="_self">PurchaseStockIn</
 ------------- | ------------- | ------------- | -------------
 batch_no|String (不超过64个字符)|否|批次号 详情见<a href="#BatchInterpretation">批次相关概念（回传必传）</a>
 origin_country|String|否|原产国代码 指定原产国发货
-purchase_id|long|否|采购单号 指定采购单发货
+purchase_id|Long|否|采购单号 指定采购单发货
 good_count|int|是|良品数量
 bad_count|int|是|次品数量
 primary\_defective\_count|int|是|一级残次数量
