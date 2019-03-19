@@ -1146,8 +1146,8 @@ batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|否|�
 order\_detail\_tax|BigDecimal|否|订单明细税额 上海保税仓使用
 seq\_no|String|否|备案商品序号
 barcode|String|否|商品条码
-gross\_weight|BigDecimal|否|毛重
-net\_weight|BigDecimal|否|净重
+gross\_weight|BigDecimal|否|毛重 单位：克
+net\_weight|BigDecimal|否|净重 单位：克
 
 
 
