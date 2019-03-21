@@ -1101,6 +1101,9 @@ package\_material\_list|List\<<a href="#OrderPackageMaterial">OrderPackageMateri
 surcharge_list|List\<<a href="#Surcharge">Surcharge</a>\>|否|订单额外附加费编码列表
 order_items|List\<<a href="#UserOrderSkuDetail">UserOrderSkuDetail</a>\>|否|物品清单，发货（300）时需要填写物品列表，其他子状态不需要
 lack_items|List\<<a href="#OrderLackDetail">OrderLackDetail</a>\>|否|缺货详细清单，分拣缺货（400）时需要填写物品列表，其他子状态不需要
+declare_port_name|String|否|出库报关口岸 POP认证仓必填
+declare_port|String|否|出库报关口岸编码 POP认证仓必填
+exit_declare_no|String|否|出库申报单号 POP认证仓必填
 
 <a id ="OrderPayInfo"> 订单推送支付信息模型(OrderPayInfo)</a>
 
@@ -1221,10 +1224,17 @@ remark|String|否| 其他原因 reason = 5 时必填
 
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
-purchase_id|String (不超过64个字符)|是|入库单号 订单出库溯源场景下既采购单号
+purchase_id|String (不超过64个字符)|是|入库单号 订单出库溯源场景下既采购单号，POP认证仓无采购单默认传 -1
 batch_id|String|是|批次id 仓库定义的批次号
 expire_date|String|是|失效日期 格式：yyyy-MM-dd
 count|int|是|当前采购单下，批次下商品的数量
+start_port|String|否|起运港 POP认证仓必填
+start_time|Long|否|启运时间 POP认证仓必填
+trans_type|String|否|运输方式 POP认证仓必填
+import_port|String|否|进口口岸 POP认证仓必填
+declare_no|String|否|报关单号  POP认证仓必填
+import_port_name|String|否|报关口岸 POP认证仓必填
+import_port_code|String|否|报关口岸编码 POP认证仓必填
 
 <a id ="UserOrderSkuDetail">订单出库商品模型(UserOrderSkuDetail)</a>
 
@@ -2927,8 +2937,8 @@ purchase_stock|List\<<a href="#PurchaseStockIn" target="_self">PurchaseStockIn</
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 batch_no|String (不超过64个字符)|否|批次号 详情见<a href="#BatchInterpretation">批次相关概念（回传必传）</a>
-origin_country|String|否|原产国代码 指定原产国发货
-purchase_id|Long|否|采购单号 指定采购单发货
+origin_country|String|否|原产国代码 指定原产国发货 POP认证仓必填
+purchase_id|Long|否|采购单号 指定采购单发货 POP认证仓无采购单号默认传-1
 good_count|int|是|良品数量
 bad_count|int|是|次品数量
 primary\_defective\_count|int|是|一级残次数量
