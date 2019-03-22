@@ -2936,7 +2936,7 @@ purchase_stock|List\<<a href="#PurchaseStockIn" target="_self">PurchaseStockIn</
 
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
-batch_no|String (不超过64个字符)|否|批次号 详情见<a href="#BatchInterpretation">批次相关概念（回传必传）</a>
+batch_no|String (不超过64个字符)|否|批次号 详情见<a href="#BatchInterpretation">批次相关概念（回传必传，pop认证仓非必填）</a>
 origin_country|String|否|原产国代码 指定原产国发货 POP认证仓必填
 purchase_id|Long|否|采购单号 指定采购单发货 POP认证仓无采购单号默认传-1
 good_count|int|是|良品数量
