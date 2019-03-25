@@ -1232,8 +1232,8 @@ start_port|String|否|起运港 POP认证仓必填
 start_time|Long|否|启运时间 POP认证仓必填
 trans_type|String|否|运输方式(1、海运 2、陆运 3、空运 4、其他) POP认证仓必填，填写编码
 import_port|String|否|进口口岸 POP认证仓必填
-declare_no|String|否|报关单号  POP认证仓必填
-import_port_name|String|否|报关口岸 POP认证仓必填
+declare_no|String|否|入区报关单号  POP认证仓必填
+import_port_name|String|否|报关口岸(进区海关) POP认证仓必填
 import_port_code|String|否|报关口岸编码 POP认证仓必填
 
 <a id ="UserOrderSkuDetail">订单出库商品模型(UserOrderSkuDetail)</a>
