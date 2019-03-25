@@ -2993,7 +2993,7 @@ carton_details|List\<<a href="#CartonDetails" target="_self">CartonDetails</a>\>
 
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
-carton_no|String (不超过64个字符)|是|托盘单号信息
+carton_no|String (不超过64个字符)|是|想单号信息
 sku_details|List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>|是|sku详情
 
 <a id ="PurchaseStockIn">采购入库(PurchaseStockIn)</a>
