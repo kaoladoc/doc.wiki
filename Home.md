@@ -1102,7 +1102,7 @@ surcharge_list|List\<<a href="#Surcharge">Surcharge</a>\>|否|订单额外附加
 order_items|List\<<a href="#UserOrderSkuDetail">UserOrderSkuDetail</a>\>|否|物品清单，发货（300）时需要填写物品列表，其他子状态不需要
 lack_items|List\<<a href="#OrderLackDetail">OrderLackDetail</a>\>|否|缺货详细清单，分拣缺货（400）时需要填写物品列表，其他子状态不需要
 declare_port_name|String|否|出区报关口岸 POP认证仓必填
-declare_port|String|否|出区报关口岸编码 POP认证仓必填
+declare_port|String|否|出区报关口岸编码(<a href="#declPort">清关口岸编码</a>) POP认证仓必填
 exit_declare_no|String|否|出区申报单号 POP认证仓必填
 
 <a id ="OrderPayInfo"> 订单推送支付信息模型(OrderPayInfo)</a>
@@ -1234,7 +1234,7 @@ trans_type|String|否|运输方式(1、海运 2、陆运 3、空运 4、其他) 
 import_port|String|否|进口口岸 POP认证仓必填
 declare_no|String|否|入区报关单号  POP认证仓必填
 import_port_name|String|否|报关口岸(进区海关) POP认证仓必填
-import_port_code|String|否|报关口岸编码 POP认证仓必填
+import_port_code|String|否|报关口岸编码(<a href="#declPort">清关口岸编码</a>) POP认证仓必填
 
 <a id ="UserOrderSkuDetail">订单出库商品模型(UserOrderSkuDetail)</a>
 
@@ -3239,3 +3239,29 @@ code | 原产国 |
 622|帕劳共和国
 623|法属波利尼西亚
 625|瓦利斯和浮图纳
+<a id ="declPort">清关口岸名称及对应代码</a>
+
+code | 清关口岸 |
+--- | ---|
+杭州电子口岸|2991
+宁波北仑海关|3105
+郑州电子口岸|4611
+广州机场|5141
+重庆电子口岸|8012
+北京电子口岸|0127
+天津电子口岸|0213
+深圳电子口岸|5349
+广州南沙口岸|5165
+青岛电子口岸|4258
+东莞保税物流中心|5220
+苏州吴江综保区|2390
+苏州工业园综保区|2381
+金义综保区|2924
+宁波梅山保税港区|3117
+北京亦庄物流|0130
+上海保税区|2246
+广州萝岗|5133
+福州加工|3520
+义乌保税物流中心|2923
+郑州新郑海关|4612
+渝贸园区|8015
