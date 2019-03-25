@@ -1101,9 +1101,9 @@ package\_material\_list|List\<<a href="#OrderPackageMaterial">OrderPackageMateri
 surcharge_list|List\<<a href="#Surcharge">Surcharge</a>\>|否|订单额外附加费编码列表
 order_items|List\<<a href="#UserOrderSkuDetail">UserOrderSkuDetail</a>\>|否|物品清单，发货（300）时需要填写物品列表，其他子状态不需要
 lack_items|List\<<a href="#OrderLackDetail">OrderLackDetail</a>\>|否|缺货详细清单，分拣缺货（400）时需要填写物品列表，其他子状态不需要
-declare_port_name|String|否|出库报关口岸 POP认证仓必填
-declare_port|String|否|出库报关口岸编码 POP认证仓必填
-exit_declare_no|String|否|出库申报单号 POP认证仓必填
+declare_port_name|String|否|出区报关口岸 POP认证仓必填
+declare_port|String|否|出区报关口岸编码 POP认证仓必填
+exit_declare_no|String|否|出区申报单号 POP认证仓必填
 
 <a id ="OrderPayInfo"> 订单推送支付信息模型(OrderPayInfo)</a>
 
