@@ -1228,6 +1228,7 @@ purchase_id|String (不超过64个字符)|是|入库单号 订单出库溯源场
 batch_id|String|是|批次id 仓库定义的批次号
 expire_date|String|是|失效日期 格式：yyyy-MM-dd
 count|int|是|当前采购单下，批次下商品的数量
+origin_country|String|否|原产国 POP认证仓必填
 start_port|String|否|起运港 POP认证仓必填
 start_time|Long|否|启运时间 POP认证仓必填
 trans_code|Integer|否|运输方式(1、海运 2、陆运 3、空运 4、其他) POP认证仓必填，填写编码
@@ -1247,7 +1248,7 @@ imei_num|List\<String\>|否|串号列表 高价仓特有字段
 anti\_fake\_type|String|否|防伪码类型
 anti\_fake\_code\_list|List\<String\>|否|防伪码列表 数量要和qty一致
 order_origins|List\<<a href="#UserOrderSkuOriginDetail">UserOrderSkuOriginDetail</a>\>|是|订单溯源信息
-batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|是|出入库批次明细
+batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|是|出入库批次明细(POP认证仓非必填)
 
 <a id ="QueryOrderPushInfo"></a>
 ## 用户订单信息查询接口
@@ -2936,9 +2937,9 @@ purchase_stock|List\<<a href="#PurchaseStockIn" target="_self">PurchaseStockIn</
 
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
-batch_no|String (不超过64个字符)|否|批次号 详情见<a href="#BatchInterpretation">批次相关概念（回传必传，pop认证仓非必填）</a>
-origin_country|String|否|原产国代码 指定原产国发货 POP认证仓必填
-purchase_id|Long|否|采购单号 指定采购单发货 POP认证仓无采购单号默认传-1
+batch_no|String (不超过64个字符)|否|批次号 详情见<a href="#BatchInterpretation">批次相关概念（回传必传）</a>
+origin_country|String|否|原产国代码 指定原产国发货
+purchase_id|Long|否|采购单号 指定采购单发货
 good_count|int|是|良品数量
 bad_count|int|是|次品数量
 primary\_defective\_count|int|是|一级残次数量
