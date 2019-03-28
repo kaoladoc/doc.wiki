@@ -1228,7 +1228,7 @@ purchase_id|String (不超过64个字符)|是|入库单号 订单出库溯源场
 batch_id|String|是|批次id 仓库定义的批次号
 expire_date|String|是|失效日期 格式：yyyy-MM-dd
 count|int|是|当前采购单下，批次下商品的数量
-origin_country|String|否|原产国 POP认证仓必填
+origin_country|String|否|原产国代码(<a href="#countryms">原产国代码与原产国名称对应关系</a>) POP认证仓必填
 start_port|String|否|起运港 POP认证仓必填
 start_time|Long|否|启运时间 POP认证仓必填
 trans_code|Integer|否|运输方式(1、海运 2、陆运 3、空运 4、其他) POP认证仓必填，填写编码
