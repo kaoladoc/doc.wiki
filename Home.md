@@ -78,6 +78,7 @@
   * <a href="#StorageAcsCallback">仓库回传运单和笼车关系给分拨中心接口</a>
   * <a href="#PushAcs">运单批次信息推送接口</a>
   * <a href="#countryms">原产国编码与原产国名对应关系</a>
+  * <a href ="#declPort">清关口岸名称及对应代码</a>
   * 物流轨迹查询接口
   * 供应商全量库存同步接口
   * 地推考拉小店订单回调接口
