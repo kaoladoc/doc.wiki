@@ -976,7 +976,7 @@ channel\_name| String ||渠道名称
 main\_goods\_name| String ||主商品名称
 neutral\_package|int||包装类型 0：海淘 1代表中性包装 2拼团包装 3考拉工厂店包装 4礼盒包装 5美学包装 6考拉之星包装 60线下店 61企业购
 remark| String ||订单备注 目前为预留字段
-goods\_delcare\_id| String ||个人物品申报单预录入号码
+goods\_delcare\_id| String ||个人物品申报单预录入号码(清单编号)
 customs\_release\_method| String ||杭州或郑州海关放行方式
 order\_goods\_amount| BigDecimal ||订单货款 单位：元 币种：人民币 杭州秀品保税仓使用
 order\_total\_amount| BigDecimal ||订单实付金额 单位：元 币种：人民币 杭州秀品保税仓使用
