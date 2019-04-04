@@ -2071,7 +2071,7 @@ pac_per_layer|int|否|每层箱数（箱/层）-  整数
 ````
 
 
-<span id ="GoodsSuitComponentQuery"></span>
+<a id ="GoodsSuitComponentQuery"></a>
 ### 商品套装资料查询接口(WMS服务商 -> 网易考拉)
 
 请求URI： /wms/skuinfo/
@@ -2096,7 +2096,7 @@ sku\_id|String|是|仓库SkuId
 ------------- | ------------- | ------------- | -------------
 valid_period_result|<a href="#GoodsSuitComponentResponseDTOModel">GoodsSuitComponentResponseDTO</a>|是|效期解读结果
 
-<span id ="GoodsSuitComponentResponseDTOModel"></span>
+<a id ="GoodsSuitComponentResponseDTOModel"></a>
 ### 商品套装资料查询响应模型(GoodsSuitComponentResponseDTO)
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
