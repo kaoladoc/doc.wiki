@@ -2103,9 +2103,9 @@ valid_period_result|<a href="#GoodsSuitComponentResponseDTOModel">GoodsSuitCompo
 id|Long|是|id
 suit_related_id|Long|是| 套装商品选品表ID
 suit_mm_sku_id|String|是|套装商品mm_sku_id
-suit_mm_sku_id|String|是|套装商品的仓库sku_id
+suit_sku_id|String|是|套装商品的仓库sku_id
 component_mm_sku_id|String|是|成分商品mm_sku_id
-component_mm_sku_id|String|是|成分商品的仓库sku_id
+component_sku_id|String|是|成分商品的仓库sku_id
 component_sku_barcode|String|是|成分sku条码
 component_goods_name|String|是|成分商品名称
 component_sku_desc|String|是|成分商品sku规格描述
