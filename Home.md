@@ -55,6 +55,7 @@
   * <a href="#PacSpecPush">仓库箱规数据下发接口</a>
   * <a href="#PacSpecUpload">仓库箱规数据回传接口</a>
   * <a href="#SkuDifferenceAdjustNotify">商品长宽高重量差异重测通知接口</a>
+  * <a href="#GoodsSuitComponentQuery">商品套装资料查询接口</a>
   * <SPAN style="TEXT-DECORATION: line-through">商品类目结构查询接口(废弃)</SPAN>
 * 快速理货相关
     * <a href="#ReceiptGoodsOrderCallback">收货报告回调接口</a>
