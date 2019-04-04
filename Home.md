@@ -2069,6 +2069,90 @@ pac_per_layer|int|否|每层箱数（箱/层）-  整数
   ]
 }
 ````
+
+
+<span id ="GoodsSuitComponentQuery"></span>
+### 商品套装资料查询接口(WMS服务商 -> 网易考拉)
+
+请求URI： /wms/skuinfo/
+
+请求参数：
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+sku\_id|String|是|仓库SkuId
+
+示例：
+
+````json
+{
+"sku_ids": ["987654321","123456789"] 
+}
+````
+
+响应参数：
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+valid_period_result|<a href="#GoodsSuitComponentResponseDTOModel">GoodsSuitComponentResponseDTO</a>|是|效期解读结果
+
+示例：
+
+````json
+{
+	"success": true,
+	"error_code": null,
+	"error_msg": "",
+	"goods_suit_component_result_list": [{
+		"id": 162767746,
+		"suit_related_id": 15435,
+		"suit_mm_sku_id": "987654321",
+		"suit_sku_id": "987654321",
+		"component_mm_sku_id": "123456789",
+		"component_sku_id": "123456789",
+		"component_sku_barcode": "172272102",
+		"component_goods_name": "组合套装商品名称",
+		"component_sku_desc": "组合套装商品描述",
+		"count": 2,
+		"purchase_unit_price": "172.000",
+		"status": 0
+	},{
+		"id": 162767746,
+		"suit_related_id": 15435,
+		"suit_mm_sku_id": "987654321",
+		"suit_sku_id": "987654321",
+		"component_mm_sku_id": "123456789",
+		"component_sku_id": "123456789",
+		"component_sku_barcode": "172272102",
+		"component_goods_name": "组合套装商品名称",
+		"component_sku_desc": "组合套装商品描述",
+		"count": 2,
+		"purchase_unit_price": "172.000",
+		"status": 0
+	}]
+}
+````
+
+<span id ="GoodsSuitComponentResponseDTOModel"></span>
+### 商品套装资料查询响应模型(GoodsSuitComponentResponseDTO)
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+id|Long|是|id
+suit_related_id|Long|是| 套装商品选品表ID
+suit_mm_sku_id|String|是|套装商品mm_sku_id
+suit_mm_sku_id|String|是|套装商品的仓库sku_id
+component_mm_sku_id|String|是|成分商品mm_sku_id
+component_mm_sku_id|String|是|成分商品的仓库sku_id
+component_sku_barcode|String|是|成分sku条码
+component_goods_name|String|是|成分商品名称
+component_sku_desc|String|是|成分商品sku规格描述
+count|Integer|是|数量
+purchase_unit_price|BigDecimal|是|采购单价
+status|Integer|是|0：正常，-1：已删除
+
+
+
+
 <a id ="SkuDifferenceAdjustNotify">商品长宽高重量差异重测通知接口(网易考拉->WMS服务商)</a>
 
 请求URI： 由WMS服务商提供
