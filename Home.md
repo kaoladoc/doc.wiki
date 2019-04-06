@@ -3071,6 +3071,15 @@ advent_count|int|是|临期品数量
 loading_no|String (不超过64个字符)|是|装载单号信息
 pallet_details|List\<<a href="#PalletDetails" target="_self">PalletDetails</a>\>|是|托盘详情
 
+<a id ="DeliveryOrders">交货单信息(DeliveryOrders)</a>
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+delivery_order_no|String (不超过64个字符)|是|交货单号信息
+pallet_details|List\<<a href="#PalletDetails" target="_self">PalletDetails</a>\>|是|托盘详情
+destination_storage_id|Long|是|目的RDC仓库id
+destination_storage_name|String|是|目的RDC仓库名称
+
 <a id ="PalletDetails">托盘详情(PalletDetails)</a>
 
 名称  | 类型 | 必填 | 描述
@@ -3082,7 +3091,10 @@ carton_details|List\<<a href="#CartonDetails" target="_self">CartonDetails</a>\>
 
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
-carton_no|String (不超过64个字符)|是|想单号信息
+carton_no|String (不超过64个字符)|是|箱单号信息
+weight|String (不超过64个字符)|是|箱重量
+volume|String (不超过64个字符)|是|箱体积
+damage_identification|int|是|损坏标识 0 正常 1 损坏
 sku_details|List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>|是|sku详情
 
 <a id ="PurchaseStockIn">采购入库(PurchaseStockIn)</a>
