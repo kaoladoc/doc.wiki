@@ -345,7 +345,7 @@ delivery_orders|List\<<a href="#DeliveryOrders" target="_self">DeliveryOrders</a
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 inbound_no|String (不超过100个字符)|是|入库单号
-inbound_type|int|是|入库单类型 0:采购入库 1:调拨入库 2:普通入库单
+inbound_type|int|是|入库单类型 0:采购入库 1:调拨入库 2:普通入库单 3:TC预约单
 
 示例：
 
@@ -366,12 +366,13 @@ inbound_type|int|是|入库单类型 0:采购入库 1:调拨入库 2:普通入�
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 inbound_no|String (不超过100个字符)|是|入库单号
-inbound_type|int|是|入库单类型 0:采购入库 1:调拨入库 2:普通入库单
+inbound_type|int|是|入库单类型 0:采购入库 1:调拨入库 2:普通入库单 3:TC预约单
 remark|String (不超过200个字符)|否|备注
 arrival\_begin\_time| String (不超过19个字符) |否|入库开始时间 格式：yyyy-MM-dd HH:mm:ss
 arrival\_end\_time| String (不超过19个字符) |否|入库结束时间 格式：yyyy-MM-dd HH:mm:ss
 sku_details|List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>|是|SKU入库明细
 sku\_volume\_infos|List\<<a href="#SkuVolumeInfo" target="_self">SkuVolumeInfo</a>\>|否|SKU体积信息 POP入仓必填
+delivery_orders|List\<<a href="#DeliveryOrders" target="_self">DeliveryOrders</a>\>|否|TC预约单类型 该节点必填
 
 示例：
 
