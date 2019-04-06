@@ -483,7 +483,7 @@ stock_in_time|long|是|采购入库入库时间
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 outbound_no|String (不超过100个字符)|是|出库单号
-outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出库 5:退货供应商 6:POP提货 7:次品报废，8:TC转运RDC
+outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出库 5:退货供应商 6:POP提货 7:次品报废 8:TC转运RDC
 is_dispatched|ini|条件必填|分销出库时必填,是否配送 0:不配送 1:配送
 contacts|String|否|出库联系人
 phone| String |否|出库联系人电话
@@ -566,7 +566,7 @@ sku_details|List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>|是|SKU出
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 outbound_no|String (不超过100个字符)|是|出库单号
-outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出库 5:退货供应商 6:POP提货
+outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出库 5:退货供应商 6:POP提货 7:次品报废 8:TC转仓出库
 
 示例：
 
@@ -588,7 +588,7 @@ outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出�
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 outbound_no|String (不超过100个字符)|是|出库单号
-outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出库 5:退货供应商 6:POP提货 7:TC转运RDC
+outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出库 5:退货供应商 6:POP提货 7:次品报废 8:TC转仓出库
 outbound_status|int|是|10打托完成 20部分发运 30 已发运
 operate_time|long|否|操作时间
 remark|String (不超过200个字符)|否|备注
@@ -650,7 +650,7 @@ loading_details|List\<<a href="#LoadingDetails" target="_self">LoadingDetails</a
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 outbound_no|String (不超过100个字符)|是|出库单号
-outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出库 5:退货供应商 6:POP提货
+outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出库 5:退货供应商 6:POP提货 7:次品报废 8:TC转仓出库
 
 示例：
 
