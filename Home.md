@@ -588,7 +588,7 @@ outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出�
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 outbound_no|String (不超过100个字符)|是|出库单号
-outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出库 5:退货供应商 6:POP提货
+outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出库 5:退货供应商 6:POP提货 7:TC转运RDC
 outbound_status|int|是|10打托完成 20部分发运 30 已发运
 operate_time|long|否|操作时间
 remark|String (不超过200个字符)|否|备注
