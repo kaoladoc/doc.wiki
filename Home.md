@@ -2967,7 +2967,6 @@ billno|String|是|运单号
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)||SkuId
-origin_country|String|否|原产国代码 采购入库原产国
 good_count|int|是|出入库良品数量
 bad_count|int|是|出入库次品数量
 primary\_defective\_count|int|是|出入库一级残次数量
