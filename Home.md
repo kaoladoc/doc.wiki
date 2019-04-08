@@ -2097,7 +2097,7 @@ sku\_id|String|是|仓库SkuId
 
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
-valid_period_result|<a href="#GoodsSuitComponentResponseDTOModel">GoodsSuitComponentResponseDTO</a>|是|效期解读结果
+goods_suit_component_result_list|<a href="#GoodsSuitComponentResponseDTOModel">GoodsSuitComponentResponseDTO</a>|是|商品套装信息结果
 
 <a id ="GoodsSuitComponentResponseDTOModel"></a>
 ### 商品套装资料查询响应模型(GoodsSuitComponentResponseDTO)
@@ -2108,7 +2108,7 @@ suit_related_id|Long|是| 套装商品选品表ID
 suit_mm_sku_id|String|是|套装商品mm_sku_id
 suit_sku_id|String|是|套装商品的仓库sku_id
 component_mm_sku_id|String|是|成分商品mm_sku_id
-component_sku_id|String|是|成分商品的仓库sku_id
+component_sku_id|String|是|同仓库下成分商品的仓库sku_id
 component_sku_barcode|String|是|成分sku条码
 component_goods_name|String|是|成分商品名称
 component_sku_desc|String|是|成分商品sku规格描述
