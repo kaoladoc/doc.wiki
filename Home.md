@@ -1108,7 +1108,7 @@ order_items|List\<<a href="#UserOrderSkuDetail">UserOrderSkuDetail</a>\>|否|物
 lack_items|List\<<a href="#OrderLackDetail">OrderLackDetail</a>\>|否|缺货详细清单，分拣缺货（400）时需要填写物品列表，其他子状态不需要
 declare_port_name|String|否|出区报关口岸 POP认证仓必填
 declare_port|String|否|出区报关口岸编码(<a href="#declPort">清关口岸编码</a>) POP认证仓必填
-exit_declare_no|String|否|出区申报单号 POP认证仓必填
+exit_declare_no|String|否|出区申报单号(清单编号) POP认证仓必填
 
 <a id ="OrderPayInfo"> 订单推送支付信息模型(OrderPayInfo)</a>
 
