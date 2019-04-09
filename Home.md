@@ -1146,7 +1146,7 @@ first_unit|String (不超过255个字符)|否|第一单位编码
 first_count| BigDecimal |否|第一数量
 second_unit|String (不超过255个字符)|否|第二单位编码
 second_count| BigDecimal |否|第二数量
-goods_order|int|否|商品在订单中的顺序
+goods_order|int|否|商品在订单中的顺序(仓库申报必填)
 unit|String (不超过100个字符)|否|商品的申报计量单位 
 qty_grade|String (不超过2个字符)|否|质量等级 A：次品 B：耳机残次 C：一级残次 D：临期品 E：良品 F：退货品
 goods\_real\_time\_cost| BigDecimal |否|实时成本 RSA加密 币种：人民币 单位：元
