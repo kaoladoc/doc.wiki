@@ -2387,6 +2387,7 @@ img_url|String (不超过2500个字符)|否|图片
 goods_name|String|是|商品名称
 sku_barcode|String|是|sku条码
 sku_id|String|否|skuId
+carton_no|String (不超过64个字符)|是|箱单号信息
 abnormal_type|Integer|是|异常类型: 101效期解读异常、102效期倒挂、105生产日期大于当前日期、103高临期风险、104低临期风险、201破损-运输索赔、202破损、301品质异常、401多品到货、501错货、701多货、901其他
 abnormal_count|Integer|是|异常数量
 remark|String|否|仓库备注
