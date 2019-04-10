@@ -2339,7 +2339,7 @@ inbound_orders|List\<<a href="#ReceiptGoodsInboundDTO">ReceiptGoodsInboundDTO</a
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 inbound_no|String (不超过100个字符)|是|入库单号
-inbound_type|Integer|是|入库单类型 0:采购入库 1:调拨入库
+inbound_type|Integer|是|入库单类型 0:采购入库 1:调拨入库 4 TC预约单
 remark|String|否|备注
 arrival\_begin\_time|String（不超过19个字符）|否|入库开始时间 格式：yyyy-MM-dd HH:mm:ss
 arrival\_end\_time|String（不超过19个字符）|否|入库结束时间 格式：yyyy-MM-dd HH:mm:ss
@@ -2352,6 +2352,7 @@ abnormal_details|List\<<a href="#ReceiptGoodsAbnormalDetailDTO">ReceiptGoodsAbno
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)|是|SkuId
+carton_no|String (不超过64个字符)|是|箱单号信息
 product\_cn\_name|String|是|商品中文名称
 actual\_material\_num|String|否|实际料号
 purchase\_material\_num|String|否|采购单料号
