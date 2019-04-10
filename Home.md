@@ -3095,10 +3095,11 @@ carton_details|List\<<a href="#CartonDetails" target="_self">CartonDetails</a>\>
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 carton_no|String (不超过64个字符)|是|箱单号信息
-storage_id|long (不超过64个字符)|是|目的地仓库id
-storage_name|String (不超过64个字符)|是|目的地仓库名称
-weight|String (不超过64个字符)|是|箱重量
-volume|String (不超过64个字符)|是|箱体积
+outbound_no|String (不超过64个字符)|否|出库单单号
+storage_id|long (不超过64个字符)|否|目的地仓库id
+storage_name|String (不超过64个字符)|否|目的地仓库名称
+weight|String (不超过64个字符)|否|箱重量
+volume|String (不超过64个字符)|否|箱体积
 damage_identification|int|是|损坏标识 0 正常 1 损坏
 sku_details|List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>|是|sku详情
 
