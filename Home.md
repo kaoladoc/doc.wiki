@@ -3102,7 +3102,7 @@ storage_id|long (不超过64个字符)|否|目的地仓库id
 storage_name|String (不超过64个字符)|否|目的地仓库名称
 weight|String (不超过64个字符)|否|箱重量
 volume|String (不超过64个字符)|否|箱体积
-damage_identification|int|是|损坏标识 0 正常 1 损坏
+damage_identification|int|否|损坏标识 0 正常 1 损坏
 sku_details|List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>|是|sku详情
 
 <a id ="PurchaseStockIn">采购入库(PurchaseStockIn)</a>
