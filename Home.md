@@ -2968,6 +2968,7 @@ billno|String|是|运单号
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)||SkuId
+carton_details|List\<<a href="#CartonDetails" target="_self">CartonDetails</a>\>|否|TC 出库单 场景 装箱详情
 purchase_id|long|否|【新增】采购单号，针对TC不拆箱理货的场景，为最早的溯源来源采购单号
 good_count|int|是|出入库良品数量
 bad_count|int|是|出入库次品数量
