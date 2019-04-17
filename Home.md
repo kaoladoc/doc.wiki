@@ -1248,7 +1248,7 @@ import_port_code|String|否|报关口岸编码(<a href="#declPort">清关口岸�
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)|是|SkuId
 qty|int|是|Sku出库总数量
-qty_grade|String (不超过1个字符)|是|质量等级 A：次品 B：耳机残次 C：一级残次 D：临期品 E：良品 F：退货品
+qty_grade|String (不超过1个字符)|是|质量等级 A：次品 B：二级残次 C：一级残次 D：临期品 E：良品 F：退货品
 imei_num|List\<String\>|否|串号列表 高价仓特有字段
 anti\_fake\_type|String|否|防伪码类型
 anti\_fake\_code\_list|List\<String\>|否|防伪码列表 数量要和qty一致
