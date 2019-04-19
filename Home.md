@@ -1235,7 +1235,7 @@ expire_date|String|是|失效日期 格式：yyyy-MM-dd
 count|int|是|当前采购单下，批次下商品的数量
 origin_country|String|否|原产国代码(<a href="#countryms">原产国代码与原产国名称对应关系</a>) POP认证仓必填
 start_port|String|否|起运港 POP认证仓必填
-start_time|Long|否|启运时间 POP认证仓必填
+start_time|String|否|启运时间 格式：yyyy-MM-dd HH:mm:ss POP认证仓必填
 trans_code|Integer|否|运输方式(1、海运 2、陆运 3、空运 4、其他) POP认证仓必填，填写编码
 import_port|String|否|进口口岸 POP认证仓必填
 declare_no|String|否|入区报关单号  POP认证仓必填
