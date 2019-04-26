@@ -589,7 +589,7 @@ outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出�
 ------------- | ------------- | ------------- | -------------
 outbound_no|String (不超过100个字符)|是|出库单号
 outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出库 5:退货供应商 6:POP提货 7:次品报废 8:TC转仓出库
-outbound_status|int|是|10打托完成 20部分发运 30 已发运
+outbound_status|int|否|10打托完成 20部分发运 30 已发运  转仓出库融合方案必填
 operate_time|long|否|操作时间
 remark|String (不超过200个字符)|否|备注
 sku_details|List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>|是|SKU出库明细
