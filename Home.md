@@ -1157,6 +1157,7 @@ barcode|String|否|商品条码
 gross\_weight|BigDecimal|否|毛重 单位：千克
 net\_weight|BigDecimal|否|净重 单位：千克
 sub\_sku|String|否|套装商品的成分商品信息
+gname|String|否|金二系统备案的商品名称
 
 
 
