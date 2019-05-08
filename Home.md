@@ -1251,7 +1251,7 @@ sku_id|String (不超过64个字符)|是|SkuId
 qty|int|是|Sku出库总数量
 qty_grade|String (不超过1个字符)|是|质量等级 A：次品 B：二级残次 C：一级残次 D：临期品 E：良品 F：退货品
 imei_num|List\<String\>|否|串号列表 高价仓特有字段
-anti\_fake\_type|String|否|防伪码类型
+anti\_fake\_type|String|否|防伪码类型(anti_fake_A:16位长度的编码;anti_fake_B:12位长度的编码;anti_fake_C:24位长度的编码;anti_fake_D:8位长度的编码) 
 anti\_fake\_code\_list|List\<String\>|否|防伪码列表 数量要和qty一致
 order_origins|List\<<a href="#UserOrderSkuOriginDetail">UserOrderSkuOriginDetail</a>\>|是|订单溯源信息
 batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|是|出入库批次明细(POP认证仓非必填)
