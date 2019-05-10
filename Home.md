@@ -373,7 +373,7 @@ arrival\_begin\_time| String (不超过19个字符) |否|入库开始时间 格�
 arrival\_end\_time| String (不超过19个字符) |否|入库结束时间 格式：yyyy-MM-dd HH:mm:ss
 sku_details|List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>|是|SKU入库明细
 sku\_volume\_infos|List\<<a href="#SkuVolumeInfo" target="_self">SkuVolumeInfo</a>\>|否|SKU体积信息 POP入仓必填
-
+carton\_details|List\<<a href="#CartonDetails" target="_self">CartonDetails</a>\>|是|TC预约单 场景 装箱详情(回传体积信息)
 示例：
 
 ````json
