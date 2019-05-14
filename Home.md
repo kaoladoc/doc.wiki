@@ -2237,7 +2237,7 @@ declare\_start\_time| String（不超过19个字符） |否|报关开始时间 �
 declare\_end\_time| String（不超过19个字符） |否|报关结束时间 格式：yyyy-MM-dd HH:mm:ss
 stock\_start\_time| String（不超过19个字符） |否|上架开始时间 格式：yyyy-MM-dd HH:mm:ss
 stock\_end\_time| String（不超过19个字符） |否|上架结束时间 格式：yyyy-MM-dd HH:mm:ss
-tally_type|Integer|是|收货类型 0:采购理货 1:转仓理货
+tally_type|Integer|是|收货类型 0:采购理货 1:转仓理货 2:tc转运rdc理货
 inbound_orders|List\<<a href="#ReceiptGoodsInboundDTO">ReceiptGoodsInboundDTO</a>\>|是|收货单中包含的入库单
 
 示例：
