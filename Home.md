@@ -2328,6 +2328,8 @@ inbound_orders|List\<<a href="#ReceiptGoodsInboundDTO">ReceiptGoodsInboundDTO</a
             "sku_barcode":"123QAQ",
             "sku_id":"34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
             "abnormal_type":4546,
+   	    "grade":1,
+	    "batch_no":"6e119db085fb0045f9224cbdf7de9f1a",
             "abnormal_count":10,
             "remark":"仓库备注",
             "batch_due_date":"2018-11-19"
@@ -2385,12 +2387,14 @@ trace_detail|List\<<a href="#TraceDetail" target="_self">TraceDetail</a>\>|否|�
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 storage\_abnormal\_detail\_id|String (不超过255个字符)|是|仓库的异常数据id
-img_url|String (不超过2500个字符)|否|图片
+img_url|String (不超过2500个字符)|是|图片
 goods_name|String|是|商品名称
 sku_barcode|String|是|sku条码
 sku_id|String|否|skuId
 carton_no|String (不超过64个字符)|是|箱单号信息
-abnormal_type|Integer|是|异常类型: 101效期解读异常、102效期倒挂、105生产日期大于当前日期、103高临期风险、104低临期风险、201破损-运输索赔、202破损、301品质异常、401多品到货、501错货、701多货、901其他
+abnormal_type|Integer|是|异常类型: 101效期解读异常、102效期倒挂、105生产日期大于当前日期、103高临期风险、104低临期风险、200无异常、201破损-运输索赔、202破损、301品质异常、401多品到货、701多货
+grade|Integer|否|质量等级: 1次品、2二级残次、3一级残次、4临期品、5良品
+batch_no|String|否|批次号(当异常类型为:101效期解读异常、102效期倒挂、105生产日期大于当前日期、103高临期风险、104低临期风险、200无异常、201破损-运输索赔、202破损、301品质异常 时必填)
 abnormal_count|Integer|是|异常数量
 remark|String|否|仓库备注
 batch\_due\_date|String|否|批次到期日 yyyy-MM-dd 异常类型为高临期和低临期时必填
@@ -2424,7 +2428,7 @@ storage\_receipt\_num|String（不超过255个字符）|是|仓库收货单号
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 storage\_abnormal\_detail\_id|String（不超过255个字符）|是|仓库的异常数据id
-handling_suggestion|Integer|是|处理意见: 1新建采购单、2转良品、3转临期、4转一级残次、5转二级残次、6转退货、7转报废、8待仓库复核
+handling_suggestion|Integer|是|处理意见: 12收货上架 6退供应商 7销毁 8待仓库复核
 remark|String（不超过2500个字符）|否|处理备注
 related_no|String（不超过255个字符）|否|异常关联单号
 related\_order\_type|Integer|否|异常关联单据类型 1采购单 2属性调整单
@@ -2469,6 +2473,8 @@ abnormal_detail|<a href="#ReceiptGoodsAbnormalDetailDTO" target="_self">ReceiptG
         "sku_barcode":"123QAQ",
         "sku_id":"34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
         "abnormal_type":4546,
+        "grade":1,
+        "batch_no":"6e119db085fb0045f9224cbdf7de9f1a",
         "abnormal_count":10,
         "remark":"仓库备注",
         "batch_due_date":"2018-11-19"
