@@ -2585,9 +2585,7 @@ reject_reason | String | 否 | 拒绝原因
 freeze_no | String |是|冻结单号
 reason | int | 是 | 冻结原因 冻结原因 0 QC布控拦截 1海关冻结 2商品待调查 3商品条码待重贴 4商品待测量 5库内丢失冻结 6待贴商品条码
 handle_type | int | 是 | 处理方式类型， 1拦截（已仓库已作业订单是否拦截）
-freeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 冻结明细
-unfreeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 解冻明细（只用于先解冻后冻结场景）
-
+freeze_detail | List\<<a href="#freezeDetail" target="_self">FreezeDetail</a>\>| 是  | 冻结明细
 
 示例：
 
@@ -3121,6 +3119,21 @@ sku_details|List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>|是|sku详
 purchase_id|Long|是|采购单id
 stock_in_time|Long|是|入库时间
 
+<a id ="freezeDetail">商品批次库存模型(FreezeDetail)</a>
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+sku_id |String (不超过64个字符)|是|仓库sku
+purchase_id |Long|是|交货单号
+production_date|String|否|生成日期
+expiration_date |String|否|过期日期
+production_batch |String|否|生产批次
+origin_country |String|否|原产国
+good_count|int|是|良品数量
+bad_count|int|是|次品数量
+primary_defective_count|int|是|一级残次数量
+secondary_defective_count|int|是|二级残次数量
+advent_count|int|是|临期品数量
 
 <a id ="countryms">原产国编码与原产国名对应关系</a>
 
