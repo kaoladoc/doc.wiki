@@ -989,7 +989,7 @@ order\_tax\_amount| BigDecimal ||订单税款 单位：元 币种：人民币 �
 logistic\_condition|int||物流标记，0：普通 1：次日达标记
 logistic\_type|int||自选物流标记，0：没有自选物流，1：有自选物流
 pay\_info|<a href="#OrderPayInfo"> OrderPayInfo </a>||支付相关信息 个人物品清关时必填
-net\_weight|int||净重（ 理论重量） 单位：克
+net\_weight|int||净重（ 理论重量） 单位：千克
 order\_items|List\<<a href="#OrderItem">OrderItem</a>\>||商品明细
 pack\_mats|List\<<a href="#OrderPackMatsDetail">OrderPackMatsDetail</a>\>||包材推荐信息
 import\_type|int||进口类型
