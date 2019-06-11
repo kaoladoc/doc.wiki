@@ -1765,9 +1765,11 @@ item\_no\_name|String (不超过20个字符)|否|项号名称
 batch_attribute |List\<String\>|是|批次属性列表以半角逗号分隔 purchase\_id:采购单号 production\_date:生产日期 expiration\_date: 失效日期 production\_batch: 生产批次 origin\_country:原产国
 multi_record_list|List<JSONObject>|否|多原产国信息列表,list内容为料号，原产国，国检备案号，海关备案号的json对象
 expire_risk_days|int|否|临期高风险天数
-goods_form|int|否|商品形态; 1.固体、2.液体、3.粉末
-outer_pack_material|int|否|商品外包装材料; 1.塑料、2.纸质、3.玻璃、0.其他
-inner_pack_material|int|否|商品内包装材料; 1.塑料、2.纸质、3.玻璃、0.其他
+goods_form|int|否|商品形态; 1.固体、2.液体、3.粉末、4.其他
+outer_pack_material|int|否|外包装材质; 0.其他、1.塑料、2.纸质、3.玻璃、4.金属、5.纺织、6.无外包装
+inner_pack_material|int|否|商品材质; 0.其他、1.塑料、2.纸质、3.玻璃、4.金属、5.纺织
+outer_pack_shape|int|否|外包装形状; 1.盒装、2.箱装、3.袋装、4.塑封、5.其他、6.无外包装
+goods_shape|int|否|商品形状; 1.鸭嘴、2.立头、3.圆柱体、4.管状、5.笔状、6.不规则、7.可折叠、8.其他
 press_mouth|int|否|是否压嘴类; 0.否、1.是
 folded|int|否|是否可折叠; 0.否、1.是
 personal_sensitive|int|否|是否个性敏感; 0.否、1.是
@@ -1782,6 +1784,12 @@ dangerous|int|否|是否危险品; 0.否、1.是
 thermostatic|int|否|是否恒温品; 0.否、1.是
 hang_security_tag|int|否|是否挂防伪标; 0.否、1.是
 twice_sale|int|否|是否可二次售卖; 0.否、1.是
+air_embargo|int|否|是否航空禁运; 0.否、1.是
+cold_transportation|int|否|是否冷链运输; 0.否、1.是
+seq_no|String|否|金二序号
+length|BigDecimal|否|商品长 / cm
+width|BigDecimal|否|商品宽 / cm
+height|BigDecimal|否|商品高 / cm
 
 <a id ="GoodsPacSpecificationPush">商品箱规推送接口(网易考拉 -> WMS服务商)</a>
 
