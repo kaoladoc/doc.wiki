@@ -1897,6 +1897,14 @@ sale_unit|String|否|小售卖单位,袋/瓶
 is_thermostat|Integer|是|是否需要恒温
 is\_disable\_aero|Integer|是|是否航空禁运
 is_dangerous|Integer|是|是否是危险品
+sku_storage_type|Integer|否|商品仓储类型小件【10】大件【20】超大件【30】
+goods_form|Integer|否|商品形态; 1.固体、2.液体、3.粉末、4.其他
+outer_pack_material|Integer|否|外包装材质; 0.其他、1.塑料、2.纸质、3.玻璃、4.金属、5.纺织、6.无外包装 
+inner_pack_material|Integer|否|商品材质; 0.其他、1.塑料、2.纸质、3.玻璃、4.金属、5.纺织 
+outer_pack_shape|Integer|否|外包装形状; 1.盒装、2.箱装、3.袋装、4.塑封、5.其他、6.无外包装
+goods_shape|Integer|否|商品形状; 1.鸭嘴、2.立头、3.圆柱体、4.管状、5.笔状、6.不规则、7.可折叠、8.其他
+
+
 
 <a id ="GoodsParseValidPeriod">商品效期解读接口(WMS服务商 -> 网易考拉)</a>
 
