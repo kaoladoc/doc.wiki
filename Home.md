@@ -1015,6 +1015,7 @@ assure\_code|String|否|担保企业代码
 ebp\_ciq\_code|String|否|电商平台国检编码
 ebp\_ciq\_name|String|否|电商平台国检名称
 pre\_sale|Integer|否|是否是预售订单，0-否，1-是(POP认证仓使用)
+trace\_code\_url|String|否|溯源码链接（宁波大仓使用）
 
 <a id="UserOrderCancel">用户订单取消接口(网易考拉 -> WMS服务商)</a>
 
