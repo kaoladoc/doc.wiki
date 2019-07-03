@@ -1088,7 +1088,7 @@ receiver_phone| String |是|收件人固定电话
 order_id| String |是|订单号
 order_status|int|是|订单状态  50：打单 100：分拣 200：打包 300：发货 400：分拣缺货 500：海关扣留
 weight|float|否|包裹重量 发货（300）时必填 单位：克
-domestic\_weights|List\<Integer\>|否|包裹重量列表 发货（300）时需要返回包裹实际重量 单位：克 多包裹场景必填
+domestic\_weights|List\<Float\>|否|包裹重量列表 发货（300）时需要返回包裹实际重量 单位：克 多包裹场景必填
 transport\_service\_code|String|否|物流公司编码 仓配一体发货（300）时必填
 transport\_service\_code\_list|List\<String\>|否|物流公司编码列表 仓配一体发货（300）且多包裹场景时必填
 transport\_order\_id| String |否|物流单号 仓配一体发货（300）时必填 
@@ -1131,7 +1131,7 @@ pay\_rmb\_amount| BigDecimal ||人民币金额 单位：元
 sku_id|String (不超过64个字符)|是|SkuId
 product_no|String (不超过100个字符)|否|海关备案料号
 qty|int||数量
-weight|int|否|重量 单位：克
+weight|float|否|重量 单位：克
 unit_price|BigDecimal|否|单价 单位：元
 unit\_price\_aliases|BigDecimal|否|单价别名 单位：元
 code_ts|String (不超过60个字符)|否|行邮税号
