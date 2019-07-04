@@ -1139,7 +1139,6 @@ code_ts|String (不超过60个字符)|否|行邮税号
 origin_country|String（不超过5个字符）|否|原产国代码
 hs_code|String (不超过128个字符)|否|海关HS编码
 goods_name|String (不超过100个字符)|否|商品名称
-goods\_name\_aliases|String (不超过100个字符)|否|商品别名
 goods\_english\_name|String (不超过500个字符)|否|商品英文名称
 goods_model|String (不超过200个字符)||商品规格、型号
 declare\_goods\_unit|String (不超过100个字符)|否|申报计量单位编码
