@@ -2614,33 +2614,9 @@ freeze_detail | List\<<a href="#freezeDetail" target="_self">FreezeDetail</a>\>|
 {
   "freeze_no": "123456",
   "reason": 0,
-  "intercept_type":0,
+  "outbound_intercept":0,
+  "remark":"123"
   "freeze_detail": [{
-    "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
-    "good_count": 10,
-    "bad_count": 10,
-    "primary_defective_count": 10,
-    "secondary_defective_count": 10,
-    "advent_count": 10,
-    "batch_detail": [{
-        "batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
-        "good_count": 10,
-        "bad_count": 10,
-        "primary_defective_count": 10,
-        "secondary_defective_count": 10,
-        "advent_count": 10
-      },
-      {
-        "batch_no": "4d45c03b678c12e2487fb8b20c673ba0",
-        "good_count": 10,
-        "bad_count": 10,
-        "primary_defective_count": 10,
-        "secondary_defective_count": 10,
-        "advent_count": 10
-      }]
- 
-  }],
-"unfreeze_detail": [{
     "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
     "good_count": 10,
     "bad_count": 10,
@@ -2730,7 +2706,6 @@ freeze_detail | List\<<a href="#freezeDetail" target="_self">FreezeDetail</a>\>|
 ````
 {
   "freeze_no": "123456",
-  "handle_type":0,
   "remark":"已完成",
   "freeze_detail": [{
       "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
@@ -2818,7 +2793,7 @@ freeze_detail | List\<<a href="#FreezeDetail" target="_self">FreezeDetail</a>\>|
 {
   "freeze_no": "123456",
   "reason": 0,
-  "intercept_type":0,
+  "outbound_intercept":0,
   "freeze_detail": [{
     "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
     "good_count": 10,
