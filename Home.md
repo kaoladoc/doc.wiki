@@ -18,7 +18,7 @@
   * <a href="#InboundConfirm">入库单确认入库接口</a>
 * 出库单场景
   * <a href="#OutboundPush">出库单推送接口</a>
-  * <a href="#OutboundCancel">出库``````单取消接口</a>
+  * <a href="#OutboundCancel">出库单取消接口</a>
   * <a href="#OutboundCallback">出库单回调接口</a>
   * <a href="#OutboundConfirm">出库单确认入库接口</a>
 * 盘点单场景
@@ -66,9 +66,12 @@
     * <a href="#outboundApply">出库申请接口</a>
     * <a href="#outboundApplyResult">出库申请审核结果推送</a>
 * 冻结解冻相关
-    * <a href="#kaolaFreeze">冻结(考拉发起)</a>
-    * <a href="#wmsFreeze">冻结(仓库发起)</a>
+    * <a href="#kaolaFreeze">冻结推送接口(考拉发起)</a>
+    * <a href="#kaolaFreezeCallback">冻结回调接口(考拉发起)</a>
     * <a href="#kaolaUnfreeze">解冻(考拉发起)</a>
+    * <a href="#kaolaUnfreezeCallback">仓库解冻结果回传接口</a>
+    * <a href="#wmsFreeze">冻结申请接口(仓库发起)</a>
+
 
 * 其他
   * <a href="#SkuDeclarationCallback">报关报检单号回传接口</a>
@@ -2592,7 +2595,7 @@ reject_reason | String | 否 | 拒绝原因
 }
 ````
 ## 冻结解冻相关
-<a id ="kaolaFreeze">冻结(考拉发起)</a>
+<a id ="kaolaFreeze">冻结推送接口(考拉发起)</a>
 
 请求URI：
 
@@ -2603,6 +2606,7 @@ reject_reason | String | 否 | 拒绝原因
 freeze_no | String |是|冻结单号
 reason | int | 是 | 冻结原因 冻结原因 0 QC布控拦截 1海关冻结 2商品待调查 3商品条码待重贴 4商品待测量 5库内丢失冻结 6待贴商品条码
 outbound_intercept | int | 是 | 处理方式类型， 0不拦截 1拦截（已仓库已作业订单是否拦截）
+remark  | String  | 否 | 备注
 freeze_detail | List\<<a href="#freezeDetail" target="_self">FreezeDetail</a>\>| 是  | 冻结明细
 
 示例：
@@ -2665,13 +2669,54 @@ freeze_detail | List\<<a href="#freezeDetail" target="_self">FreezeDetail</a>\>|
 }
 ````
 
-响应参数：
+
+<a id ="kaolaFreezeCallback">冻结回调接口(考拉发起)</a>
+
+请求URI：/wms/freeze/callback
+
+请求参数
 
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
-success_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 成功冻结明细
+freeze_no | String |是|冻结单号
+remark  | String  | 否 | 备注
+freeze_detail | List\<<a href="#FreezeDetail" target="_self">FreezeDetail</a>\>| 是  | 仓库实际冻结明细
 
-<a id ="kaolaUnfreeze">冻结处理(考拉发起)</a>
+示例：
+
+````
+{
+  "freeze_no": "123456",
+  "freeze_detail": [{
+    "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+    "good_count": 10,
+    "bad_count": 10,
+    "primary_defective_count": 10,
+    "secondary_defective_count": 10,
+    "advent_count": 10,
+    "batch_detail": [{
+        "batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
+        "good_count": 10,
+        "bad_count": 10,
+        "primary_defective_count": 10,
+        "secondary_defective_count": 10,
+        "advent_count": 10
+      },
+      {
+        "batch_no": "4d45c03b678c12e2487fb8b20c673ba0",
+        "good_count": 10,
+        "bad_count": 10,
+        "primary_defective_count": 10,
+        "secondary_defective_count": 10,
+        "advent_count": 10
+      }]
+ 
+  }]
+}
+````
+
+
+<a id ="kaolaUnfreeze">解冻(考拉发起)</a>
 
 请求URI：
 
@@ -2680,16 +2725,85 @@ success_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是 
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 freeze_no | String |是|冻结单号
-handle_type | int | 是 | 处理类型，0正常售卖，1等级转换
 remark | String | 否 | 备注
+freeze_detail | List\<<a href="#freezeDetail" target="_self">FreezeDetail</a>\>| 是  | 解冻明细
 
 ````
 {
   "freeze_no": "123456",
   "handle_type":0,
-  "remark":"已完成"
+  "remark":"已完成",
+  "freeze_detail": [{
+      "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+      "good_count": 10,
+      "bad_count": 10,
+      "primary_defective_count": 10,
+      "secondary_defective_count": 10,
+      "advent_count": 10,
+      "batch_detail": [{
+          "batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
+          "good_count": 10,
+          "bad_count": 10,
+          "primary_defective_count": 10,
+          "secondary_defective_count": 10,
+          "advent_count": 10
+        },
+        {
+          "batch_no": "4d45c03b678c12e2487fb8b20c673ba0",
+          "good_count": 10,
+          "bad_count": 10,
+          "primary_defective_count": 10,
+          "secondary_defective_count": 10,
+          "advent_count": 10
+        }]
+   
+    }]
 }
 ````
+
+<a id ="kaolaUnfreezeCallback">仓库解冻结果回传接口</a>
+
+请求URI：/wms/unfreezeCallback
+
+请求参数
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+freeze_no | String |是|冻结单号
+result | int | 是|0失败 1成功
+freeze_detail | List\<<a href="#freezeDetail" target="_self">FreezeDetail</a>\>| 是  | 解冻明细
+````
+{
+  "freeze_no": "123456",
+  "result":1,
+  "freeze_detail": [{
+      "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+      "good_count": 10,
+      "bad_count": 10,
+      "primary_defective_count": 10,
+      "secondary_defective_count": 10,
+      "advent_count": 10,
+      "batch_detail": [{
+          "batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
+          "good_count": 10,
+          "bad_count": 10,
+          "primary_defective_count": 10,
+          "secondary_defective_count": 10,
+          "advent_count": 10
+        },
+        {
+          "batch_no": "4d45c03b678c12e2487fb8b20c673ba0",
+          "good_count": 10,
+          "bad_count": 10,
+          "primary_defective_count": 10,
+          "secondary_defective_count": 10,
+          "advent_count": 10
+        }]
+   
+    }]
+}
+````
+
 <a id ="wmsFreeze">冻结(仓库发起)</a>
 
 请求URI：/wms/freeze/apply
@@ -2735,31 +2849,6 @@ freeze_detail | List\<<a href="#FreezeDetail" target="_self">FreezeDetail</a>\>|
       }]
  
   }]
-}
-````
-
-响应参数：
-
-名称  | 类型 | 必填 | 描述
-------------- | ------------- | ------------- | -------------
-success_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 成功冻结明细
-
-
-<a id ="wmsUnfreeze">冻结处理(仓库发起)</a>
-
-请求URI：/wms/freeze/handle
-
-请求参数
-
-名称  | 类型 | 必填 | 描述
-------------- | ------------- | ------------- | -------------
-freeze_no | String |是|冻结单号
-remark | String | 否 | 备注
-
-````
-{
-  "freeze_no": "123456",
-  "remark":"已完成"
 }
 ````
 
@@ -3143,6 +3232,11 @@ stock_in_time|Long|是|入库时间
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id |String (不超过64个字符)|是|仓库sku
+purchase_id |Long|是|交货单号
+production_date|String|否|生成日期
+expiration_date |String|否|过期日期
+production_batch |String|否|生产批次
+origin_country |String|否|原产国
 good_count|int|否|良品数量
 bad_count|int|否|次品数量
 primary_defective_count|int|否|一级残次数量
