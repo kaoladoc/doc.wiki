@@ -18,7 +18,7 @@
   * <a href="#InboundConfirm">入库单确认入库接口</a>
 * 出库单场景
   * <a href="#OutboundPush">出库单推送接口</a>
-  * <a href="#OutboundCancel">出库单取消接口</a>
+  * <a href="#OutboundCancel">出库``````单取消接口</a>
   * <a href="#OutboundCallback">出库单回调接口</a>
   * <a href="#OutboundConfirm">出库单确认入库接口</a>
 * 盘点单场景
@@ -69,7 +69,6 @@
     * <a href="#kaolaFreeze">冻结(考拉发起)</a>
     * <a href="#wmsFreeze">冻结(仓库发起)</a>
     * <a href="#kaolaUnfreeze">解冻(考拉发起)</a>
-    * <a href="#wmsUnfreeze">解冻(仓库发起)</a>
 
 * 其他
   * <a href="#SkuDeclarationCallback">报关报检单号回传接口</a>
@@ -2141,7 +2140,7 @@ status|Integer|是|0：正常，-1：已删除
 
 ````json
 {
-	"success": true,
+    "success": true,
 	"error_code": null,
 	"error_msg": "",
 	"goods_suit_component_result_list": [{
@@ -2603,7 +2602,7 @@ reject_reason | String | 否 | 拒绝原因
 ------------- | ------------- | ------------- | -------------
 freeze_no | String |是|冻结单号
 reason | int | 是 | 冻结原因 冻结原因 0 QC布控拦截 1海关冻结 2商品待调查 3商品条码待重贴 4商品待测量 5库内丢失冻结 6待贴商品条码
-handle_type | int | 是 | 处理方式类型， 1拦截（已仓库已作业订单是否拦截）
+outbound_intercept | int | 是 | 处理方式类型， 0不拦截 1拦截（已仓库已作业订单是否拦截）
 freeze_detail | List\<<a href="#freezeDetail" target="_self">FreezeDetail</a>\>| 是  | 冻结明细
 
 示例：
@@ -2701,7 +2700,8 @@ remark | String | 否 | 备注
 ------------- | ------------- | ------------- | -------------
 freeze_no | String |是|冻结单号
 reason | int | 是 | 冻结原因 0 QC布控拦截 1海关冻结 2商品待调查 3商品条码待重贴 4商品待测量 5库内丢失冻结 6待贴商品条码
-freeze_detail | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 申请单明细
+outbound_intercept | int | 是 | 处理方式类型， 0不拦截 1拦截（已仓库已作业订单是否拦截）
+freeze_detail | List\<<a href="#FreezeDetail" target="_self">FreezeDetail</a>\>| 是  | 申请单明细
 
 示例：
 
@@ -3138,21 +3138,17 @@ sku_details|List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>|是|sku详
 purchase_id|Long|是|采购单id
 stock_in_time|Long|是|入库时间
 
-<a id ="freezeDetail">商品批次库存模型(FreezeDetail)</a>
+<a id ="freezeDetail">QC布控商品冻结模型(FreezeDetail)</a>
 
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id |String (不超过64个字符)|是|仓库sku
-purchase_id |Long|是|交货单号
-production_date|String|否|生成日期
-expiration_date |String|否|过期日期
-production_batch |String|否|生产批次
-origin_country |String|否|原产国
-good_count|int|是|良品数量
-bad_count|int|是|次品数量
-primary_defective_count|int|是|一级残次数量
-secondary_defective_count|int|是|二级残次数量
-advent_count|int|是|临期品数量
+good_count|int|否|良品数量
+bad_count|int|否|次品数量
+primary_defective_count|int|否|一级残次数量
+secondary_defective_count|int|否|二级残次数量
+advent_count|int|否|临期品数量
+batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|是|冻结批次
 
 <a id ="countryms">原产国编码与原产国名对应关系</a>
 
