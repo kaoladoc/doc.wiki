@@ -1003,8 +1003,8 @@ bargain\_currency| String ||币种编码, 中外运专用字段
 supply\_channel| String ||中外运专用
 source\_value|String||溯源码值
 source\_graph\_value| String ||溯源码图值
-last\_out\_time|String|否|应发货时间
-order\_collect\_time|String|否|应揽收时间
+last\_out\_time|String|否|应发货时间 格式：yyyy-MM-dd HH:mm:ss
+order\_collect\_time|String|否|应揽收时间 格式：yyyy-MM-dd HH:mm:ss
 shunt|String|否|订单分流信息
 aging\_product\_name|String|否|时效产品名称
 warehouse\_production\_priority|int|否|仓库生产优先级
