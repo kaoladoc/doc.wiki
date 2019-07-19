@@ -67,7 +67,6 @@
     * <a href="#outboundApplyResult">出库申请审核结果推送</a>
 * 冻结解冻相关
     * <a href="#kaolaFreeze">冻结推送接口(考拉发起)</a>
-    * <a href="#kaolaFreezeCallback">冻结回调接口(考拉发起)</a>
     * <a href="#kaolaUnfreeze">解冻(考拉发起)</a>
     * <a href="#wmsFreeze">冻结申请接口(仓库发起)</a>
 
@@ -2644,12 +2643,7 @@ freeze_detail | List\<<a href="#freezeDetail" target="_self">FreezeDetail</a>\>|
 }
 ````
 
-
-<a id ="kaolaFreezeCallback">冻结回调接口(考拉发起)</a>
-
-请求URI：/wms/freeze/callback
-
-请求参数
+响应参数：
 
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
