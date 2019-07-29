@@ -2654,6 +2654,7 @@ freeze_detail | List\<<a href="#freezeDetail" target="_self">FreezeDetail</a>\>|
 ------------- | ------------- | ------------- | -------------
 freeze_no | String |是|冻结单号
 remark  | String  | 否 | 备注
+child_no | String | 是 | wms分批回传子单号
 freeze_detail | List\<<a href="#FreezeDetail" target="_self">FreezeDetail</a>\>| 是  | 仓库实际冻结明细
 
 示例：
@@ -3474,4 +3475,4 @@ code | 原产国 |
 福州加工|3520
 义乌保税物流中心|2923
 郑州新郑海关|4612
-渝贸园区|8015
+渝贸园区|8015``
