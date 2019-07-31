@@ -3202,11 +3202,6 @@ stock_in_time|Long|是|入库时间
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id |String (不超过64个字符)|是|仓库sku
-purchase_id |Long|是|交货单号
-production_date|String|否|生成日期
-expiration_date |String|否|过期日期
-production_batch |String|否|生产批次
-origin_country |String|否|原产国
 good_count|int|否|良品数量
 bad_count|int|否|次品数量
 primary_defective_count|int|否|一级残次数量
@@ -3475,4 +3470,4 @@ code | 原产国 |
 福州加工|3520
 义乌保税物流中心|2923
 郑州新郑海关|4612
-渝贸园区|8015``
+渝贸园区|8015
