@@ -165,7 +165,7 @@ purchase_id|String|是|采购入库单号 采购单号为批次属性唯一必�
 production_date|String（不超过10个字符）|否|格式：yyyy-MM-dd 
 expiration_date|String（不超过10个字符）|否|格式：yyyy-MM-dd
 production_batch|String（不超过64个字符）|否|由生产厂家提供
-origin_country|String（不超过2个字符）|否|二位国家字母代码
+origin_country|String（不超过5个字符）|否|二位国家字母代码
 
 <a id="BatchNoApply">批次号申请接口（WMS服务商 -> 网易考拉）</a>
 
@@ -1304,6 +1304,7 @@ product_no|String (不超过100个字符)|是|海关备案料号
 qty|int|是|数量
 goods_name|String|是|商品名
 qty_grade|String|是|质量等级
+origin_country|String|是|原产国代码 指定原产国发货
 
 <a id="CancelSimpleOrder">简易订单取消接口(网易考拉 -> WMS服务商)</a>
 
@@ -1339,6 +1340,7 @@ customs_flow_no|String|是|海关流水号
 count|Integer|是|数量
 qty_grade|String|是|质量等级
 produce_no|String|是|料号
+origin_country|String|是|原产国代码
 
 
 ## 用户订单退货入库场景
