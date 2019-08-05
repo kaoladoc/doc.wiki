@@ -1295,7 +1295,7 @@ order\_create\_time|String||下单时间
 transport\_order\_id|String||物流单号
 order_items|List\<<a href ="#SimpleOrderItem">SimpleOrderItem</a>\>||简易订单商品明细
 
-<a id ="SimpleOrderItem">订单推送商品对象模型(OrderItem)</a>
+<a id ="SimpleOrderItem">简易订单推送商品对象模型(SimpleOrderItem)</a>
  
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
