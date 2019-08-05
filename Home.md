@@ -1292,8 +1292,8 @@ order\_id| String ||订单号
 is\_simple|boolean||是否简易订单
 transport\_service\_code|String||物流公司编码
 order\_create\_time|String||下单时间
-transport\_order\_id|String|物流单号
-order_items|List\<<a id ="#SimpleOrderItem">SimpleOrderItem</a>\>||简易订单商品明细
+transport\_order\_id|String||物流单号
+order_items|List\<<a href ="#SimpleOrderItem">SimpleOrderItem</a>\>||简易订单商品明细
 
 <a id ="SimpleOrderItem">订单推送商品对象模型(OrderItem)</a>
  
@@ -1327,7 +1327,7 @@ order\_id| String |是|订单号
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 order_id| String |是|订单号
-allocation_details|List\<<a id="#InventoryAllocateDetail">InventoryAllocateDetail</a>\>
+allocation_details|List\<<a href="#InventoryAllocateDetail">InventoryAllocateDetail</a>\>
 
 <a id="InventoryAllocateDetail">库存分配详情(InventoryAllocateDetail)</a>
 
@@ -1337,7 +1337,7 @@ sku_id|String||Skuid
 inspection_no|String||报检单号
 customs_flow_no|String||海关流水号
 count|Integer||数量
-qty_grade|String|质量等级
+qty_grade|String||质量等级
 produce_no|String||料号
 
 
