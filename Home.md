@@ -1288,22 +1288,22 @@ order\_info|<a href="#UserOrderPush">StorageOrder</a>|是|订单信息
 
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
-order\_id| String ||订单号
-is\_simple|boolean||是否简易订单
-transport\_service\_code|String||物流公司编码
-order\_create\_time|String||下单时间
-transport\_order\_id|String||物流单号
-order_items|List\<<a href ="#SimpleOrderItem">SimpleOrderItem</a>\>||简易订单商品明细
+order\_id| String |是|订单号
+is\_simple|boolean|是|是否简易订单
+transport\_service\_code|String|是|物流公司编码
+order\_create\_time|String|否|下单时间
+transport\_order\_id|String|是|物流单号
+order_items|List\<<a href ="#SimpleOrderItem">SimpleOrderItem</a>\>|是|简易订单商品明细
 
 <a id ="SimpleOrderItem">简易订单推送商品对象模型(SimpleOrderItem)</a>
  
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
-sku_id|String (不超过64个字符)||SkuId
-product_no|String (不超过100个字符)||海关备案料号
-qty|int||数量
-goods_name|String||商品名
-qty_grade|String||质量等级
+sku_id|String (不超过64个字符)|是|SkuId
+product_no|String (不超过100个字符)|是|海关备案料号
+qty|int|是|数量
+goods_name|String|是|商品名
+qty_grade|String|是|质量等级
 
 <a id="CancelSimpleOrder">简易订单取消接口(网易考拉 -> WMS服务商)</a>
 
@@ -1333,12 +1333,12 @@ allocation_details|List\<<a href="#InventoryAllocateDetail">InventoryAllocateDet
 
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
-sku_id|String||Skuid
-inspection_no|String||报检单号
-customs_flow_no|String||海关流水号
-count|Integer||数量
-qty_grade|String||质量等级
-produce_no|String||料号
+sku_id|String|是|Skuid
+inspection_no|String|是|报检单号
+customs_flow_no|String|是|海关流水号
+count|Integer|是|数量
+qty_grade|String|是|质量等级
+produce_no|String|是|料号
 
 
 ## 用户订单退货入库场景
