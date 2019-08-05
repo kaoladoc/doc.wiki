@@ -35,6 +35,9 @@
   * <a href="#UserOrderModify">用户订单修改接口</a>
   * <a href="#UserOrderCallback">用户订单出库回调接口</a>
   * <a href="#QueryOrderPushInfo">用户订单信息查询接口</a>
+  * <a href="#PushSimpleOrder">简易订单推送接口</a>
+  * <a href="#CancelSimpleOrder">简易订单取消接口</a>
+  * <a href="#InventoryAllocateCallBack">简易订单分配库存回调接口</a>
 * 用户订单退货入库场景
   * <a href="#ReturnOrderPush">用户订单退货入库推送接口</a>
   * <a href="#ReturnOrderCallback">用户退货订单入库回调接口</a>
@@ -1275,6 +1278,68 @@ order_id|String|是|订单号
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 order\_info|<a href="#UserOrderPush">StorageOrder</a>|是|订单信息
+
+<a id="PushSimpleOrder">简易订单推送接口(网易考拉 -> WMS服务商)</a>
+
+
+请求URI：由WMS服务商定义
+
+请求参数：
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+order\_id| String ||订单号
+is\_simple|boolean||是否简易订单
+transport\_service\_code|String||物流公司编码
+order\_create\_time|String||下单时间
+transport\_order\_id|String|物流单号
+order_items|List\<<a id ="#SimpleOrderItem">SimpleOrderItem</a>\>||简易订单商品明细
+
+<a id ="SimpleOrderItem">订单推送商品对象模型(OrderItem)</a>
+ 
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+sku_id|String (不超过64个字符)|是|SkuId
+product_no|String (不超过100个字符)|否|海关备案料号
+qty|int||数量
+goods_name|String||商品名
+qty_grade|String||质量等级
+
+<a id="CancelSimpleOrder">简易订单取消接口(网易考拉 -> WMS服务商)</a>
+
+
+请求URI：由WMS服务商定义
+
+请求参数：
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+order\_id| String |是|订单号
+
+
+<a id="InventoryAllocateCallBack">简易订单分配库存回调接口(WMS服务商 -> 网易考拉)</a>
+
+
+请求URI：/wms/inventoryAllocate/callback	
+
+请求参数：
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+order_id| String |是|订单号
+allocation_details|List\<<a id="#InventoryAllocateDetail">InventoryAllocateDetail</a>\>
+
+<a id="InventoryAllocateDetail">库存分配详情(InventoryAllocateDetail)</a>
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+sku_id|String||Skuid
+inspection_no|String||报检单号
+customs_flow_no|String||海关流水号
+count|Integer||数量
+qty_grade|String|质量等级
+produce_no|String||料号
+
 
 ## 用户订单退货入库场景
 
