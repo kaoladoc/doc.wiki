@@ -1264,8 +1264,8 @@ anti\_fake\_code\_list|List\<String\>|否|防伪码列表 数量要和qty一致
 order_origins|List\<<a href="#UserOrderSkuOriginDetail">UserOrderSkuOriginDetail</a>\>|是|订单溯源信息
 batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|是|出入库批次明细(POP认证仓非必填)
 
-<a id ="QueryOrderPushInfo"></a>
-## 用户订单信息查询接口
+<a id ="QueryOrderPushInfo">用户订单信息查询接口</a>
+
 请求URI：/wms/orderInfo/query
 
 请求参数:
@@ -1299,8 +1299,8 @@ order_items|List\<<a href ="#SimpleOrderItem">SimpleOrderItem</a>\>||简易订�
  
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
-sku_id|String (不超过64个字符)|是|SkuId
-product_no|String (不超过100个字符)|否|海关备案料号
+sku_id|String (不超过64个字符)||SkuId
+product_no|String (不超过100个字符)||海关备案料号
 qty|int||数量
 goods_name|String||商品名
 qty_grade|String||质量等级
