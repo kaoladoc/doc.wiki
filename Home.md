@@ -2768,14 +2768,12 @@ freeze_detail | List\<<a href="#FreezeDetail" target="_self">FreezeDetail</a>\>|
 ------------- | ------------- | ------------- | -------------
 freeze_no | String |是|冻结单号
 remark | String | 否 | 备注
-storage_id | int | 是 | 仓库id
 freeze_detail | List\<<a href="#freezeDetail" target="_self">FreezeDetail</a>\>| 是  | 解冻明细
 
 ````
 {
   "freeze_no": "123456",
   "remark":"已完成",
-  "storage_id" : "123",
   "freeze_detail": [{
       "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
       "good_count": 10,
@@ -2809,11 +2807,13 @@ freeze_detail | List\<<a href="#freezeDetail" target="_self">FreezeDetail</a>\>|
 ------------- | ------------- | ------------- | -------------
 freeze_no | String |是|冻结单号
 result | int | 是|0失败 1成功
+storage_id | int | 是 | 仓库id
 freeze_detail | List\<<a href="#freezeDetail" target="_self">FreezeDetail</a>\>| 是  | 解冻明细
 ````
 {
   "freeze_no": "123456",
   "result":1,
+  "storage_id":123,
   "freeze_detail": [{
       "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
       "good_count": 10,
