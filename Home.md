@@ -65,6 +65,7 @@
   * <a href="#ReceiptGoodsOrderAuditStatePush">收货报告审核结果推送</a>
   * <a href="#ReceiptGoodsOrderAbnormalTaskPush">异常任务处理意见推送</a>
   * <a href="#ReceiptGoodsOrderAbnormalTaskCallback">异常任务处理结果回调</a>
+  * <a href="#StorageRejectAbnormalDetail">异常任务仓库驳回</a>
 * 出库申请相关
     * <a href="#outboundApply">出库申请接口</a>
     * <a href="#outboundApplyResult">出库申请审核结果推送</a>
@@ -2580,6 +2581,24 @@ abnormal_detail_list|List\<<a href="#ReceiptGoodsAbnormalDetailDTO" target="_sel
         "batch_due_date":"2018-11-19"
   }],
 
+}
+````
+
+<a id="StorageRejectAbnormalDetail">异常任务仓库驳回 (WMS服务商 -> 网易考拉)</a>
+
+
+请求URI：/wms/abnormaldetail/storageReject
+
+请求参数：
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+storage\_abnormal\_detail\_id_List|List\<String \>（不超过255个字符）|是|仓库的异常数据idList
+示例：
+
+````json
+{
+  "storage_abnormal_detail_id_list": ["674555"]
 }
 ````
 
