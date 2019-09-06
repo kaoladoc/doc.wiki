@@ -2566,7 +2566,20 @@ abnormal_detail_list|List\<<a href="#ReceiptGoodsAbnormalDetailDTO" target="_sel
         "abnormal_count":10,
         "remark":"仓库备注",
         "batch_due_date":"2018-11-19"
-  }
+  },"abnormal_detail_list": [{
+      "storage_abnormal_detail_id":"123",
+        "img_url":"http://123",
+        "goods_name":"商品名称",
+        "sku_barcode":"123QAQ",
+        "sku_id":"34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+        "abnormal_type":4546,
+        "grade":1,
+        "batch_no":"6e119db085fb0045f9224cbdf7de9f1a",
+        "abnormal_count":10,
+        "remark":"仓库备注",
+        "batch_due_date":"2018-11-19"
+  }],
+
 }
 ````
 
