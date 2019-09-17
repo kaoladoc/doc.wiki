@@ -2594,11 +2594,13 @@ abnormal_detail_list|List\<<a href="#ReceiptGoodsAbnormalDetailDTO" target="_sel
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 storage\_abnormal\_detail\_id_List|List\<String \>（不超过255个字符）|是|仓库的异常数据idList
+storage\_id|Long|是|仓库id
 示例：
 
 ````json
 {
-  "storage_abnormal_detail_id_list": ["674555"]
+  "storage_abnormal_detail_id_list": ["674555"],
+  "storage_id":1234
 }
 ````
 
