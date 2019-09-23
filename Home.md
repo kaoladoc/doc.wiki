@@ -1063,6 +1063,8 @@ order\_id| String |是|订单号
     "success":true,
     "error_msg":"订单不存在"
   }
+  特别说明④
+  有极小概率会出现先推送取消再推送订单情况，需校验推送订单是否是已取消订单，如果是则推送订单的请求直接返回false即可。
 
 <a id="UserOrderModify">用户订单修改接口(网易考拉 -> WMS服务商)</a>
 
