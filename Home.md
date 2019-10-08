@@ -2548,6 +2548,7 @@ related\_order\_type|Integer|否|异常关联单据类型 1采购单 2属性调�
 storage\_abnormal\_detail\_id|String（不超过255个字符）|是|仓库的异常数据id
 related_no|String（不超过255个字符）|否|异常关联单号
 related\_order\_type|Integer|否|异常关联单据类型 1采购单 2属性调整单
+callback\_type|Integer|仓库回传类型 0,消息下发至仓库回传信息(原数据回传)，1，仓库驳回数据回传
 abnormal_detail|<a href="#ReceiptGoodsAbnormalDetailDTO" target="_self">ReceiptGoodsAbnormalDetailDTO</a>|否|要更新异常数据行时传此参数
 abnormal_detail_list|List\<<a href="#ReceiptGoodsAbnormalDetailDTO" target="_self">ReceiptGoodsAbnormalDetailDTO</a>\>|否|要更新异常数据行时传此参数-新的
 示例：
@@ -2556,6 +2557,7 @@ abnormal_detail_list|List\<<a href="#ReceiptGoodsAbnormalDetailDTO" target="_sel
 {
   "storage_abnormal_detail_id": "674555",
   "related_no": "674555",
+  "callback_type": 0,
   "related_order_type": 3,
   "abnormal_detail": {
       "storage_abnormal_detail_id":"123",
