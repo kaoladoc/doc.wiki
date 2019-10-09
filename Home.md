@@ -285,6 +285,7 @@ is\_direct\_supplier| Integer| 否|区分商品是否为直采，0-扫货，1-�
 sku_details|List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>|是|SKU出入库明细
 remark|String (不超过200个字符)|否|备注
 carton_details|List\<<a href="#CartonDetails" target="_self">CartonDetails</a>\>|是|TC预约单 场景 装箱详情
+is_allocation_out|int |是|是否需要调拨出库 0：需要 1：不需要
 
 示例：
 
@@ -296,6 +297,7 @@ carton_details|List\<<a href="#CartonDetails" target="_self">CartonDetails</a>\>
   "transport_order_id": "1232323",
   "expect_arrival_time": "2018-09-10 10:23:56",
   "remark": "备注",
+  "is_allocation_out":0,
   "sku_details": [{
     "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
     "good_count": 10,
