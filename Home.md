@@ -16,6 +16,7 @@
   * <a href="#InboundCancel">入库单取消接口</a>
   * <a href="#InboundCallback">入库单回调接口</a>
   * <a href="#InboundConfirm">入库单确认入库接口</a>
+  * <a href="#IsAllocationOutPush">是否需要越库推送接口</a>
 * 出库单场景
   * <a href="#OutboundPush">出库单推送接口</a>
   * <a href="#OutboundCancel">出库单取消接口</a>
@@ -440,6 +441,36 @@ sku\_volume\_infos|List\<<a href="#SkuVolumeInfo" target="_self">SkuVolumeInfo</
     "height": 12,
     "capacity_type": "S"
   }]
+}
+````
+
+<a id = "IsAllocationOutPush">是否需要越库</a>
+
+请求URI：
+
+请求参数
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+inbound_no | String |是|入库单号
+is_allocation_out | int | 是 | 是否需要调拨出库 0：需要 1：不需要
+
+````
+{
+  "inbound_no": "123456",
+  "is_allocation_out":0
+}
+````
+响应参数：
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+inbound_no | String |是|入库单号
+result | int | 是|0允许更新 1不允许更新
+````
+{
+  "inbound_no": "123456",
+  "result":1,
 }
 ````
 
