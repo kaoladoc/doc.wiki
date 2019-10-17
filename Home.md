@@ -17,6 +17,7 @@
   * <a href="#InboundCallback">入库单回调接口</a>
   * <a href="#InboundConfirm">入库单确认入库接口</a>
   * <a href="#IsAllocationOutPush">是否需要越库推送接口</a>
+  * <a href="#stockInNotify">到库通知</a>
 * 出库单场景
   * <a href="#OutboundPush">出库单推送接口</a>
   * <a href="#OutboundCancel">出库单取消接口</a>
@@ -473,6 +474,23 @@ result | int | 是|0允许更新 1不允许更新
   "result":1,
 }
 ````
+
+<a id = "stockInNotify">到库通知</a>
+
+请求URI：
+
+请求参数
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+purchase_order_id| Long|是|入库单号
+
+````
+{
+  "purchase_order_id": 123456,
+}
+````
+
 
 <a id="SkuVolumeInfo">商品体积数据模型(SkuVolumeInfo)</a>
 
