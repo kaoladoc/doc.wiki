@@ -477,7 +477,7 @@ result | int | 是|0允许更新 1不允许更新
 
 <a id = "stockInNotify">到库通知</a>
 
-请求URI：
+请求URI：/wms/purchase/arrival/notify  
 
 请求参数
 
