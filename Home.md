@@ -1074,6 +1074,7 @@ pre\_sale|Integer|否|是否是预售订单，0-否，1-是(POP认证仓使用)(
 declare\_order\_id|String|否|申报订单号
 logis\_declare\_code|String|否|物流企业代码（总署海关备案编码）
 logis\_declare\_name|String|否|物流企业名称（总署海关备案编名称）
+distribution_order_id|String|否|分销订单号
 
 <a id="UserOrderCancel">用户订单取消接口(网易考拉 -> WMS服务商)</a>
 
