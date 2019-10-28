@@ -1,4 +1,4 @@
-#网易考拉WMS接口文档
+#考拉WMS接口文档
 
 ### 目录
 
@@ -104,9 +104,9 @@ Content-Type: application/json;charset=UTF-8
 
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
-accesskey|String (不超过64个字符) |否|接入方唯一标识，接入时由网易考拉分配(服务商回调接口必填，网易推送接口不带该参数)
-wmsid   | String (不超过64个字符)  | 是 | WMS服务商在网易考拉系统中的代码，接入时由网易考拉分配
-storageid | int | 是 | WMS服务商的仓库在网易考拉系统中的ID，接入时由网易考拉分配
+accesskey|String (不超过64个字符) |否|接入方唯一标识，接入时由考拉分配(服务商回调接口必填，考拉推送接口不带该参数)
+wmsid   | String (不超过64个字符)  | 是 | WMS服务商在考拉系统中的代码，接入时由考拉分配
+storageid | int | 是 | WMS服务商的仓库在考拉系统中的ID，接入时由考拉分配
 merchantid|int|是|商户号(测试环境523代表自营，线上543代表自营)
 sign | String（不超过2000个字符） | 是 | rsa加密，对body部分做加密,utf-8,sign做了16进制转换
 
@@ -142,11 +142,11 @@ error_msg| String |否|错误描述
 
 <a id="BatchInterpretation">批次相关概念</a>
 
-批次属性：既维护商品批次库存粒度的属性，一个Sku不同批次属性的库存需要单独管理。网易考拉目前最多从5个批次属性角度维护商品的批次库存（详情见<a href="#BatchAttributeDefinition">批次属性定义</a>,后续可能会增加批次属性），其中采购单号（purchase_id）为必填项，其他4个未选填项。每个商品批次库存的最粗粒度只包含采购单号，最细粒度包含表格中的所有维度。一个商品需要哪些批次属性的管理被定义在商品信息中，通过商品资料的推送/查询接口与WMS同步。
+批次属性：既维护商品批次库存粒度的属性，一个Sku不同批次属性的库存需要单独管理。考拉目前最多从5个批次属性角度维护商品的批次库存（详情见<a href="#BatchAttributeDefinition">批次属性定义</a>,后续可能会增加批次属性），其中采购单号（purchase_id）为必填项，其他4个未选填项。每个商品批次库存的最粗粒度只包含采购单号，最细粒度包含表格中的所有维度。一个商品需要哪些批次属性的管理被定义在商品信息中，通过商品资料的推送/查询接口与WMS同步。
 
-批次号：批次号是用于维护一个Sku具有相同批次属性的库存的唯一标识。批次号由网易考拉系统进行生成和管理。WMS服务商在维护批次库存的时候需要通过<a href="#BatchNoApply">批次号申请接口</a>向网易考拉申请分配批次号，双方系统在后续的出入库接口中需要带上批次信息。
+批次号：批次号是用于维护一个Sku具有相同批次属性的库存的唯一标识。批次号由考拉系统进行生成和管理。WMS服务商在维护批次库存的时候需要通过<a href="#BatchNoApply">批次号申请接口</a>向考拉申请分配批次号，双方系统在后续的出入库接口中需要带上批次信息。
 
-批次号的生成规则：网易考拉通过对批次属性Key和批次属性值排序之后进行hash算法生成的字符串。网易考拉保证一个Sku相同批次属性的库存具有相同的批次号。一个Sku不同的批次批次号是唯一的，不同的Sku批次号可能相同(hash冲突)。
+批次号的生成规则：考拉通过对批次属性Key和批次属性值排序之后进行hash算法生成的字符串。考拉保证一个Sku相同批次属性的库存具有相同的批次号。一个Sku不同的批次批次号是唯一的，不同的Sku批次号可能相同(hash冲突)。
 
 <a id="BatchAttributeDefinition">批次属性定义</a>
 
@@ -163,14 +163,14 @@ error_msg| String |否|错误描述
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)|是|SkuId
-batch_no|String (不超过64个字符)|否|批次号 wms请求/查询批次号时由网易考拉返回
+batch_no|String (不超过64个字符)|否|批次号 wms请求/查询批次号时由考拉返回
 purchase_id|String|是|采购入库单号 采购单号为批次属性唯一必填字段
 production_date|String（不超过10个字符）|否|格式：yyyy-MM-dd 
 expiration_date|String（不超过10个字符）|否|格式：yyyy-MM-dd
 production_batch|String（不超过64个字符）|否|由生产厂家提供
 origin_country|String（不超过5个字符）|否|二位国家字母代码
 
-<a id="BatchNoApply">批次号申请接口（WMS服务商 -> 网易考拉）</a>
+<a id="BatchNoApply">批次号申请接口（WMS服务商 -> 考拉）</a>
 
 请求URI：/wms/batch/apply
 
@@ -218,7 +218,7 @@ sku_details|List\<<a href="#SkuBatchAttribute">SkuBatchAttribute</a>\>|是|已�
 }
 ````
 
-<a id="BatchAttributeQuery">批次属性批量查询接口（WMS服务商 -> 网易考拉）</a>
+<a id="BatchAttributeQuery">批次属性批量查询接口（WMS服务商 -> 考拉）</a>
 
 请求URI：/wms/batch/query
 
@@ -266,7 +266,7 @@ sku_details|List\<<a href="#SkuBatchAttribute">SkuBatchAttribute</a>\>|是|Sku�
 
 ##入库单场景
 
-<a id="InboundPush">入库单推送 (网易考拉 -> WMS服务商)</a>
+<a id="InboundPush">入库单推送 (考拉 -> WMS服务商)</a>
 
 
 请求URI：由WMS服务商定义
@@ -282,7 +282,7 @@ contract_no|String (不超过128个字符)|否|合同编号
 transport\_order\_id|String (不超过200个字符)|否|提单号
 expect\_arrival\_time|String (不超过19个字符)|否|预计到货时间 格式：yyyy-MM-dd HH:mm:ss
 currency_type| Integer| 否 |货币类型
-supplier_id| Integer |否|供应商在网易系统中的Id
+supplier_id| Integer |否|供应商在考拉系统中的Id
 is\_direct\_supplier| Integer| 否|区分商品是否为直采，0-扫货，1-直采
 sku_details|List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>|是|SKU出入库明细
 remark|String (不超过200个字符)|否|备注
@@ -345,7 +345,7 @@ is_allocation_out|int |是|是否需要调拨出库 0：需要 1：不需要
 }
 ````
 
-<a id="InboundCancel">入库单取消 (网易考拉 -> WMS服务商)</a>
+<a id="InboundCancel">入库单取消 (考拉 -> WMS服务商)</a>
 
 
 请求URI：由WMS服务商定义
@@ -366,7 +366,7 @@ inbound_type|int|是|入库单类型 0:采购入库 1:调拨入库 2:普通入�
 }
 ````
 
-<a id="InboundCallback">入库单回调 (WMS服务商 -> 网易考拉)</a>
+<a id="InboundCallback">入库单回调 (WMS服务商 -> 考拉)</a>
 
 
 请求URI：/wms/inbound/callback
@@ -503,7 +503,7 @@ width|int|是|商品宽度 单位:毫米
 height|int|是|商品高度 单位:毫米
 capacity_type|String (不超过1个字符)|否|POP必填 体积类型:(S \| M \| L)
 
-<a id="InboundConfirm">入库单确认入库 (网易考拉 -> WMS服务商)</a>
+<a id="InboundConfirm">入库单确认入库 (考拉 -> WMS服务商)</a>
 
 
 请求URI：由WMS服务商定义
@@ -612,7 +612,7 @@ carton_details|List\<<a href="#CartonDetails" target="_self">CartonDetails</a>\>
 ````
 
 
-<a id="OutboundCancel">出库单取消 (网易考拉 -> WMS服务商)</a>
+<a id="OutboundCancel">出库单取消 (考拉 -> WMS服务商)</a>
 
 
 请求URI：由WMS服务商定义
@@ -634,7 +634,7 @@ outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出�
 
 ````
 
-<a id="OutboundCallback">出库单回调 (WMS服务商 -> 网易考拉)</a>
+<a id="OutboundCallback">出库单回调 (WMS服务商 -> 考拉)</a>
 
 
 请求URI：/wms/outbound/callback
@@ -696,7 +696,7 @@ loading_details|List\<<a href="#LoadingDetails" target="_self">LoadingDetails</a
 }
 ````
 
-<a id="OutboundConfirm">出库单确认入库 (网易考拉 -> WMS服务商)</a>
+<a id="OutboundConfirm">出库单确认入库 (考拉 -> WMS服务商)</a>
 
 
 请求URI：由WMS服务商定义
@@ -720,7 +720,7 @@ outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出�
 
 ##盘点单场景
 
-<a id="CheckCallback">盘点单回调 (WMS服务商 -> 网易考拉)</a> 
+<a id="CheckCallback">盘点单回调 (WMS服务商 -> 考拉)</a> 
 
 
 请求URI：/wms/check/callback
@@ -784,7 +784,7 @@ sku_details|List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>|是|SKU出
 
 ## 理货报告场景
 
-<a id ="TallyStatusCallback">理货报告状态回传接口(WMS服务商 -> 网易考拉)</a>
+<a id ="TallyStatusCallback">理货报告状态回传接口(WMS服务商 -> 考拉)</a>
  
 
 请求URI：/wms/tally/statusCallback
@@ -822,8 +822,8 @@ tally_type|int|否|理货类型 0:采购单理货 1:转仓理货 2:TC理货 采�
   "unload_time": "2018-02-13 10:45:34",
   "tally_start_time": "2018-02-13 10:45:34",
   "tally_end_time": "2018-02-13 10:45:34",
-  "tally_company": "网易",
-  "declare_company": "网易",
+  "tally_company": "考拉",
+  "declare_company": "考拉",
   "declare_start_time": "2018-02-13 10:45:34",
   "declare_end_time": "2018-02-13 10:45:34",
   "stock_start_time": "2018-02-13 10:45:34",
@@ -833,7 +833,7 @@ tally_type|int|否|理货类型 0:采购单理货 1:转仓理货 2:TC理货 采�
 }
 ````
 
-<a id ="TallyDetailCallback">理货报告详情回传接口(WMS服务商 -> 网易考拉)</a>
+<a id ="TallyDetailCallback">理货报告详情回传接口(WMS服务商 -> 考拉)</a>
 
 请求URI：/wms/tally/detailCallback
 
@@ -885,7 +885,7 @@ purchase\_tally\_infos|List\<<a href="#TallInfo">TallInfo</a>\>|是|理货详情
 }
 ````
 
-<a id ="TallyResultPush">理货报告审核状态结果推送接口(网易考拉 -> WMS服务商)</a>
+<a id ="TallyResultPush">理货报告审核状态结果推送接口(考拉 -> WMS服务商)</a>
 
 
 请求URI：由WMS服务商定义
@@ -951,7 +951,7 @@ remark| String |否|备注
 
 ## 质检报告场景
 
-<a id ="QualityReportPush">质检报告推送接口(网易考拉 -> WMS服务商)</a>
+<a id ="QualityReportPush">质检报告推送接口(考拉 -> WMS服务商)</a>
 
 
 请求URI：由WMS服务商定义
@@ -995,7 +995,7 @@ count|int|是|数量
 ## 用户订单出库场景
 
 
-<a id="UserOrderPush">用户订单推送接口(网易考拉 -> WMS服务商)</a>
+<a id="UserOrderPush">用户订单推送接口(考拉 -> WMS服务商)</a>
 
 
 请求URI：由WMS服务商定义
@@ -1076,7 +1076,7 @@ logis\_declare\_code|String|否|物流企业代码（总署海关备案编码）
 logis\_declare\_name|String|否|物流企业名称（总署海关备案编名称）
 distribution_order_id|String|否|分销订单号
 
-<a id="UserOrderCancel">用户订单取消接口(网易考拉 -> WMS服务商)</a>
+<a id="UserOrderCancel">用户订单取消接口(考拉 -> WMS服务商)</a>
 
 
 请求URI：由WMS服务商定义
@@ -1089,7 +1089,7 @@ order\_id| String |是|订单号
 
 <font color="red">关于订单取消的说明（重要）：</font>
 
-  网易调用WMS接口示例：
+  考拉调用WMS接口示例：
   {
     "order_id":"test_order_id",    // 订单号
   }
@@ -1099,10 +1099,10 @@ order\_id| String |是|订单号
     "error_code":wms返回的错误码,0(默认值):接口正常;10:业务异常-已打包不能取消;11:业务异常-已出库不能取消;20:系统异常-wms系统内部异常，取消失败 //int 类型
     "error_msg":"失败原因"
   }
-  此处的『失败原因』请第三方WMS结合自身系统及仓库实操提供网易一份列表
+  此处的『失败原因』请第三方WMS结合自身系统及仓库实操提供考拉一份列表
   常见的原因如：订单已打包；不存在的订单号
   特别说明①
-  如果网易发起取消订单请求，WMS系统应首先检查此订单是否已经被取消了，若已经取消，直接返回true即可：
+  如果考拉发起取消订单请求，WMS系统应首先检查此订单是否已经被取消了，若已经取消，直接返回true即可：
   {
     "success":true,
     "error_msg":"重复取消订单"
@@ -1118,7 +1118,7 @@ order\_id| String |是|订单号
   特别说明④
   有极小概率会出现先推送取消再推送订单情况，需校验推送订单是否是已取消订单，如果是则推送订单的请求直接返回false即可。
 
-<a id="UserOrderModify">用户订单修改接口(网易考拉 -> WMS服务商)</a>
+<a id="UserOrderModify">用户订单修改接口(考拉 -> WMS服务商)</a>
 
 
 请求URI：由WMS服务商定义
@@ -1138,7 +1138,7 @@ receiver_name| String |是|收件人姓名
 receiver_mobile| String |是|收件人手机
 receiver_phone| String |是|收件人固定电话
 
-<a id="UserOrderCallback">用户订单出库回调接口(WMS服务商 -> 网易考拉)</a>
+<a id="UserOrderCallback">用户订单出库回调接口(WMS服务商 -> 考拉)</a>
 
 
 请求URI：/wms/userorder/callback
@@ -1334,7 +1334,7 @@ order_id|String|是|订单号
 ------------- | ------------- | ------------- | -------------
 order\_info|<a href="#UserOrderPush">StorageOrder</a>|是|订单信息
 
-<a id="PushSimpleOrder">简易订单推送接口(网易考拉 -> WMS服务商)</a>
+<a id="PushSimpleOrder">简易订单推送接口(考拉 -> WMS服务商)</a>
 
 
 请求URI：由WMS服务商定义
@@ -1361,7 +1361,7 @@ goods_name|String|是|商品名
 qty_grade|String|是|质量等级
 origin_country|String|是|原产国代码 指定原产国发货
 
-<a id="CancelSimpleOrder">简易订单取消接口(网易考拉 -> WMS服务商)</a>
+<a id="CancelSimpleOrder">简易订单取消接口(考拉 -> WMS服务商)</a>
 
 
 请求URI：由WMS服务商定义
@@ -1373,7 +1373,7 @@ origin_country|String|是|原产国代码 指定原产国发货
 order\_id| String |是|订单号
 
 
-<a id="InventoryAllocateCallBack">简易订单分配库存回调接口(WMS服务商 -> 网易考拉)</a>
+<a id="InventoryAllocateCallBack">简易订单分配库存回调接口(WMS服务商 -> 考拉)</a>
 
 
 请求URI：/wms/inventoryAllocate/callback	
@@ -1502,7 +1502,7 @@ batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|是|�
 
 ## 库存相关
 
-<a id ="InventoryQuery">库存查询接口(网易考拉->WMS服务商)</a>
+<a id ="InventoryQuery">库存查询接口(考拉->WMS服务商)</a>
 
 
 请求URI：由WMS服务商定义
@@ -1575,7 +1575,7 @@ secondary\_defective\_count|int|是|二级残次数量
 advent_count|int|是|出入库临期品数量
 batch_detail|List\<<a href="#BatchDetail">BatchDetail</a>\>|是|批次明细
 
-<a id ="InventoryAdjustment">库存调整接口(WMS服务商 -> 网易考拉)</a>
+<a id ="InventoryAdjustment">库存调整接口(WMS服务商 -> 考拉)</a>
 
 请求URI：/wms/inventory/adjustment
 
@@ -1663,7 +1663,7 @@ count|int|是|调整的数量
 
 ## 商品资料相关
 
-<a id ="GoodsInfoPush">商品资料推送接口(网易考拉 -> WMS服务商)</a>
+<a id ="GoodsInfoPush">商品资料推送接口(考拉 -> WMS服务商)</a>
 
 
 请求URI：由WMS服务商定义
@@ -1740,7 +1740,7 @@ sku\_base\_infos|List\<<a href="#SkuBaseInfo">SkuBaseInfo</a>\>|是|商品基础
 }
 ````
 
-<a id ="GoodsInfoQuery">商品资料查询接口(WMS服务商 -> 网易考拉)</a>
+<a id ="GoodsInfoQuery">商品资料查询接口(WMS服务商 -> 考拉)</a>
 
 
 请求URI：/wms/skuinfo/query
@@ -1917,7 +1917,7 @@ length|BigDecimal|否|商品长 / cm
 width|BigDecimal|否|商品宽 / cm
 height|BigDecimal|否|商品高 / cm
 
-<a id ="GoodsPacSpecificationPush">商品箱规推送接口(网易考拉 -> WMS服务商)</a>
+<a id ="GoodsPacSpecificationPush">商品箱规推送接口(考拉 -> WMS服务商)</a>
 
 
 请求URI：由WMS服务商提供
@@ -1960,7 +1960,7 @@ is_default| int |是|是否默认箱柜0 否,1 是
 }
 ````
 
-<a id ="GoodsInfoUpload">商品资料上传接口(WMS服务商 -> 网易考拉)</a>
+<a id ="GoodsInfoUpload">商品资料上传接口(WMS服务商 -> 考拉)</a>
 
 
 请求URI：/wms/skuinfo/upload
@@ -2032,7 +2032,7 @@ goods_shape|Integer|否|商品形状; 1.鸭嘴、2.立头、3.圆柱体、4.管�
 
 
 
-<a id ="GoodsParseValidPeriod">商品效期解读接口(WMS服务商 -> 网易考拉)</a>
+<a id ="GoodsParseValidPeriod">商品效期解读接口(WMS服务商 -> 考拉)</a>
 
 请求URI： /wms/skuinfo/parseValidPeriod
 
@@ -2082,7 +2082,7 @@ date|Long|是| 效期明文, timestamp
 format_date|String|是|效期明文格式化结果, yyyy-MM-dd
 
   
-<a id ="PacSpecAdjustNotify">仓库箱规重测通知接口(网易考拉->WMS服务商)</a>
+<a id ="PacSpecAdjustNotify">仓库箱规重测通知接口(考拉->WMS服务商)</a>
 
 请求URI： 由WMS服务商提供
 
@@ -2110,7 +2110,7 @@ pac_specification|Integer|是|箱规
    ]
 }
 ````
-<a id ="PacSpecPush">仓库箱规数据下发接口(网易考拉->WMS服务商)</a>
+<a id ="PacSpecPush">仓库箱规数据下发接口(考拉->WMS服务商)</a>
 
 请求URI： 由WMS服务商提供
 
@@ -2154,7 +2154,7 @@ pac_specifications|List\<<a href="#pacSpecificationsDTO">PacSpecificationsDTO</a
   ]
 }
 ````
-<a id ="PacSpecUpload">仓库箱规数据上传接口(WMS服务商->网易考拉)</a>
+<a id ="PacSpecUpload">仓库箱规数据上传接口(WMS服务商->考拉)</a>
 
 请求url: /wms/pacspec/upload
 
@@ -2219,7 +2219,7 @@ pac_per_layer|int|否|每层箱数（箱/层）-  整数
 
 
 <a id ="GoodsSuitComponentQuery"></a>
-### 商品套装资料查询接口(WMS服务商 -> 网易考拉)
+### 商品套装资料查询接口(WMS服务商 -> 考拉)
 
 请求URI： /wms/skuinfo/
 
@@ -2302,7 +2302,7 @@ status|Integer|是|0：正常，-1：已删除
 
 
 
-<a id ="SkuDifferenceAdjustNotify">商品长宽高重量差异重测通知接口(网易考拉->WMS服务商)</a>
+<a id ="SkuDifferenceAdjustNotify">商品长宽高重量差异重测通知接口(考拉->WMS服务商)</a>
 
 请求URI： 由WMS服务商提供
 
@@ -2359,7 +2359,7 @@ operate_type|Integer|是| 操作类型 1. 测量长宽高 2. 测量毛重 3. 测
 ````
 
 ## 快速理货相关
-<a id="ReceiptGoodsOrderCallback">收货报告回调接口 (WMS服务商 -> 网易考拉)</a>
+<a id="ReceiptGoodsOrderCallback">收货报告回调接口 (WMS服务商 -> 考拉)</a>
 
 
 请求URI：/wms/receiptgoodsorder/callback
@@ -2542,7 +2542,7 @@ abnormal_count|Integer|是|异常数量
 remark|String|否|仓库备注
 batch\_due\_date|String|否|批次到期日 yyyy-MM-dd 异常类型为高临期和低临期时必填
 
-<a id="ReceiptGoodsOrderAuditStatePush">收货报告审核结果推送 (网易考拉 -> WMS服务商)</a>
+<a id="ReceiptGoodsOrderAuditStatePush">收货报告审核结果推送 (考拉 -> WMS服务商)</a>
 
 
 请求URI：由wms服务商提供
@@ -2561,7 +2561,7 @@ storage\_receipt\_num|String（不超过255个字符）|是|仓库收货单号
 }
 ````
 
-<a id="ReceiptGoodsOrderAbnormalTaskPush">异常任务处理意见推送 (网易考拉 -> WMS服务商)</a>
+<a id="ReceiptGoodsOrderAbnormalTaskPush">异常任务处理意见推送 (考拉 -> WMS服务商)</a>
 
 
 请求URI：由wms服务商提供
@@ -2588,7 +2588,7 @@ related\_order\_type|Integer|否|异常关联单据类型 1采购单 2属性调�
 }
 ````
 
-<a id="ReceiptGoodsOrderAbnormalTaskCallback">异常任务处理结果回调 (WMS服务商 -> 网易考拉)</a>
+<a id="ReceiptGoodsOrderAbnormalTaskCallback">异常任务处理结果回调 (WMS服务商 -> 考拉)</a>
 
 
 请求URI：/wms/abnormaldetail/callback
@@ -2640,7 +2640,7 @@ abnormal_detail_list|List\<<a href="#ReceiptGoodsAbnormalDetailDTO" target="_sel
 }
 ````
 
-<a id="StorageRejectAbnormalDetail">异常任务仓库驳回 (WMS服务商 -> 网易考拉)</a>
+<a id="StorageRejectAbnormalDetail">异常任务仓库驳回 (WMS服务商 -> 考拉)</a>
 
 
 请求URI：/wms/abnormaldetail/storageReject
@@ -2661,7 +2661,7 @@ storage\_id|Long|是|仓库id
 ````
 
 ## 出库申请相关
-<a id="outboundApply">出库申请接口（WMS服务商 -> 网易考拉）</a>
+<a id="outboundApply">出库申请接口（WMS服务商 -> 考拉）</a>
 
 请求URI:/wms/outbound/apply
 
@@ -2727,7 +2727,7 @@ apply_items | List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是  | 
 }
 ````
 
-<a id="outboundApplyResult">出库申请审核结果推送（网易考拉 -> WMS服务商）</a>
+<a id="outboundApplyResult">出库申请审核结果推送（考拉 -> WMS服务商）</a>
 
 请求URI：
 
@@ -2982,7 +2982,7 @@ freeze_detail | List\<<a href="#FreezeDetail" target="_self">FreezeDetail</a>\>|
 ````
 
 ## 其他
-<a id ="SkuDeclarationCallback">报关报检单号回传接口(WMS服务商 -> 网易考拉)</a>
+<a id ="SkuDeclarationCallback">报关报检单号回传接口(WMS服务商 -> 考拉)</a>
 
 请求URI：/wms/skudeclaration/callback
 
@@ -3026,7 +3026,7 @@ declare_time|String|是|报关时间 格式：yyyy-MM-dd HH:mm:ss
 inspect_no|String|是|报检单号（保税仓采购入库时必填）
 inspect_time|String|是|报检时间 格式：yyyy-MM-dd HH:mm:ss
 
-<a id ="PackVideoCallback">打包视频回传接口(WMS服务商 -> 网易考拉)</a>
+<a id ="PackVideoCallback">打包视频回传接口(WMS服务商 -> 考拉)</a>
 
 
 请求URI：/wms/packvideo/callback
@@ -3047,7 +3047,7 @@ urls|List\<String\>|是|打包视频链接
 }
 ````
 
-<a id ="DeclarationCallback">清关完成回调接口(WMS服务商 -> 网易考拉)</a>
+<a id ="DeclarationCallback">清关完成回调接口(WMS服务商 -> 考拉)</a>
 
 
 请求URI：/wms/declaration/callback
@@ -3219,7 +3219,7 @@ bad_count|int|是|出入库次品数量
 primary\_defective\_count|int|是|出入库一级残次数量
 secondary\_defective\_count|int|是|出入库二级残次数量
 advent_count|int|是|出入库临期品数量
-batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|否|出入库批次明细（WMS服务商回调必填，网易推送数据非必填）
+batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|否|出入库批次明细（WMS服务商回调必填，考拉推送数据非必填）
 trace_detail|List\<<a href="#TraceDetail" target="_self">TraceDetail</a>\>|否|出入库溯源明细(兼容老的溯源接口，后续废弃)
 purchase_stock|List\<<a href="#PurchaseStockIn" target="_self">PurchaseStockIn</a>\>|否|转仓入库，推送原始采购单考拉入库时间
 
