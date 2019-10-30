@@ -2496,6 +2496,22 @@ inbound_orders|List\<<a href="#ReceiptGoodsInboundDTO">ReceiptGoodsInboundDTO</a
 
    4.4. 非401多品到货且非701多货的异常, batch_no必填且sku当前批次良品总异常数量小于等于入库数量, 非良品异常数量等于入库数量(意即:入库时的一级残次 二级残次 临期品 次品 数量必须全量反映到异常明细中; 入库的异常良品数量不能超过入库总良品数量).
 
+调拨单回传场景:
+1. abnormal_details.abnormal_type 的可回传枚举有: 101效期解读异常 102效期倒挂 103高临期风险 104低临期风险 105生成日期大于当前日期 106商品过期 200无异常 201破损-运输索赔 202破损 301品质异常 401多品到货 701多货
+2. 当abnormal_details.abnormal_type 为103高临期风险 104低临期风险时, abnormal_details.grade不允许为次品; abnormal_details.abnormal_type 为201破损-运输索赔 202破损时, abnormal_details.grade不允许为良品;abnormal_details.abnormal_type 为106商品过期时, abnormal_details.grade仅允许为次品.
+3. abnormal_details与inbound_details关联关系校验:
+   对于某个sku,判断回传入库总数量和出库总数量:
+                3.1.若 入>出, 报错：多货部分请提交为多货异常;
+                3.2.若 入<出, 先校验不能有多货异常，然后出库总数量 - 入库总数量 求得少货总数量, 然后以质量等级从高到低, 且该等级入 
+                    库数量小于出库数量 的顺序去分配少货数量, 并生成少货差异, 分配完毕后, 把少货部分从该等级的出库数量中临时扣减掉(方 
+                    便后续比较);
+                3.3.若入 == 出 或者 已经执行完 1和2:
+                    3.3.1则分别对各质量等级求出数量变化量(入-出), 此时所有 负数相加绝对值 == 所有正数相加.对所有异常任务按照sku_质 
+                         量等级的维度聚合后,
+                        对3.3.1中变化量为负数的等级,判断对应等级的异常任务数量是否 >=0 且 <=入库数量;
+                        对3.3.31中变化量为正数的等级,判断对应等级的异常任务数量是否 >=变化量 且 <=入库数量;
+
+
 
 <a id="ReceiptGoodsInboundDTO">收货报告采购单实体(ReceiptGoodsInboundDTO)</a>
 
