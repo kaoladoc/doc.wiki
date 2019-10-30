@@ -2487,6 +2487,7 @@ inbound_orders|List\<<a href="#ReceiptGoodsInboundDTO">ReceiptGoodsInboundDTO</a
 2. 当abnormal_details.abnormal_type 为103高临期风险或104低临期风险时, abnormal_details.batch_due_date 必填
 3. 当abnormal_details.abnormal_type 为201破损-运输索赔、202破损、301品质异常时, abnormal_details.grade不允许为良品; abnormal_details.abnormal_type 为200无异常时, abnormal_details.grade仅允许为良品.
 4. abnormal_details与inbound_details关联关系校验:
+   a. abnormal_details是inbound_details的子集(除401多品到货和701多货以外);
    a. 401多品到货, skuId非必填, 如果填写则必须不在采购单的入库sku之中; 
    b. 非401多品到货的异常, skuId必填且必须在采购单的入库sku之中;
    c. 非401多品到货且非701多货的异常, batch_no必填且sku当前批次良品总异常数量小于等于入库数量, 非良品异常数量等于入库数量(意即:入库时的一级残次 二级残次 临期品 次品 数量必须全量反映到异常明细中; 入库的异常良品数量不能超过入库总良品数量)
