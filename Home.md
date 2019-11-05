@@ -108,7 +108,7 @@ accesskey|String (不超过64个字符) |否|接入方唯一标识，接入时�
 wmsid   | String (不超过64个字符)  | 是 | WMS服务商在考拉系统中的代码，接入时由考拉分配
 storageid | int | 是 | WMS服务商的仓库在考拉系统中的ID，接入时由考拉分配
 merchantid|int|是|商户号(测试环境523代表自营，线上543代表自营)
-sign | String（不超过2000个字符） | 是 | rsa加密，对body部分做加密,utf-8,sign做了16进制转换
+sign | String（不超过2000个字符） | 是 | <a href="#encrypRSA ">rsa加密</a>，对body部分做加密,utf-8,sign做了16进制转换
 
 
 <a id="CommonResponseParam">通用响应参数</a>
@@ -3673,3 +3673,270 @@ code | 原产国 |
 平潭海关|3516
 上海松江|2235
 南沙新港|5166
+
+<a id="encrypRSA ">EncrypRSA加签方法Java示例</a>
+````json
+import org.apache.commons.codec.binary.Base64;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.log4j.Logger;
+
+import javax.crypto.Cipher;
+import java.io.ByteArrayOutputStream;
+import java.nio.charset.Charset;
+import java.security.*;
+import java.security.spec.PKCS8EncodedKeySpec;
+import java.security.spec.X509EncodedKeySpec;
+
+/**
+ * 类: EncrypRSA <br>
+ */
+final class EncrypRSA {
+
+    private static final Logger logger = Logger.getLogger(EncrypRSA.class);
+
+    private static final char[] HEX_LOOKUP_STRING = new char[]{'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a',
+            'b', 'c', 'd', 'e', 'f'};
+
+    private static final int MAX_ENCRYPT_BLOCK = 117;
+
+    private static final int MAX_DECRYPT_BLOCK = 128;
+
+    public static final String SIGN_ALGORITHMS = "SHA1WithRSA";
+
+    // 数字签名，密钥算法
+    public static final String RSA_KEY_ALGORITHM = "RSA";
+
+    /**
+     * 本方法用于产生1024位RSA公私钥对。
+     *
+     * @return 私钥、公钥
+     */
+    protected static String[] genRSAKeyPair() {
+        KeyPairGenerator rsaKeyGen = null;
+        KeyPair rsaKeyPair = null;
+        try {
+            logger.error("Generating a pair of RSA key ... ");
+            rsaKeyGen = KeyPairGenerator.getInstance(RSA_KEY_ALGORITHM);
+            SecureRandom random = new SecureRandom();
+            random.setSeed(("" + System.currentTimeMillis() * Math.random() * Math.random())
+                    .getBytes(Charset.forName("UTF-8")));
+            rsaKeyGen.initialize(1024, random);
+            rsaKeyPair = rsaKeyGen.genKeyPair();
+            PublicKey rsaPublic = rsaKeyPair.getPublic();
+            PrivateKey rsaPrivate = rsaKeyPair.getPrivate();
+
+            String privateAndPublic[] = new String[2];
+            privateAndPublic[0] = bytesToHexStr(rsaPrivate.getEncoded());
+            privateAndPublic[1] = bytesToHexStr(rsaPublic.getEncoded());
+            logger.error("私钥:" + privateAndPublic[0]);
+            logger.error("公钥:" + privateAndPublic[1]);
+            logger.error("1024-bit RSA key GENERATED.");
+            System.out.println("私钥:" + privateAndPublic[0]);
+            System.out.println("公钥:" + privateAndPublic[1]);
+
+            return privateAndPublic;
+        } catch (Exception e) {
+            logger.error("genRSAKeyPair error：" + e.getMessage(), e);
+            return null;
+        }
+    }
+
+
+    /**
+     * 公钥加密
+     *
+     * @param publicKey 公钥
+     * @param src       明文
+     * @param encode    编码方式
+     * @return
+     * @throws Exception
+     */
+    protected static String encrypt(PublicKey publicKey, String src, String encode) throws Exception {
+        Cipher cipher = Cipher.getInstance(RSA_KEY_ALGORITHM);
+        cipher.init(Cipher.ENCRYPT_MODE, publicKey);
+        byte[] data = src.getBytes(encode);
+        int inputLen = data.length;
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        int offSet = 0;
+        byte[] cache;
+        int i = 0;
+        // 对数据分段加密
+        while (inputLen - offSet > 0) {
+            if (inputLen - offSet > MAX_ENCRYPT_BLOCK) {
+                cache = cipher.doFinal(data, offSet, MAX_ENCRYPT_BLOCK);
+            } else {
+                cache = cipher.doFinal(data, offSet, inputLen - offSet);
+            }
+            out.write(cache, 0, cache.length);
+            i++;
+            offSet = i * MAX_ENCRYPT_BLOCK;
+        }
+        byte[] encryptedData = out.toByteArray();
+        out.close();
+        return Base64.encodeBase64String(encryptedData);
+    }
+
+    /**
+     * 私钥解密
+     *
+     * @param privateKey 私钥
+     * @param data       密文
+     * @param encode     编码方式
+     * @return
+     * @throws Exception
+     */
+    protected static String decrypt(PrivateKey privateKey, String data, String encode) throws Exception {
+        Cipher cipher = Cipher.getInstance(RSA_KEY_ALGORITHM);
+        cipher.init(Cipher.DECRYPT_MODE, privateKey);
+        byte[] encryptedData = Base64.decodeBase64(data);
+        int inputLen = encryptedData.length;
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        int offSet = 0;
+        byte[] cache;
+        int i = 0;
+        // 对数据分段解密
+        while (inputLen - offSet > 0) {
+            if (inputLen - offSet > MAX_DECRYPT_BLOCK) {
+                cache = cipher.doFinal(encryptedData, offSet, MAX_DECRYPT_BLOCK);
+            } else {
+                cache = cipher.doFinal(encryptedData, offSet, inputLen - offSet);
+            }
+            out.write(cache, 0, cache.length);
+            i++;
+            offSet = i * MAX_DECRYPT_BLOCK;
+        }
+        byte[] decryptedData = out.toByteArray();
+        out.close();
+        return new String(decryptedData, encode);
+    }
+
+    protected static String bytesToHexStr(byte[] bcd) {
+        StringBuffer s = new StringBuffer(bcd.length * 2);
+        byte[] arr$ = bcd;
+        int len$ = bcd.length;
+
+        for (int i$ = 0; i$ < len$; ++i$) {
+            byte aBcd = arr$[i$];
+            s.append(HEX_LOOKUP_STRING[aBcd >>> 4 & 15]);
+            s.append(HEX_LOOKUP_STRING[aBcd & 15]);
+        }
+
+        return s.toString();
+    }
+
+    protected static byte[] hexStrToBytes(String s) {
+        byte[] bytes = new byte[s.length() / 2];
+
+        for (int i = 0; i < bytes.length; ++i) {
+            bytes[i] = (byte) Integer.parseInt(s.substring(2 * i, 2 * i + 2), 16);
+        }
+
+        return bytes;
+    }
+
+    /**
+     * 得到私钥对象
+     *
+     * @param key 密钥字符串（经过16进制编码）
+     * @throws Exception
+     */
+    protected static PrivateKey getPrivateKey(String key) throws Exception {
+        try {
+            byte[] keyBytes = hexStrToBytes(key.trim());
+            PKCS8EncodedKeySpec keySpec = new PKCS8EncodedKeySpec(keyBytes);
+            KeyFactory keyFactory = KeyFactory.getInstance(RSA_KEY_ALGORITHM);
+            return keyFactory.generatePrivate(keySpec);
+        } catch (Exception e) {
+            String info = "getPrivateKey failed: " + key + " | " + e.getMessage();
+            logger.error(info, e);
+            throw e;
+        }
+    }
+
+    /**
+     * 得到公钥对象
+     *
+     * @param key 密钥字符串（经过16进制编码）
+     * @throws Exception
+     */
+    protected static PublicKey getPublicKey(String key) throws Exception {
+        java.security.Security.addProvider(new org.bouncycastle.jce.provider.BouncyCastleProvider());
+        try {
+            byte[] keyBytes = hexStrToBytes(key.trim());
+            X509EncodedKeySpec keySpec = new X509EncodedKeySpec(keyBytes);
+            KeyFactory keyFactory = KeyFactory.getInstance(RSA_KEY_ALGORITHM);
+            return keyFactory.generatePublic(keySpec);
+        } catch (Exception e) {
+            String info = "getPublicKey failed: " + key + " | " + e.getMessage();
+            logger.error(info, e);
+            throw e;
+        }
+    }
+
+    /**
+     * 本方法使用SHA1withRSA签名算法产生签名
+     *
+     * @param privateKey privateKey 签名时使用的私钥(16进制编码)
+     * @param src        src 签名的原字符串
+     * @return String 签名的返回结果(16进制编码)。当产生签名出错的时候，返回null。
+     * @throws PayException
+     */
+    public static String sign(PrivateKey privateKey, String src, String encode) throws Exception {
+        try {
+            Signature sigEng = Signature.getInstance(SIGN_ALGORITHMS);
+            sigEng.initSign(privateKey);
+            sigEng.update(src.getBytes(encode));
+            byte[] signature = sigEng.sign();
+            return bytesToHexStr(signature);
+        } catch (Exception e) {
+            String info = "sign failed: " + src + " | " + e.getMessage();
+            logger.error(info, e);
+            throw e;
+        }
+    }
+
+    /**
+     * 本方法使用SHA1withRSA签名算法验证签名
+     *
+     * @param publicKey pubKey 验证签名时使用的公钥(16进制编码)
+     * @param sign      sign 签名结果(16进制编码)
+     * @param src       src 签名的原字符串
+     * @throws NoSuchAlgorithmException
+     * @throws InvalidKeyException
+     * @throws PayException             验证失败时抛出异常
+     */
+    public static boolean verify(PublicKey publicKey, String sign, String src, String encode) throws Exception {
+        if (StringUtils.isBlank(sign) /*|| StringUtils.isBlank(src)*/) {
+            throw new RuntimeException("sign or src isBlank");
+        }
+        Signature sigEng = Signature.getInstance("SHA1withRSA");
+        sigEng.initVerify(publicKey);
+        sigEng.update(src.getBytes(encode));
+        byte[] sign1 = hexStrToBytes(sign);
+        if (!sigEng.verify(sign1)) {
+            throw new RuntimeException("验证签名失败");
+        }
+        return true;
+    }
+
+
+    public static void main(String[] args) throws Exception {
+        // 生成公私钥
+        String[] genRSAKeyPair = genRSAKeyPair();
+
+        String privateKey = "30820276020100300d06092a864886f70d0101010500048202603082025c02010002818100853f6c3a00a32c8b79de3c9a984e27df4eb8851c834bc7555901bf3e65fc497ba58eb5e9ffa3527ad292792d8114fb6f4ac36f36aa0c524471bfff7e519dc0df72967b04dcc2f394c17c4e8d01aa87ff60868fcb5e37eb63918cc199656ae0f4b9b966ecbbe6cf906919c070cdbc3bc1bf6bf54bfe4d7be0569127bd5a3eda8102030100010281804188fd08d6116b323a41349b70775822fb8bc3644fab30a1e881f47693206f5fd2008bb6481622d5e7c544b63dbb7d22b2a9c6842344a61da5b8a1c7960ab9b635ef5391ce9b0e5e80a4cf145203cc954550755fd174d833e2244a9647333a167a8fb30ec838ad82b0a0eed41032f9bdf79508201e596e82b7647765eba7a7f5024100cd1b866c7783f362d20034418c2725e74115e0412895a8b0c123a89f1a92f448b7504fe8f09dc90ae97b1d4bbe6f221e1ea9920e9701257faee19c176a364b7b024100a64f59532574a67bda6966ae792c71847267ffdb5b23b2622aa3e136111b98f2a8668508ad2214463ef7283743547ca17f342343b4b0b630d3fa4e8bc694233302403f27317da6530f96a6d87f3e8b7be654cd1a82412dd0deef0599082b6d10407d3f4c503e860fdf3e27e3cb826df1640ce81e0825cbe3037bcc0a1578b430618f0241009180f6cbb2077ee8f94c22141fdbec6d4e9302dcedbe2b818b80d9b72dfc91322c779588e3c0df301e42ab22be7b9a96c8eddab48fcfd376a0df6bfd0a7decd50240074a1fc739fa24a2c2febba824c0dc53c6897e00516e31faacf05f282a8ede0dd415acc1ba3ae7c5541fc12e68fbcd80e07ee0ce871a78023cb62c7dc61c5c6f";
+        String publicKey = "30819f300d06092a864886f70d010101050003818d0030818902818100853f6c3a00a32c8b79de3c9a984e27df4eb8851c834bc7555901bf3e65fc497ba58eb5e9ffa3527ad292792d8114fb6f4ac36f36aa0c524471bfff7e519dc0df72967b04dcc2f394c17c4e8d01aa87ff60868fcb5e37eb63918cc199656ae0f4b9b966ecbbe6cf906919c070cdbc3bc1bf6bf54bfe4d7be0569127bd5a3eda810203010001";
+
+        String aaa = "";
+
+        // 用私钥加签
+        String ccc = sign(getPrivateKey(privateKey), aaa, "UTF-8");
+
+        // 用公钥解签
+        boolean verify = verify(getPublicKey(publicKey), ccc, aaa, "UTF-8");
+
+        System.out.println(verify);
+    }
+
+}
+````
