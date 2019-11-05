@@ -3675,7 +3675,7 @@ code | 原产国 |
 南沙新港|5166
 
 <a id="encrypRSA ">EncrypRSA加签方法Java示例</a>
-````json
+```
 import org.apache.commons.codec.binary.Base64;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.log4j.Logger;
@@ -3939,4 +3939,4 @@ final class EncrypRSA {
     }
 
 }
-````
+```
