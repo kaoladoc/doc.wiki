@@ -1075,6 +1075,8 @@ declare\_order\_id|String|否|申报订单号
 logis\_declare\_code|String|否|物流企业代码（总署海关备案编码）
 logis\_declare\_name|String|否|物流企业名称（总署海关备案编名称）
 distribution_order_id|String|否|分销订单号
+order_type|int|否|订单类型 0:toC订单（默认） 1:toB订单
+distribution_model|int|否|配送方式 10:自提 20:考拉承运
 
 <a id="UserOrderCancel">用户订单取消接口(考拉 -> WMS服务商)</a>
 
