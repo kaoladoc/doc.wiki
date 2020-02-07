@@ -1077,6 +1077,7 @@ logis\_declare\_name|String|否|物流企业名称（总署海关备案编名称
 distribution_order_id|String|否|分销订单号
 production_modes|int|否|生产模式 0:toC订单（默认） 1:toB订单
 distribution_models|int|否|配送方式 10:自提 20:考拉承运
+deliver_priority_code|int|否|发货优先级 1表示不需要优先发货，2表示需要优先发货，默认值为1
 
 <a id="UserOrderCancel">用户订单取消接口(考拉 -> WMS服务商)</a>
 
