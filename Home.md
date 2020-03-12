@@ -650,6 +650,7 @@ operate_time|long|否|操作时间
 remark|String (不超过200个字符)|否|备注
 sku_details|List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>|是|SKU出库明细
 loading_details|List\<<a href="#LoadingDetails" target="_self">LoadingDetails</a>\>|否|装载清单 三中心转仓出库必填
+loading_count|int|否|总装载单数量
 ````json
 {
   "outbound_no": "ZC273686",
