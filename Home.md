@@ -2657,18 +2657,15 @@ related\_order\_type|Integer|否|异常关联单据类型 1采购单 2属性调�
 storage\_abnormal\_detail\_id|String（不超过255个字符）|是|仓库的异常数据id
 related_no|String（不超过255个字符）|否|异常关联单号
 related\_order\_type|Integer|否|异常关联单据类型 1采购单 2属性调整单
-callback\_type|Integer|否|仓库回传类型 0,消息下发至仓库回传信息(原数据回传)，1，仓库驳回数据回传，默认值为0
-abnormal_detail|<a href="#ReceiptGoodsAbnormalDetailDTO" target="_self">ReceiptGoodsAbnormalDetailDTO</a>|否|要更新异常数据行时传此参数(老的异常任务异常任务id同上面的仓库的异常数据id)
-abnormal_detail_list|List\<<a href="#ReceiptGoodsAbnormalDetailDTO" target="_self">ReceiptGoodsAbnormalDetailDTO</a>\>|否|要更新异常数据行时传此参数-(仓库驳回类型1回传时候,新生成的子任务,异常数据id都为新的)
+abnormal_detail_list|List\<<a href="#ReceiptGoodsAbnormalDetailDTO" target="_self">ReceiptGoodsAbnormalDetailDTO</a>\>|否|由于可能1拆多所以用List)
 示例：
 
 ````json
 {
   "storage_abnormal_detail_id": "674555",
   "related_no": "674555",
-  "callback_type": 0,
   "related_order_type": 3,
-  "abnormal_detail": {
+  "abnormal_detail_list": [{
       "storage_abnormal_detail_id":"123",
         "img_url":"http://123",
         "goods_name":"商品名称",
@@ -2680,20 +2677,7 @@ abnormal_detail_list|List\<<a href="#ReceiptGoodsAbnormalDetailDTO" target="_sel
         "abnormal_count":10,
         "remark":"仓库备注",
         "batch_due_date":"2018-11-19"
-  },"abnormal_detail_list": [{
-      "storage_abnormal_detail_id":"123",
-        "img_url":"http://123",
-        "goods_name":"商品名称",
-        "sku_barcode":"123QAQ",
-        "sku_id":"34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
-        "abnormal_type":4546,
-        "grade":1,
-        "batch_no":"6e119db085fb0045f9224cbdf7de9f1a",
-        "abnormal_count":10,
-        "remark":"仓库备注",
-        "batch_due_date":"2018-11-19"
-  }],
-
+  }]
 }
 ````
 
