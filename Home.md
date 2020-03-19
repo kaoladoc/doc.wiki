@@ -22,7 +22,7 @@
   * <a href="#OutboundPush">出库单推送接口</a>
   * <a href="#OutboundCancel">出库单取消接口</a>
   * <a href="#OutboundCallback">出库单回调接口</a>
-  * <a href="#OutboundConfirm">出库单确认入库接口</a>
+  * <a href="#OutboundConfirm">出库单确认出库接口</a>
 * 盘点单场景
   * <a href="#CheckCallback">盘点单回调接口</a>
 * 理货报告场景
@@ -644,17 +644,19 @@ outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出�
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 outbound_no|String (不超过100个字符)|是|出库单号
-outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出库 5:退货供应商 6:POP提货 7:次品报废 8:TC转仓出库 11:调拨出（只针对大泰坦）
-outbound_status|int|否|10打托完成 20部分发运 30 已发运  转仓出库融合方案必填
-operate_time|long|否|操作时间
+cainiao_store_code|String|否|菜鸟仓库code（菜鸟仓必填）
+outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出库 5:退货供应商 6:POP提货 7:次品报废 8:TC转仓出库 11:调拨出库
+outbound_status|int|否|10打托完成 20部分发运 30已发运(回传出库单状态时必填)
 remark|String (不超过200个字符)|否|备注
 sku_details|List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>|是|SKU出库明细
-loading_details|List\<<a href="#LoadingDetails" target="_self">LoadingDetails</a>\>|否|装载清单 三中心转仓出库必填
-loading_count|int|否|总装载单数量
+loading_details|List\<<a href="#LoadingDetails" target="_self">LoadingDetails</a>\>|否|装载清单，调拨出库回传装载计划用
+loading_count|int|否|总装载单数量，回传最后一个装载单时，outbound_status传30，同时传入loading_count，考拉据此判断已全部接收
 ````json
 {
   "outbound_no": "ZC273686",
+  "cainiao_store_code": "xxx",
   "outbound_type": 3,
+  "outbound_status": 10,
   "remark": "备注",
   "sku_details": [{
     "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
@@ -693,7 +695,21 @@ loading_count|int|否|总装载单数量
       "secondary_defective_count": 10,
       "advent_count": 10
     }]
-  }]
+  }],
+  "loading_details": [{
+    "loading_no": "xxx",
+    "pallet_details": [{
+      "pallet_no": "6e119db085fb0045f9224cbdf7de9f1a",
+      "carton_details": [{
+        "carton_no": "xxx",
+        "weight": "xxx",
+        "volume": "xxx",
+        "damage_identification": 1,
+        "sku_details": []
+      }]
+    }]
+  }],
+  "loadingCount": 2
 }
 ````
 
