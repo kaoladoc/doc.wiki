@@ -660,6 +660,7 @@ loading_count|int|否|总装载单数量，回传最后一个装载单时，outb
   "remark": "备注",
   "sku_details": [{
     "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+    "auction_id": 12345567,
     "good_count": 10,
     "bad_count": 10,
     "primary_defective_count": 10,
@@ -3268,7 +3269,8 @@ billno|String|是|运单号
 
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
-sku_id|String (不超过64个字符)||SkuId
+sku_id|String (不超过64个字符)|否|SkuId（skuId和货品id必填其一）
+auction_id|Long|否|货品id（skuId和货品id必填其一）
 purchase_id|long|否|【新增】采购单号，针对TC不拆箱理货的场景，为最早的溯源来源采购单号
 good_count|int|是|出入库良品数量
 bad_count|int|是|出入库次品数量
