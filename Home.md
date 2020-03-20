@@ -2390,6 +2390,7 @@ operate_type|Integer|是| 操作类型 1. 测量长宽高 2. 测量毛重 3. 测
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 storage\_receipt\_num|String（不超过255个字符）|是|仓库收货单号
+cainiao\_store\_code|String|否|菜鸟仓必填
 bill_no| String（不超过128个字符） |否|提运单号
 arrival_time| String（不超过19个字符） |否|到货时间 格式：yyyy-MM-dd HH:mm:ss
 unload_time| String（不超过19个字符） |否|卸货时间 格式：yyyy-MM-dd HH:mm:ss
@@ -2401,7 +2402,7 @@ declare\_start\_time| String（不超过19个字符） |否|报关开始时间 �
 declare\_end\_time| String（不超过19个字符） |否|报关结束时间 格式：yyyy-MM-dd HH:mm:ss
 stock\_start\_time| String（不超过19个字符） |否|上架开始时间 格式：yyyy-MM-dd HH:mm:ss
 stock\_end\_time| String（不超过19个字符） |否|上架结束时间 格式：yyyy-MM-dd HH:mm:ss
-tally_type|Integer|是|收货类型 0:采购理货 1:转仓理货 2:tc转运rdc理货 3:tc预约单理货
+tally_type|Integer|是|收货类型 0:采购理货 1:转仓/调拨理货 2:tc转运rdc理货 3:tc预约单理货
 inbound_orders|List\<<a href="#ReceiptGoodsInboundDTO">ReceiptGoodsInboundDTO</a>\>|是|收货单中包含的入库单
 
 示例：
@@ -2409,6 +2410,7 @@ inbound_orders|List\<<a href="#ReceiptGoodsInboundDTO">ReceiptGoodsInboundDTO</a
 ````json
 {
   "storage_receipt_num": "674555",
+  "cainiao_store_code": "xxx",
   "bill_no": "674555",
   "arrival_time": "2018-02-13 10:45:34",
   "unload_time": "2018-02-13 10:45:34",
@@ -2542,30 +2544,31 @@ inbound_orders|List\<<a href="#ReceiptGoodsInboundDTO">ReceiptGoodsInboundDTO</a
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 inbound_no|String (不超过100个字符)|是|入库单号
-inbound_type|Integer|是|入库单类型 0:采购入库 1:调拨入库 4 TC预约单
+inbound_type|Integer|是|入库单类型 0:采购入库 1:转仓/调拨入库 4TC预约单 5TC转运RDC
 remark|String|否|备注
 arrival\_begin\_time|String（不超过19个字符）|否|入库开始时间 格式：yyyy-MM-dd HH:mm:ss
 arrival\_end\_time|String（不超过19个字符）|否|入库结束时间 格式：yyyy-MM-dd HH:mm:ss
 sku\_volume\_infos|List\<<a href="#SkuVolumeInfo">SkuVolumeInfo</a>\>|否|sku体积信息 POP入仓必填
 inbound_details|List\<<a href="#ReceiptGoodsInboundDetailDTO">ReceiptGoodsInboundDetailDTO</a>\>|是|收货明细
 abnormal_details|List\<<a href="#ReceiptGoodsAbnormalDetailDTO">ReceiptGoodsAbnormalDetailDTO</a>\>|否|异常数据行
-carton\_details|List\<<a href="#CartonDetails" target="_self">CartonDetails</a>\>|是|TC预约单 场景 装箱详情(回传体积信息)
+carton\_details|List\<<a href="#CartonDetails" target="_self">CartonDetails</a>\>|否|TC预约单 场景 装箱详情(回传体积信息)
 
 <a id="ReceiptGoodsInboundDetailDTO">理货单入库明细(ReceiptGoodsInboundDetailDTO)</a>
 
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
-sku_id|String (不超过64个字符)|是|SkuId
-carton_no|String (不超过64个字符)|是|箱单号信息
-product\_cn\_name|String|是|商品中文名称
+sku_id|String (不超过64个字符)|否|SkuId和货品id必填其一
+auction_id|Long|否|SkuId和货品id必填其一
+carton_no|String (不超过64个字符)|否|箱单号信息
+product\_cn\_name|String|否|商品中文名称
 actual\_material\_num|String|否|实际料号
 purchase\_material\_num|String|否|采购单料号
-actual\_bar\_code|String|是|实物条码
-sku\_bar\_code|String|是|sku条码
-unit|String|是|最小售卖单位
+actual\_bar\_code|String|否|实物条码
+sku\_bar\_code|String|否|sku条码
+unit|String|否|最小售卖单位
 diff_types|List\<Integer\>|否|差异或到货问题描述类型：100：质量问题，101：效期问题，102：到货异常，103：数据不符，104：箱单不符，105：包装问题
 packing\_list\_pn|String|否|箱单PN
-weight|Float|是|重量(g)
+weight|Float|否|重量(g)
 length| Float |否|长(cm)
 width| Float |否|宽(cm)
 height| Float |否|高(cm)
@@ -2576,9 +2579,9 @@ bad_count|Integer|是|入库次品数量
 primary\_defective\_count|Integer|是|入库一级残次数量
 secondary\_defective\_count|Integer|是|入库二级残次数量
 advent_count|Integer|是|入库临期品数量
-total_count| Integer |是|合计数量
-diff_count|Integer|是|差异数量
-reject_count| Integer |是|拒收数量
+total_count| Integer |否|合计数量
+diff_count|Integer|否|差异数量
+reject_count| Integer |否|拒收数量
 batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|是|入库批次明细
 trace_detail|List\<<a href="#TraceDetail" target="_self">TraceDetail</a>\>|否|出入库溯源明细(兼容老的溯源接口，后续废弃)
 
@@ -2588,10 +2591,11 @@ trace_detail|List\<<a href="#TraceDetail" target="_self">TraceDetail</a>\>|否|�
 ------------- | ------------- | ------------- | -------------
 storage\_abnormal\_detail\_id|String (不超过255个字符)|是|仓库的异常数据id
 img_url|String (不超过2500个字符)|是|图片
-goods_name|String|是|商品名称
-sku_barcode|String|是|sku条码
-sku_id|String|否|skuId
-carton_no|String (不超过64个字符)|是|箱单号信息
+goods_name|String|否|商品名称
+sku_barcode|String|否|SkuId、货品id、货品条码必填其一
+sku_id|String (不超过64个字符)|否|SkuId、货品id、货品条码必填其一
+auction_id|Long|否|SkuId、货品id、货品条码必填其一
+carton_no|String (不超过64个字符)|否|箱单号信息
 abnormal_type|Integer|是|异常类型: 101效期解读异常、102效期倒挂、105生产日期大于当前日期、103高临期风险、104低临期风险、200无异常、201破损-运输索赔、202破损、301品质异常、401多品到货、701多货
 grade|Integer|是|质量等级: 1次品、2二级残次、3一级残次、4临期品、5良品
 batch_no|String|否|批次号(当异常类型为:101效期解读异常、102效期倒挂、105生产日期大于当前日期、103高临期风险、104低临期风险、200无异常、201破损-运输索赔、202破损、301品质异常 时必填)
@@ -2654,10 +2658,11 @@ related\_order\_type|Integer|否|异常关联单据类型 1采购单 2属性调�
 
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
+cainiao\_store\_code|String|否|菜鸟仓必填
 storage\_abnormal\_detail\_id|String（不超过255个字符）|是|仓库的异常数据id
 related_no|String（不超过255个字符）|否|异常关联单号
 related\_order\_type|Integer|否|异常关联单据类型 1采购单 2属性调整单
-abnormal_detail_list|List\<<a href="#ReceiptGoodsAbnormalDetailDTO" target="_self">ReceiptGoodsAbnormalDetailDTO</a>\>|否|由于可能1拆多所以用List)
+abnormal_detail_list|List\<<a href="#ReceiptGoodsAbnormalDetailDTO" target="_self">ReceiptGoodsAbnormalDetailDTO</a>\>|否|由于可能1拆多所以用List
 示例：
 
 ````json
@@ -2690,8 +2695,10 @@ abnormal_detail_list|List\<<a href="#ReceiptGoodsAbnormalDetailDTO" target="_sel
 
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
+cainiao\_store\_code|String|否|菜鸟仓必填
 storage\_abnormal\_detail\_id_List|List\<String \>（不超过255个字符）|是|仓库的异常数据idList
-storage\_id|Long|是|仓库id
+storage\_id|Long|否|仓库id
+
 示例：
 
 ````json
