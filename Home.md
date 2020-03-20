@@ -2631,6 +2631,7 @@ storage\_receipt\_num|String（不超过255个字符）|是|仓库收货单号
 
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
+cainiao\_store\_code|String|否|菜鸟仓必填
 storage\_abnormal\_detail\_id|String（不超过255个字符）|是|仓库的异常数据id
 handling_suggestion|Integer|是|处理意见: 12收货上架 6退供应商 7销毁 8待仓库复核
 remark|String（不超过2500个字符）|否|处理备注
@@ -2641,6 +2642,7 @@ related\_order\_type|Integer|否|异常关联单据类型 1采购单 2属性调�
 
 ````json
 {
+  "cainiao_store_code": "xx",
   "storage_abnormal_detail_id": "674555",
   "handling_suggestion": 4,
   "remark": "新建采购单",
