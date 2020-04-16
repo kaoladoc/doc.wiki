@@ -1053,7 +1053,7 @@ owner\_type|int||渠道信息
 channel\_id| String ||渠道Id
 channel\_name| String ||渠道名称
 main\_goods\_name| String ||主商品名称
-neutral\_package|int||包装类型 0：海淘 1代表中性包装 2拼团包装 3考拉工厂店包装 4礼盒包装 5美学包装 6考拉之星包装 60线下店 61企业购
+neutral\_package|int||包装类型 0：海淘 1代表中性包装 2拼团包装 3考拉工厂店包装 4礼盒包装 5美学包装 6考拉之星包装
 remark| String ||订单备注 目前为预留字段
 goods\_delcare\_id| String ||个人物品申报单预录入号码(清单编号)
 customs\_release\_method| String ||海关放行、查验代码 POP统一查验:500，放行:800
