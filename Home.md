@@ -108,7 +108,7 @@ accesskey|String (不超过64个字符) |否|接入方唯一标识，接入时�
 wmsid   | String (不超过64个字符)  | 是 | WMS服务商在考拉系统中的代码，接入时由考拉分配
 storageid | int | 是 | WMS服务商的仓库在考拉系统中的ID，接入时由考拉分配
 merchantid|int|是|商户号(测试环境523代表自营，线上543代表自营)
-sign | String（不超过2000个字符） | 是 | <a href="#encrypRSA ">rsa加密</a>，对body部分做加密,utf-8,sign做了16进制转换
+sign | String（不超过2000个字符） | 是 | <a href="#encrypRSA">rsa加密</a>，对body部分做加密,utf-8,sign做了16进制转换
 
 
 <a id="CommonResponseParam">通用响应参数</a>
